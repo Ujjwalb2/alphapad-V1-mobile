@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head><script>/* V1: signed-in pages only; the landing, sign-up and setup live at index.html */(function(){try{if(!localStorage.getItem('apv1-user')||!localStorage.getItem('apv1-profile'))location.replace('index.html')}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data sources · AlphaPad</title>
+<script>try{var t=localStorage.getItem('today-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..900;1,400;1,500&display=swap">
+<style>
+:root{
+  --white:#FFFFFF;--teal:#00C99A;--amber:#F0A04B;--red:#E05252;--blue:#3282E8;
+  --indigo-500:#3F5BD9;--indigo-600:#3452C9;
+  --slate-50:#F8FAFC;--slate-200:#CBD5E1;--slate-400:#8793A5;--slate-500:#7B8799;--slate-600:#63758F;
+  --navy-600:#34445B;--navy-700:#252F3F;--navy-800:#1D2432;--navy-850:#171B26;--navy-900:#101827;
+  --space-2:2px;--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;
+  --space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;
+  --radius-6:6px;--radius-8:8px;--radius-12:12px;--radius-16:16px;--radius-20:20px;--radius-pill:9999px;
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --type-display:600 48px/1.15 var(--font-sans);   --ls-display:-1px;
+  --type-headline-lg:600 36px/1.2 var(--font-sans);--ls-headline-lg:-0.7px;
+  --type-headline-md:600 24px/1.25 var(--font-sans);--ls-headline-md:-0.3px;
+  --type-title:600 18px/1.3 var(--font-sans);      --ls-title:-0.1px;
+  --type-body-lg:400 18px/1.5 var(--font-sans);
+  --type-body-md:400 14px/1.5 var(--font-sans);
+  --type-label:500 14px/1.4 var(--font-sans);
+  --type-caption:400 12px/1.4 var(--font-sans);
+  --type-data:500 14px/1.4 var(--font-sans);
+  --type-eyebrow:600 12px/1.2 var(--font-sans);    --ls-eyebrow:1.2px;
+}
+:root,:root[data-theme="dark"]{color-scheme:dark;
+  --surface-canvas:var(--navy-900);--surface-raised:var(--navy-850);--surface-elevated:var(--navy-800);
+  --surface-glass:rgba(255,255,255,.06);--surface-hover:rgba(63,91,217,.15);--surface-hover-stroke:rgba(63,91,217,.30);
+  --text-primary:var(--slate-50);--text-secondary:var(--slate-200);--text-tertiary:var(--slate-400);--text-disabled:var(--slate-600);
+  --border-decorative:var(--navy-700);--border-control:var(--slate-400);--border-glass:rgba(255,255,255,.12);
+  --focus-outer:var(--slate-200);
+  --action-primary:var(--indigo-500);--action-hover:var(--indigo-600);--action-on-primary:var(--white);
+  --fin-positive:var(--teal);--fin-negative:var(--slate-500);
+  --fin-positive-soft:rgba(0,201,154,.12);--fin-negative-soft:rgba(123,135,153,.12);
+  --fb-warning:var(--amber);--fb-error:var(--red);--fb-info:var(--blue);
+  --fb-warning-soft:rgba(240,160,75,.12);--fb-error-soft:rgba(224,82,82,.12);--fb-info-soft:rgba(50,130,232,.12);
+  --indigo-soft:rgba(63,91,217,.12);
+  --scrim:rgba(16,24,39,.72);--text-on-positive:var(--navy-900);--text-on-warning:var(--navy-900);
+  --fig-pos:var(--teal);--fig-neg:var(--slate-500);}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;
+  --surface-canvas:var(--slate-50);--surface-raised:var(--white);--surface-elevated:var(--white);
+  --text-primary:var(--navy-900);--text-secondary:var(--navy-600);--text-tertiary:var(--navy-600);--text-disabled:var(--slate-400);
+  --border-decorative:var(--slate-200);--border-control:var(--slate-600);--focus-outer:var(--indigo-500);--scrim:rgba(16,24,39,.55);
+  --fig-pos:var(--text-primary);--fig-neg:var(--text-primary);}}
+:root[data-theme="light"]{color-scheme:light;
+  --surface-canvas:var(--slate-50);--surface-raised:var(--white);--surface-elevated:var(--white);
+  --text-primary:var(--navy-900);--text-secondary:var(--navy-600);--text-tertiary:var(--navy-600);--text-disabled:var(--slate-400);
+  --border-decorative:var(--slate-200);--border-control:var(--slate-600);--focus-outer:var(--indigo-500);--scrim:rgba(16,24,39,.55);
+  --fig-pos:var(--text-primary);--fig-neg:var(--text-primary);}
+html{background:var(--surface-canvas)}
+
+</style>
+</head>
+<body>
+<style>body{max-width:560px;margin:0 auto!important}.pg{padding:12px 16px 40px!important;gap:14px!important}.hero{grid-template-columns:1fr!important;padding:20px!important}.hero h1{font-size:26px!important}.hero p{font-size:15px!important}
+.card{padding:16px!important}thead{display:none}tr,td{display:block}tr{padding:10px 0;border-bottom:1px solid var(--border-decorative)}td{border:0!important;padding:2px 0!important}td:nth-child(4) small::before{content:"Used in: "}
+.mtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface-canvas);border-bottom:1px solid var(--border-decorative)}.mtop a{font-size:24px;line-height:1;color:var(--text-primary)!important}.mtop b{font:600 17px var(--font-sans)}</style>
+<header class="mtop"><a href="app.html#you" aria-label="Back">‹</a><b>Data sources</b></header><style>
+html{background:var(--surface-canvas)}body{margin:0;background:var(--surface-canvas);color:var(--text-primary);font:var(--type-body-md);-webkit-font-smoothing:antialiased}*{box-sizing:border-box}button{font-family:var(--font-sans)}
+.pg{max-width:1240px;margin:0 auto;padding:28px 32px 48px;display:grid;gap:20px}
+.card{background:var(--surface-raised);border:1px solid var(--border-decorative);border-radius:20px;padding:22px 24px}
+.eb{font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--text-tertiary)}
+.hd{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.hd h2{font:var(--type-title);margin:0}.hd .sp{flex:1}.hd small{color:var(--text-tertiary)}
+.fine{font:var(--type-caption);color:var(--text-tertiary);margin:10px 0 0}
+a{color:#A9B8F5;text-decoration:none}:root[data-theme="light"] a{color:var(--indigo-500)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:10px;border:0;background:var(--action-primary);color:#fff!important;font:600 14px var(--font-sans);cursor:pointer;white-space:nowrap}
+.btn.g{background:var(--surface-glass);border:1px solid var(--border-decorative);color:var(--text-primary)!important}
+.btn.s{height:34px;padding:0 12px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:28px 30px;border-radius:24px;border:1px solid var(--border-decorative);background:radial-gradient(90% 120% at 100% 0%,rgba(0,201,154,.16),rgba(0,201,154,0) 55%),radial-gradient(80% 120% at 0% 100%,rgba(63,91,217,.22),rgba(63,91,217,0) 60%),var(--surface-raised)}
+.hero h1{font:var(--type-headline-lg);letter-spacing:var(--ls-headline-lg);margin:8px 0}.hero p{color:var(--text-secondary);font:var(--type-body-lg);margin:0 0 16px;max-width:560px}
+.hs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:center}
+.hs div{padding:14px 16px;border-radius:14px;background:var(--surface-glass);border:1px solid var(--border-decorative)}.hs b{display:block;font:800 26px/1.15 var(--font-sans);font-variant-numeric:tabular-nums}.hs small{color:var(--text-tertiary);font:var(--type-caption)}
+.u{color:#00C99A}.d{color:var(--slate-500)}:root[data-theme="light"] .u{color:#087060}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--border-decorative);background:var(--surface-raised);color:var(--text-secondary);border-radius:9999px;padding:8px 14px;font:600 13px var(--font-sans);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--action-primary);border-color:var(--action-primary);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font:600 12px var(--font-sans);background:var(--surface-glass);color:var(--text-secondary);white-space:nowrap}
+.chip.hot{background:rgba(240,160,75,.14);color:#F0A04B}.chip.ok{background:rgba(0,201,154,.14);color:#00C99A}
+table{width:100%;border-collapse:collapse}th{font:500 12px var(--font-sans);color:var(--text-tertiary);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-decorative)}
+td{padding:10px;border-bottom:1px solid var(--border-decorative);font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}.r{text-align:right}
+@media (max-width:1150px){.hero{grid-template-columns:1fr}}
+
+.orgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.org{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--surface-glass);border:1px solid var(--border-decorative);font:700 14px var(--font-sans)}
+.org small{font:500 12px var(--font-sans);color:var(--text-tertiary)}
+td small{color:var(--text-tertiary)}td{vertical-align:top}td b{font-weight:600}
+tr.hl td{background:rgba(63,91,217,.14)}
+.k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:0}
+</style>
+<main class="pg" id="pg"></main>
+<script>
+(function(){
+var D={"S":{"nse_idx":{"org":"NSE","name":"Daily index closing values","what":"Nifty 50, Nifty Bank, Nifty PSU Bank, Midcap 100, Smallcap 100, Nifty 500, Next 50, and the sectoral indices (Auto, FMCG, Energy, Financial Services, Metal, Consumer Durables, Media, Pharma, Realty, IT, Private Bank); last 21 sessions for sparklines","when":"Every trading day after 3:30 pm","url":"https://www.nseindia.com/reports-indices-historical-index-data","file":"nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv"},"nse_vix":{"org":"NSE","name":"India VIX","what":"Expected 30-day volatility of the Nifty","when":"Every trading day after close","url":"https://www.nseindia.com/reports-indices-historical-vix"},"bse_idx":{"org":"BSE","name":"Sensex closing values","what":"S&P BSE Sensex close and change","when":"Every trading day after close","url":"https://www.bseindia.com/indices/IndexArchiveData.html"},"nse_fiidii":{"org":"NSE","name":"FII/FPI and DII trading activity (provisional)","what":"Net buying or selling by foreign and domestic institutions in the cash market","when":"Every trading day, evening","url":"https://www.nseindia.com/reports/fii-dii"},"nse_poi":{"org":"NSE","name":"Participant-wise open interest","what":"Index futures positions held by FIIs, clients, DIIs and proprietary traders","when":"Every trading day after close","url":"https://www.nseindia.com/all-reports-derivatives"},"nse_fobhav":{"org":"NSE","name":"F&O bhavcopy","what":"Open interest by strike, put-call ratio, max pain","when":"Every trading day after close","url":"https://www.nseindia.com/all-reports-derivatives"},"nse_ann":{"org":"NSE","name":"Corporate announcements","what":"Company filings: results, orders, management changes, regulatory notices","when":"Through the day","url":"https://www.nseindia.com/companies-listing/corporate-filings-announcements"},"bse_ann":{"org":"BSE","name":"Corporate announcements","what":"Backup for company filings, and BSE-only companies","when":"Through the day","url":"https://www.bseindia.com/corporates/ann.html"},"nse_circ":{"org":"NSE","name":"Exchange circulars","what":"Lot size changes, F&O contract changes, trading rules","when":"As issued","url":"https://www.nseindia.com/resources/exchange-communication-circulars"},"nse_hol":{"org":"NSE","name":"Trading holidays and expiry calendar","what":"Market holidays and F&O expiry days","when":"Yearly, with updates","url":"https://www.nseindia.com/resources/exchange-communication-holidays"},"bse_exp":{"org":"BSE","name":"Sensex derivatives expiry calendar","what":"Sensex weekly and monthly expiry days","when":"Yearly, with updates","url":"https://www.bseindia.com/markets/Derivatives/DeriReports/DeriExpiryCalendar.aspx"},"mcx":{"org":"MCX","name":"MCX bhavcopy","what":"Gold and silver futures settlement prices","when":"Every trading day after close","url":"https://www.mcxindia.com/market-data/bhavcopy"},"rbi":{"org":"RBI","name":"Monetary policy and press releases","what":"Repo rate decisions and the policy calendar","when":"As announced","url":"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"},"mospi":{"org":"MoSPI","name":"Release calendar: CPI inflation and GDP","what":"Official dates and numbers for inflation and growth","when":"Monthly and quarterly","url":"https://www.mospi.gov.in/release-calendar"},"sebi_ipo":{"org":"SEBI","name":"Offer documents (DRHP and RHP)","what":"IPO facts: issue size, objects of the issue, financials, risks","when":"As filed","url":"https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=10"},"nse_ipo":{"org":"NSE","name":"Public issues: current and upcoming","what":"IPO dates, price band, lot size, live subscription","when":"Through the issue","url":"https://www.nseindia.com/market-data/all-upcoming-issues-ipo"},"bse_ipo":{"org":"BSE","name":"Public issues","what":"Backup for IPO dates and subscription","when":"Through the issue","url":"https://www.bseindia.com/publicissue.html"},"amfi":{"org":"AMFI","name":"Daily NAV of every mutual fund scheme","what":"NAVs used to work out fund returns","when":"Every business day, by 11 pm","url":"https://www.amfiindia.com/net-asset-value"},"sebi_edu":{"org":"SEBI","name":"SEBI investor education","what":"Plain definitions behind the Learn ideas","when":"Reference","url":"https://investor.sebi.gov.in/"},"ap_desk":{"org":"AlphaPad","name":"AlphaPad research desk","what":"Trade calls, baskets and the IPO score. Our own research, labelled as ours","when":"As published","url":"https://dev.alphapad.in/dashboard"},"ap_ed":{"org":"AlphaPad","name":"AlphaPad editorial desk","what":"Plain-language brief and Learn ideas, written only from the sources above","when":"Every trading day before 8 am","url":""},"first":{"org":"You","name":"Your activity in AlphaPad","what":"Streak, mornings done, ideas learned, reviews, badges and points","when":"Live","url":""},"broker":{"org":"You","name":"Your broker (read-only)","what":"Your own trades for the Journal, fetched with your permission","when":"After each trading day","url":""}},"used":{"nse_idx":"Ticker, Today tiles and sparklines, brief, Markets → Indices, Learn","nse_vix":"Today tiles, Markets, Learn","bse_idx":"Today tiles, Markets","nse_fiidii":"Brief story 1, tiles, Markets","nse_poi":"Brief story 2, F&O, Learn","nse_fobhav":"Markets → F&O levels and OI chart, Today expiry tile","nse_ann":"Quick hits, Markets → Filings","bse_ann":"Quick hits, Filings backup","nse_circ":"Quick hits (rule changes)","nse_hol":"Today timeline, key dates","bse_exp":"Today timeline, key dates","mcx":"Ticker, Markets → Commodities, brief story 5","rbi":"Key dates (policy)","mospi":"Key dates (CPI, GDP)","sebi_ipo":"IPO reports","nse_ipo":"IPO dates and subscription","bse_ipo":"IPO backup","amfi":"Mutual fund returns","sebi_edu":"Learn definitions","ap_desk":"Trade calls, Ideas → Baskets, IPO score","ap_ed":"Brief text, Listen script, Learn","first":"Streak, badges, season, free days, share cards","broker":"Journal: trades, equity curve, calendar"}},S=D.S,U=D.used;
+var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var G=[['Exchanges',['NSE','BSE','MCX'],'#00C99A'],['Regulators and government',['SEBI','RBI','MoSPI','AMFI'],'#3282E8'],['AlphaPad',['AlphaPad'],'#3F5BD9'],['Your own data',['You'],'#F0A04B']];
+var key=decodeURIComponent(location.hash.slice(1));
+var cnt=function(o){return Object.keys(S).filter(function(k){return S[k].org===o}).length};
+document.getElementById('pg').innerHTML=
+'<section class="hero"><div><span class="eb">Data sources</span><h1>Where every number comes from.</h1><p>Market facts come only from the exchanges, the regulators and the government. The AlphaPad desks turn them into plain language and label their own research. No broker notes, news sites or blogs.</p></div>'+
+  '<div><div class="orgs">'+['NSE','BSE','MCX','SEBI','RBI','MoSPI','AMFI'].map(function(o){return '<span class="org">'+o+'<small>'+cnt(o)+' feed'+(cnt(o)>1?'s':'')+'</small></span>'}).join('')+'</div><p class="fine" style="margin-top:14px">When a source is late or missing, the card says so instead of filling the gap from elsewhere.</p></div></section>'+
+G.map(function(g){var ks=Object.keys(S).filter(function(k){return g[1].indexOf(S[k].org)>=0});if(!ks.length)return '';
+  return '<section class="card"><div class="hd"><h2><span class="k" style="background:'+g[2]+'"></span>'+g[0]+'</h2><span class="sp"></span><small>'+ks.length+' sources</small></div><table><thead><tr><th style="width:26%">Source</th><th style="width:30%">What we take</th><th style="width:18%">Updated</th><th>Used in</th></tr></thead><tbody>'+
+    ks.map(function(k){var s=S[k];return '<tr id="'+k+'" class="'+(k===key?'hl':'')+'"><td><b>'+E(s.org)+'</b><br>'+(s.url?'<a href="'+E(s.url)+'" target="_blank" rel="noopener">'+E(s.name)+' ↗</a>':E(s.name))+'</td><td>'+E(s.what)+'</td><td><small>'+E(s.when)+'</small></td><td><small>'+E(U[k]||'')+'</small></td></tr>'}).join('')+'</tbody></table></section>'}).join('')+
+'<p class="fine">Prototype: market data is the snapshot of the Wednesday 11 Nov 2026 close; sector indices are from NSE’s index closing file for that day. IPOs are sample issues. In the live app each card shows when its source last updated.</p>';
+if(key){var t=document.getElementById(key);if(t)t.scrollIntoView({block:'center'})}
+})();
+</script>
+
+</body>
+</html>
