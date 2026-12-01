@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaPad · Phone app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Small screens get the app itself; the frame is only for laptops and desktops */
+(function(){var t=decodeURIComponent(location.hash.slice(1))||'index.html';if(!/^[\w\-.]+\.html/.test(t))t='index.html';
+  if(innerWidth<760){location.replace(t.replace(/(\.html)(\?|#|$)/,'$1$2'));}window.__target=t})();
+</script>
+<style>
+:root{--bg:#0B1220;--bg2:#101827;--ink:#F8FAFC;--ink2:#CBD5E1;--ink3:#8793A5;--line:#252F3F;--indigo:#3F5BD9;--teal:#00C99A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(1200px 700px at 70% 20%,#1B2540 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.stage{height:100%;display:grid;grid-template-columns:minmax(260px,340px) auto;align-items:center;justify-content:center;gap:56px;padding:24px}
+.side{display:grid;gap:18px;align-content:center}
+.logo{font:700 26px/1 Inter,sans-serif;letter-spacing:-.5px}.logo span{color:#8FA3FF}
+.side h1{margin:0;font:600 30px/1.2 Inter,sans-serif;letter-spacing:-.6px}
+.side p{margin:0;color:var(--ink2);font-size:15px}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);width:max-content}
+.seg button{border:0;background:none;color:var(--ink2);font:600 13.5px/1 Inter,sans-serif;padding:10px 16px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--indigo);color:#fff}
+.links{display:grid;gap:8px;font-size:14px}.links a{color:#8FA3FF;text-decoration:none}.links a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink3)}
+/* the phone */
+.wrap{width:var(--w);height:var(--h);position:relative}
+.phone{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);transform-origin:0 0;transform:scale(var(--s))}
+.body{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(145deg,#2A2F3A,#0E1117 55%,#20252F);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 2px #3A404C,inset 0 0 0 5px #0A0C10}
+.btn{position:absolute;background:linear-gradient(90deg,#1A1E26,#3A404C);border-radius:3px}
+.screen{position:absolute;left:var(--bz);top:var(--bz);right:var(--bz);bottom:var(--bz);border-radius:var(--sr);overflow:hidden;background:#F8FAFC;display:flex;flex-direction:column}
+.sb{flex:none;height:var(--sbh);display:flex;align-items:center;justify-content:space-between;padding:0 var(--sbp);font:600 15px/1 Inter,-apple-system,sans-serif;color:#0B1220;background:var(--sbbg,#F8FAFC);position:relative;z-index:2}
+.sb .ic{display:flex;gap:6px;align-items:center}.sb svg{display:block}
+.sb.dark{color:#F8FAFC}
+iframe{flex:1;width:100%;border:0;display:block;background:#F8FAFC}
+.hb{flex:none;height:var(--hbh);background:var(--sbbg,#F8FAFC);position:relative}
+.hb i{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:var(--hiw);height:5px;border-radius:3px;background:#0B1220;opacity:.85}
+.hb.dark i{background:#F8FAFC}
+.isl{position:absolute;z-index:3;left:50%;transform:translateX(-50%);background:#000}
+/* iPhone */
+.ios{--pw:417px;--ph:876px;--r:64px;--bz:12px;--sr:52px;--sbh:54px;--sbp:34px;--hbh:30px;--hiw:134px}
+.ios .isl{top:23px;width:122px;height:36px;border-radius:20px}
+.ios .b1{left:-3px;top:178px;width:4px;height:34px}.ios .b2{left:-3px;top:236px;width:4px;height:64px}.ios .b3{left:-3px;top:314px;width:4px;height:64px}.ios .b4{right:-3px;top:262px;width:4px;height:100px}
+/* Android */
+.and{--pw:412px;--ph:880px;--r:46px;--bz:10px;--sr:36px;--sbh:40px;--sbp:26px;--hbh:24px;--hiw:110px}
+.and .body{background:linear-gradient(145deg,#24282F,#111419 55%,#1E2228)}
+.and .isl{top:22px;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #15181D}
+.and .sb{font:500 14px/1 Roboto,Inter,sans-serif}
+.and .b1,.and .b2{display:none}.and .b3{right:-3px;left:auto;top:200px;width:4px;height:56px}.and .b4{right:-3px;top:290px;width:4px;height:110px}
+@media (max-width:980px){.side{display:none}.stage{grid-template-columns:auto}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="side">
+    <div class="logo">α<span>lpha</span>Pad</div>
+    <h1>The phone app, as it looks on a phone.</h1>
+    <p>Everything inside the phone works: sign up, tap through the tabs, play the brief, open rewards.</p>
+    <div class="seg" role="group" aria-label="Phone type">
+      <button type="button" data-dev="ios" aria-pressed="true">iPhone</button>
+      <button type="button" data-dev="and" aria-pressed="false">Android</button>
+    </div>
+    <div class="links">
+      <a href="#" id="restart">Start again from the landing page</a>
+      <a href="https://ujjwalb2.github.io/alphapad-V1-desktop/">Open the desktop version ↗</a>
+    </div>
+    <p class="hint">On a real phone this link opens the app full screen.</p>
+  </section>
+  <div class="wrap" id="wrap">
+    <div class="phone ios" id="phone">
+      <div class="body"></div>
+      <i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i>
+      <div class="screen">
+        <div class="isl" aria-hidden="true"></div>
+        <div class="sb" id="sb" aria-hidden="true">
+          <span id="clock">9:41</span>
+          <span class="ic">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.4 10.8.3 8 .3S2.6 1.4.7 3.2L2 4.6c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.5 4.6 9.8 3.9 8 3.9s-3.5.7-4.7 1.8l1.3 1.4C5.5 6.3 6.7 5.8 8 5.8zm0 3.5c-.6 0-1.1.2-1.5.6L8 11.5l1.5-1.6c-.4-.4-.9-.6-1.5-.6z"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><path d="M24.5 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg>
+          </span>
+        </div>
+        <iframe id="app" title="AlphaPad phone app"></iframe>
+        <div class="hb" id="hb"><i></i></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var ph=document.getElementById('phone'),wrap=document.getElementById('wrap'),f=document.getElementById('app'),sb=document.getElementById('sb'),hb=document.getElementById('hb');
+  var dev='ios';try{dev=localStorage.getItem('apv1-frame')||'ios'}catch(e){}
+  function fit(){var w=ph.offsetWidth,h=ph.offsetHeight,s=Math.min(1,(innerHeight-40)/h,(innerWidth-40)/w);ph.style.setProperty('--s',s);wrap.style.setProperty('--w',(w*s)+'px');wrap.style.setProperty('--h',(h*s)+'px')}
+  function setDev(d){dev=d;ph.className='phone '+d;[].forEach.call(document.querySelectorAll('[data-dev]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.dev===d))});try{localStorage.setItem('apv1-frame',d)}catch(e){}fit()}
+  document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('[data-dev]');if(b)setDev(b.dataset.dev)});
+  document.getElementById('restart').addEventListener('click',function(e){e.preventDefault();f.src='index.html'});
+  /* status bar and home bar take the colour of the app's top and bottom */
+  function tint(){try{var d=f.contentDocument,b=d&&d.body;if(!b)return;var c=getComputedStyle(b).backgroundColor;if(!c||c==='rgba(0, 0, 0, 0)')c=getComputedStyle(d.documentElement).backgroundColor;
+      if(c&&c!=='rgba(0, 0, 0, 0)'){document.documentElement.style.setProperty('--sbbg',c);var m=c.match(/\d+/g)||[255,255,255],l=(+m[0]*299+ +m[1]*587+ +m[2]*114)/1000,dk=l<140;sb.classList.toggle('dark',dk);hb.classList.toggle('dark',dk)}
+      var l2=f.contentWindow.location,p=l2.pathname.split('/').pop()||'index.html';history.replaceState(null,'','#'+encodeURIComponent(p+l2.search+l2.hash))}catch(e){}}
+  f.addEventListener('load',function(){tint();try{f.contentWindow.addEventListener('hashchange',tint);new MutationObserver(tint).observe(f.contentDocument.documentElement,{attributes:true,attributeFilter:['data-theme','class']})}catch(e){}});
+  function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();document.getElementById('clock').textContent=(dev==='ios'?((h%12)||12):h)+':'+(m<10?'0':'')+m}
+  clock();setInterval(clock,20000);
+  addEventListener('resize',fit);
+  setDev(dev);f.src=window.__target||'index.html';
+})();
+</script>
+</body>
+</html>
