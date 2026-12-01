@@ -2057,7 +2057,7 @@ function fyState(){var st=store.get('ap-fy',null);if(st&&st.f)return st;var p=pr
 function fyCards(st){return (st.f==='custom'&&st.custom?st.custom:FMT[st.f][1]).filter(function(k){return FYC[k]})}
 function fyFmtName(st){return st.f==='custom'?'My cards':FMT[st.f][0]}
 function fyRender(k,st,mname,tr){var h=k==='expiry'?fyLead('options'):k==='movers'?fyLead('picker'):k==='baskets'?fyLead('investor'):k==='coming'?fyLead('basic'):k==='market'?fyCard('watch',st,mname,tr):
-    k==='rewards'?(function(){var v=seasonScore(),ti=tierOf(v),nx=ti>0?TIERS[ti-1]:null;return fyShell('a',ICO.star,'Your rewards','<small class="fyc-r">'+SEASON.left+' days left</small>','<span class="fybig"><b>'+v+'</b><span>season points<small>'+TIERS[ti][1]+' · #'+myRank()+(nx?' · '+(nx[2]-v)+' to '+nx[1]:'')+' · '+freeDays()+' free days</small></span></span>','#rewards','Streak & rewards →')})():fyCard(k,st,mname,tr);
+    k==='rewards'?(function(){var v=seasonScore(),ti=tierOf(v),nx=ti>0?TIERS[ti-1]:null;return fyShell('a',ICO.star,'Your rewards','','<span class="fybig"><b>🔥 '+streakNow()+'</b><span>day streak<small>Longest '+longest()+' · '+freeDays()+' free days</small></span></span>','#rewards','Streak & rewards →')})():fyCard(k,st,mname,tr);
   return FYC[k][4]?fyWithTip(h,FYC[k][4]):h}
 function forYou(){var p=profile(),a=(p&&!p.skipped&&p.answers)||{},mo=MONTHS().slice(-1)[0],tr=ALL.filter(function(x){return x.d.slice(0,7)===mo}),stt=stats(tr),
     mname=dt(mo+'-01').toLocaleDateString('en-IN',{month:'long'}),S=fyState(),cards=fyCards(S);fyTipN=0;
@@ -2229,7 +2229,7 @@ var SENSEX={n:'Sensex',v:81879.40,pts:'+773.00',pct:'+0.95%',up:true};
 function ixShort(n){return n==='Nifty Bank'?'Bank Nifty':n}
 function tickHTML(){var a=IDX.filter(function(x){return x.n==='Nifty 50'}).concat([SENSEX],IDX.filter(function(x){return /^(Nifty Bank|Midcap 100|India VIX)$/.test(x.n)}));
   var one=a.map(function(x){return '<span>'+(x.n==='Nifty 50'?'Nifty':ixShort(x.n))+' <b>'+num(x.d?x.d[x.d.length-1][1]:x.v,2)+'</b> <em class="'+(x.vix?'w':x.up?'u':'d')+'">'+x.pct+'</em></span><i></i>'}).join('');
-  return '<button type="button" class="tick tkf" data-act="ovw" aria-label="Market overview: '+a.map(function(x){return ixShort(x.n)+' '+x.pct}).join(', ')+'"><span class="tkw" aria-hidden="true"><span class="tkt">'+one+one+'</span></span><span class="tkd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>'}
+  return '<div class="tick tkf" role="region" aria-label="Markets: '+a.map(function(x){return ixShort(x.n)+' '+x.pct}).join(', ')+'"><span class="tkw" aria-hidden="true"><span class="tkt">'+one+one+'</span></span></div>'}
 function ovSpark(x){var v=x.d.map(function(p){return p[1]}),lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),r=(hi-lo)||1,W=150,H=40;
   var pts=v.map(function(y,i){return (i/(v.length-1)*W).toFixed(1)+','+(H-3-(y-lo)/r*(H-6)).toFixed(1)}).join(' ');
   var c=x.vix?'var(--amber)':x.up?'var(--teal)':'var(--slate-500)';
@@ -2239,7 +2239,7 @@ function ovwHTML(){var d0=IDX[0].d[0][0],d1=IDX[0].d[IDX[0].d.length-1][0];
   return '<div class="ovh"><h2>Overview</h2><span class="sp"></span><button type="button" class="ovx" data-ovx aria-label="Close overview">✕</button></div>'+
     '<div class="ovg">'+[IDX.filter(function(x){return x.n==='Nifty 50'})[0],SENSEX].concat(IDX.filter(function(x){return /^(Midcap 100|India VIX)$/.test(x.n)})).map(function(x){var v=x.d?x.d[x.d.length-1][1]:x.v;return '<a class="ovi" href="#markets/indices"'+(x.d?' data-ix="'+esc(x.n)+'"':'')+' data-ovgo><span class="eb">'+esc(ixShort(x.n))+'</span><b>'+num(v,2)+'</b><em class="'+(x.vix?'w':x.up?'u':'d')+'">'+x.pts+'  '+x.pct+'</em>'+(x.d?ovSpark(x):'<span class="ovn">BSE · close only</span>')+'</a>'}).join('')+'</div>'+
     '<p class="ovc">Charts show '+esc(d0)+' to '+esc(d1)+'. Prices are from the last close.</p><button type="button" class="btn p full" data-act="chain" style="margin-bottom:8px">Nifty option chain</button><a class="btn g full" href="#markets/indices" data-ovgo>All '+IDX.length+' indices in Markets →</a><div class="ovgrab" aria-hidden="true"></div>'}
-function openOvw(){var o=$('#ovw');$('#ovwP').innerHTML=ovwHTML();o.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(function(){o.classList.add('on')});setTimeout(function(){var b=$('#ovwP [data-ovx]');if(b)b.focus()},280)}
+function openOvw(){return;/* V1: market overview with charts moves to V1.1 */var o=$('#ovw');$('#ovwP').innerHTML=ovwHTML();o.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(function(){o.classList.add('on')});setTimeout(function(){var b=$('#ovwP [data-ovx]');if(b)b.focus()},280)}
 document.addEventListener('click',function(e){var o=$('#ovw');if(!o||o.hidden)return;if(e.target===o||e.target.closest('[data-ovx]'))return closeOvw();if(e.target.closest('[data-ovgo]'))closeOvw()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOvw()});
 function closeOvw(){var o=$('#ovw');if(o.hidden)return;o.classList.remove('on');document.body.style.overflow='';setTimeout(function(){o.hidden=true},260)}
