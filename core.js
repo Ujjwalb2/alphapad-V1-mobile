@@ -82,7 +82,24 @@
   function pct(p) { return '<b class="' + (p >= 0 ? 'up' : 'dn') + '">' + (p >= 0 ? '▲ ' : '▼ ') + sgn(p) + '%</b>'; }
   function spark(d, w, h) {
     var lo = Math.min.apply(null, d), hi = Math.max.apply(null, d), pts = d.map(function (v, i) { return (i / (d.length - 1) * w).toFixed(1) + ',' + (h - 2 - (v - lo) / (hi - lo || 1) * (h - 4)).toFixed(1); }).join(' ');
-    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="var(--fin-positive)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + (d[d.length - 1] >= d[0] ? 'var(--fin-positive)' : 'var(--fin-negative)') + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  /* market status from the India clock (weekdays; exchange holidays are on the key dates list) */
+  function mstatus() {
+    var n = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000), m = n.getHours() * 60 + n.getMinutes(), wd = n.getDay(), dur = function (x) { return (x >= 60 ? Math.floor(x / 60) + 'h ' : '') + (x % 60) + 'm'; };
+    var t = ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2) + ' IST';
+    if (wd === 0 || wd === 6) return { open: false, s: 'Market closed · weekend', t: t, m: m };
+    if (m >= 555 && m < 930) return { open: true, s: 'Market open · closes in ' + dur(930 - m), t: t, m: m };
+    if (m >= 540 && m < 555) return { open: false, s: 'Pre-open · opens in ' + dur(555 - m), t: t, m: m };
+    return { open: false, s: m < 540 ? 'Market opens at 9:15' : 'Market closed', t: t, m: m };
+  }
+  function tickItems() {
+    return AP.indices.concat(AP.more, AP.mcx).map(function (x) { var mcx = /MCX/.test(x.n); return '<span class="tk-i"><small>' + esc(x.n) + '</small><b>' + (mcx ? '₹' : '') + num(x.v, mcx ? 0 : 2) + '</b>' + pct(x.p) + '</span>'; }).join('');
+  }
+  function ticker() {
+    var st = mstatus(), one = tickItems();
+    return '<a class="ticker" href="#markets/indices" aria-label="Market ticker, ' + esc(AP.edition.of) + '. Open Markets"><span class="tk-st' + (st.open ? ' on' : '') + '"><i aria-hidden="true"></i>' + esc(st.s.split(' · ')[0]) + '<small>' + st.t + '</small></span>' +
+      '<span class="tk-w" aria-hidden="true"><span class="tk-t">' + one + one + '</span></span><span class="tk-of">' + esc(AP.edition.of.replace(/^\w+ /, '')) + ' · NSE, BSE, MCX</span></a>';
   }
   function toast(t) {
     var el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
@@ -112,8 +129,8 @@
     ];
     var orgs = ['NSE', 'BSE', 'SEBI', 'RBI', 'MoSPI', 'AMFI', 'MCX'];
     var n = AP.indices;
-    return '<div class="land">' +
-      '<header class="lnav"><a class="brand" href="#">' + LOGO + '<span>AlphaPad</span></a><span class="sp"></span><a class="lk hide-s" href="#sources">Sources</a><a class="btn ghost" href="#login">Log in</a><a class="btn primary" href="#signup">Sign up free</a></header>' +
+    return ticker() + '<div class="land">' +
+      '<header class="lnav"><a class="brand" href="#">' + WORD + '</a><span class="sp"></span><a class="lk hide-s" href="#sources">Sources</a><a class="btn ghost" href="#login">Log in</a><a class="btn primary" href="#signup">Sign up free</a></header>' +
       '<section class="hero"><div class="hero-t"><span class="eyebrow">Every trading day, before 9:15 am</span><h1>Your market morning, done in 5 minutes.</h1>' +
       '<p class="lead">AlphaPad turns the official exchange and regulator data into a short daily brief, a checklist you can finish, and ideas from our research desk. Built on NSE, BSE, SEBI and RBI data.</p>' +
       '<div class="cta"><a class="btn primary lg" href="#signup">Start my morning</a><a class="btn ghost lg" href="#login">I have an account</a></div><p class="fine">Free to start. Trade calls need an AlphaPad subscription.</p></div>' +
@@ -125,7 +142,7 @@
       '<section class="feat"><h2>What you get in V1</h2><div class="fgrid">' + feats.map(function (f) { return '<article class="fcard"><span class="fi" aria-hidden="true">' + f[0] + '</span><h3>' + f[1] + '</h3><p>' + f[2] + '</p></article>'; }).join('') + '</div></section>' +
       '<section class="how"><h2>How it works</h2><ol class="steps3"><li><b>Sign up with your mobile</b><span>One-time password, no forms.</span></li><li><b>Answer 3 questions</b><span>Your experience, what you trade and what your morning should cover. Asked once.</span></li><li><b>Open Today every morning</b><span>The brief is ready by 8 am. Finish your checklist to keep the streak.</span></li></ol><a class="btn primary lg" href="#signup">Create my account</a></section>' +
       '<section class="also"><h2>Already on AlphaPad</h2><p class="muted">Trade Calls, Research Baskets, Option Studio, Risk Studio and the LMS stay exactly as they are, one tap away from Today.</p></section>' +
-      '<footer class="lfoot"><div><a class="brand" href="#">' + LOGO + '<span>AlphaPad</span></a><p class="fine">AlphaPad by Springpad. Market data from NSE, BSE, MCX; policy and economic data from RBI and MoSPI; IPO facts from SEBI offer documents; fund NAVs from AMFI. Prototype snapshot of the ' + AP.edition.of + '.</p></div><nav><a href="#sources">Sources</a><a href="#login">Log in</a><a href="#signup">Sign up</a></nav></footer></div>';
+      '<footer class="lfoot"><div><a class="brand" href="#">' + WORD + '</a><p class="fine">AlphaPad by Springpad. Market data from NSE, BSE, MCX; policy and economic data from RBI and MoSPI; IPO facts from SEBI offer documents; fund NAVs from AMFI. Prototype snapshot of the ' + AP.edition.of + '.</p></div><nav><a href="#sources">Sources</a><a href="#login">Log in</a><a href="#signup">Sign up</a></nav></footer></div>';
   }
 
   function authPage(mode) {
@@ -138,7 +155,7 @@
         '<label>Mobile number<span class="ph"><span>+91</span><input name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10 digits"></span></label>' +
         '<button class="btn primary full lg">Send code</button></form>' +
         '<p class="fine">' + (mode === 'login' ? 'New here? <a href="#signup">Create an account</a>' : 'Have an account? <a href="#login">Log in</a>') + '</p>';
-    return '<div class="auth"><a class="brand" href="#">' + LOGO + '<span>AlphaPad</span></a><div class="auth-c">' + body + '</div><p class="fine">By continuing you agree to the AlphaPad terms. We never post or trade for you.</p></div>';
+    return '<div class="auth"><a class="brand" href="#">' + WORD + '</a><div class="auth-c">' + body + '</div><p class="fine">By continuing you agree to the AlphaPad terms. We never post or trade for you.</p></div>';
   }
 
   var OQ = [
@@ -153,7 +170,7 @@
       a.answers.goals = cur; store.set('setupDraft', a);
     }
     var sel = function (k) { return q.multi ? (cur || []).indexOf(k) >= 0 : cur === k; };
-    return '<div class="auth setup"><a class="brand" href="#">' + LOGO + '<span>AlphaPad</span></a><div class="auth-c">' +
+    return '<div class="auth setup"><a class="brand" href="#">' + WORD + '</a><div class="auth-c">' +
       '<div class="prog" aria-label="Question ' + (a.step + 1) + ' of 3">' + OQ.map(function (_, i) { return '<i class="' + (i <= a.step ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
       '<span class="eyebrow">Question ' + (a.step + 1) + ' of 3</span><h1>' + q.q + '</h1>' + (q.hint ? '<p class="muted">' + q.hint + '</p>' : '') +
       '<div class="opts" role="' + (q.multi ? 'group' : 'radiogroup') + '">' + q.o.map(function (o) { return '<button type="button" class="opt' + (sel(o[0]) ? ' on' : '') + '" data-opt="' + o[0] + '" aria-pressed="' + sel(o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
@@ -169,17 +186,38 @@
       '<div class="bar"><i style="width:' + (d / g.length * 100) + '%"></i></div><ul class="steps">' + g.map(function (k) {
         var G = GOALS[k], ok = isDone(k);
         return '<li class="' + (ok ? 'ok' : '') + '"><span class="ck" aria-hidden="true">' + (ok ? '✓' : '') + '</span><span class="t">' + G[0] + '</span><a class="btn ' + (ok ? 'ghost' : 'soft') + ' s" href="' + G[2] + '">' + (ok ? 'Done' : G[3]) + '</a></li>';
-      }).join('') + '</ul><a class="streak" href="#rewards"><span aria-hidden="true">🔥</span><span class="st"><b>' + streak() + '-day streak</b><small>' + (allDone() ? 'Kept for today' : 'Finish all steps to keep it') + ' · 🎁 ' + freeDays() + ' free days · ⭐ ' + season() + ' pts</small></span><span aria-hidden="true">›</span></a></section>';
+      }).join('') + '</ul>' + weekDots() + '<a class="streak" href="#rewards"><span aria-hidden="true">🔥</span><span class="st"><b>' + streak() + '-day streak</b><small>' + (allDone() ? 'Kept for today' : 'Finish all steps to keep it') + ' · 🎁 ' + freeDays() + ' free days · ⭐ ' + season() + ' pts</small></span><span aria-hidden="true">›</span></a></section>';
+  }
+  function weekDots() {
+    var days = [['M', '9'], ['T', '10'], ['W', '11'], ['T', '12'], ['F', '13']];
+    return '<div class="wk" aria-label="This week">' + days.map(function (d, i) { var st = i < 3 ? (i === 1 ? 'off' : 'ok') : i === 3 ? (allDone() ? 'ok now' : 'now') : 'next'; return '<span class="' + st + '" title="' + d[1] + ' Nov' + (i === 1 ? ' · market holiday' : '') + '"><small>' + d[0] + '</small><i>' + (st.indexOf('ok') === 0 ? '✓' : i === 3 ? d[1] : '') + '</i></span>'; }).join('') +
+      '<button type="button" class="wk-r" data-act="board" aria-label="Season leaderboard: you are rank ' + rank() + '">🏆 #' + rank() + '</button></div>';
   }
   function tiles() {
     return '<section class="card"><div class="hd"><h2>Markets · ' + AP.edition.of.replace(' close', '') + ' close</h2><span class="sp"></span><a class="lk" href="#markets/indices">Markets →</a></div><div class="tiles">' +
-      AP.indices.map(function (x) { return '<a class="tile" href="#markets/indices"><small>' + x.n + '</small><b>' + num(x.v, 2) + '</b>' + pct(x.p) + '</a>'; }).join('') +
+      AP.indices.map(function (x) { var d = AP.series[x.n]; return '<a class="tile" href="#markets/indices"><small>' + x.n + '</small><b>' + num(x.v, 2) + '</b>' + pct(x.p) + (d ? spark(d, 120, 26) : '') + '</a>'; }).join('') +
       '<a class="tile" href="#markets/indices"><small>FII net, cash</small><b>+₹' + num(AP.flows.fii) + ' cr</b><b class="dn">DII −₹' + num(-AP.flows.dii) + ' cr</b></a></div>' +
-      '<p class="srcline">' + srcs(['nse_idx', 'bse_idx', 'nse_vix', 'nse_fiidii']) + '</p></section>';
+      '<p class="srcline">' + srcs(['nse_idx', 'bse_idx', 'nse_vix', 'nse_fiidii']) + ' · lines show the last ' + AP.sessions.length + ' sessions</p></section>' + quickRow();
   }
-  function briefCard() {
-    return '<section class="card brief"><span class="eyebrow">Good morning · Edition ' + AP.edition.no + ' · ' + AP.edition.day + '</span><h1>' + esc(AP.head) + '</h1><p class="lead">' + esc(AP.sub) + '</p>' +
-      '<div class="row2 l"><a class="btn primary" href="#listen">▶ Listen · 4 min</a><a class="btn ghost" href="#brief">Read the full brief</a></div></section>';
+  function briefCard(plain) {
+    var u = user() || {}, nm = u.name || 'Trader';
+    return '<section class="card brief bhero"><span class="eyebrow">Good morning, ' + esc(nm) + ' · Edition ' + AP.edition.no + '</span><p class="bdate">' + esc(AP.edition.day) + '</p><h1>' + esc(AP.head) + '</h1><p class="lead">' + esc(AP.sub) + '</p>' +
+      '<div class="row2 l"><a class="btn primary" href="#brief">Read today’s full brief</a><button type="button" class="btn ghost" data-act="play">' + (tts.on ? '❚❚ Pause' : '▶ Listen · 4 min') + '</button></div>' + (plain ? '' : comingUp()) + '</section>';
+  }
+  /* today's events on a line, with a marker for now (India time) */
+  function comingUp() {
+    var st = mstatus(), mins = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }, ev = AP.day.filter(function (e) { return /^\d{1,2}:\d{2}$/.test(e[0]); });
+    if (!ev.length) return '';
+    var n = ev.length - 1, T = ev.map(function (e) { return mins(e[0]); }), now = st.m <= T[0] ? 0 : st.m >= T[n] ? 100 : 0;
+    for (var k = 0; k < n; k++) if (st.m >= T[k] && st.m < T[k + 1]) now = (k + (st.m - T[k]) / (T[k + 1] - T[k])) / n * 100;
+    return '<div class="cup"><div class="cup-h"><span class="eyebrow">Coming up today</span><small class="muted"><b class="nowt">Now ' + st.t + '</b> · ' + esc(st.s) + '</small></div><div class="cup-l"><i class="cup-now" style="left:' + now.toFixed(1) + '%" aria-hidden="true"></i>' +
+      ev.map(function (e, i) { var past = T[i] < st.m; return '<span class="cup-e' + (past ? ' past' : '') + '" style="left:' + (i / (n || 1) * 100).toFixed(1) + '%"><b>' + e[0] + '</b><small>' + esc(e[1]) + '</small></span>'; }).join('') + '</div></div>';
+  }
+  function quickRow() {
+    var b = AP.baskets[0], R = reviews(), conn = store.get('broker', null), wins = TRADES.filter(function (t) { return t.pnl > 0; }).length;
+    var q = [['#ideas/baskets', 'Baskets', b.n, b.r + ' in a year'], ['#ideas/calls', 'Trade calls', AP.calls.filter(function (c) { return !c.lock; }).length + ' open to all', AP.calls[0].s + ' · ' + AP.calls[0].side],
+      ['#markets/fo', 'Nifty expiry', AP.fo.expiry, 'Max pain ' + AP.fo.levels[1][1]], ['#journal', 'Journal', conn ? Math.round(wins / TRADES.length * 100) + '% win rate' : 'Connect broker', conn ? (TRADES.length - Object.keys(R).length) + ' to review' : 'Read-only, private']];
+    return '<div class="qrow">' + q.map(function (x) { return '<a class="qt" href="' + x[0] + '"><small>' + x[1] + '</small><b>' + esc(x[2]) + '</b><span class="muted">' + esc(x[3]) + '</span></a>'; }).join('') + '</div>';
   }
   function storiesHTML(full) {
     return '<section class="card"><div class="hd"><h2>Top stories</h2><span class="sp"></span><small class="muted">' + AP.stories.length + ' stories</small></div><ol class="stories">' +
@@ -206,14 +244,14 @@
   }
   function investTeaser() {
     var o = AP.ipos.filter(function (x) { return x.st === 'open'; })[0];
-    return '<section class="card"><div class="hd"><h2>Invest</h2><span class="sp"></span><a class="lk" href="#markets/invest">All →</a></div><a class="ipo-row" href="#ipo/0">' + ring(o.sc) + '<span><b>' + esc(o.n) + '</b><small>' + esc(o.stt) + ' · ' + esc(o.band) + '</small></span>›</a>' +
-      '<a class="ipo-row" href="#markets/invest"><span class="ring mf">SIP</span><span><b>Start a SIP</b><small>Top Flexi Cap funds and a SIP calculator</small></span>›</a></section>';
+    return '<section class="card"><div class="hd"><h2>Invest</h2><span class="sp"></span><a class="lk" href="#invest/ipo">IPOs →</a></div><a class="ipo-row" href="#ipo/0">' + ring(o.sc) + '<span><b>' + esc(o.n) + '</b><small>' + esc(o.stt) + ' · ' + esc(o.band) + '</small></span>›</a>' +
+      '<a class="ipo-row" href="#invest/mf"><span class="ring mf">SIP</span><span><b>Start a SIP</b><small>Top Flexi Cap funds and a SIP calculator</small></span>›</a></section>';
   }
   function today() {
-    return SHELL.todayLayout({ brief: briefCard(), morning: morningCard(), tiles: tiles(), stories: storiesHTML(false), hits: hitsHTML(), day: dayHTML(), learn: learnTeaser(), calls: callsTeaser(), invest: investTeaser() });
+    return SHELL.todayLayout({ quick: '', brief: briefCard(), morning: morningCard(), tiles: tiles(), stories: storiesHTML(false), hits: hitsHTML(), day: dayHTML(), learn: learnTeaser(), calls: callsTeaser(), invest: investTeaser() });
   }
   function briefFull() {
-    return pageHead('Today’s brief', 'Edition ' + AP.edition.no + ' · ' + AP.edition.day) + briefCard() + storiesHTML(true) +
+    return pageHead('Today’s brief', 'Edition ' + AP.edition.no + ' · ' + AP.edition.day, '#today') + briefCard(true) + storiesHTML(true) +
       '<section class="card"><div class="hd"><h2>Institutional activity</h2></div><div class="kv">' +
       kv('FIIs, cash', '+₹' + num(AP.flows.fii) + ' cr', 'up') + kv('DIIs, cash', '−₹' + num(-AP.flows.dii) + ' cr', 'dn') + kv('FIIs, November so far', '+₹' + num(AP.flows.mtdFii) + ' cr', 'up') + kv('DIIs, November so far', '−₹' + num(-AP.flows.mtdDii) + ' cr', 'dn') +
       kv('FII net short, Nifty futures', AP.shorts.from + ' → ' + AP.shorts.to + ' contracts', '') + '</div><p class="srcline">' + srcs(['nse_fiidii', 'nse_poi']) + '</p></section>' + hitsHTML() + dayHTML() + disclaimer;
@@ -233,13 +271,22 @@
       '<ol class="chap">' + CH.map(function (c, i) { return '<li class="' + (i === tts.i ? 'on' : '') + '"><button type="button" data-ch="' + i + '"><span>' + (i + 1) + '</span><b>' + esc(c[0]) + '</b></button><p>' + esc(c[1]) + '</p></li>'; }).join('') + '</ol>' +
       '<p class="srcline">Script by the ' + src('ap_ed', 'AlphaPad editorial desk') + ' from NSE, BSE and MCX data; voice by your device.</p></section>';
   }
+  function miniPlayer() {
+    var c = tts.i >= 0 ? (tts.i + 1) + ' of ' + CH.length + ' · ' + CH[tts.i][0] : CH.length + ' chapters · about 4 min · tap to listen';
+    return '<div class="mini' + (tts.on ? ' on' : '') + '" id="mini"><button type="button" class="mp-pp" data-act="play" aria-label="' + (tts.on ? 'Pause' : 'Play') + ' today’s brief">' + (tts.on ? '❚❚' : '▶') + '</button><a class="mp-t" href="#listen"><b>Today’s brief</b><small>' + esc(c) + '</small></a>' +
+      (tts.on ? '<button type="button" class="mp-x" data-act="next" aria-label="Next chapter">⏭</button>' : '') + '<a class="mp-o" href="#brief">Read</a></div>';
+  }
+  function syncPlay() {
+    var m = $('#mini'); if (m) m.outerHTML = miniPlayer();
+    $$('.bhero [data-act="play"]').forEach(function (b) { b.textContent = tts.on ? '❚❚ Pause' : '▶ Listen · 4 min'; });
+  }
   function speak(i) {
     if (!('speechSynthesis' in window)) { mark('brief'); return; }
-    speechSynthesis.cancel(); if (i >= CH.length) { tts.on = false; tts.i = -1; if (route().a === 'listen') render(); return; }
+    speechSynthesis.cancel(); if (i >= CH.length) { tts.on = false; tts.i = -1; if (route().a === 'listen') render(); else syncPlay(); return; }
     tts.i = i; tts.on = true; mark('brief');
     var u = new SpeechSynthesisUtterance(CH[i][0] + '. ' + CH[i][1]); u.lang = 'en-IN'; u.rate = 1.02;
     u.onend = function () { if (tts.on && tts.i === i) speak(i + 1); };
-    speechSynthesis.speak(u); if (route().a === 'listen') render();
+    speechSynthesis.speak(u); if (route().a === 'listen') render(); else syncPlay();
   }
 
   /* ================= Markets ================= */
@@ -247,10 +294,12 @@
   function markets(sub) {
     sub = sub || 'indices'; mark('watch');
     var h = SHELL.tabs('markets', MTABS, sub);
-    if (sub === 'indices') h += '<section class="card"><div class="hd"><h2>Indices · ' + AP.edition.of + '</h2></div><div class="nline"><small>Nifty 50, last 21 sessions</small>' + spark(AP.niftyLine, 600, 90) + '</div><table class="tbl"><thead><tr><th>Index</th><th class="r">Close</th><th class="r">Change</th></tr></thead><tbody>' +
-      AP.indices.map(function (x) { return '<tr><td>' + x.n + '</td><td class="r num">' + num(x.v, 2) + '</td><td class="r">' + pct(x.p) + '</td></tr>'; }).join('') + '<tr><td>Nifty PSU Bank</td><td class="r num">–</td><td class="r">' + pct(2.94) + '</td></tr></tbody></table><p class="srcline">' + srcs(['nse_idx', 'bse_idx', 'nse_vix']) + '</p></section>' +
+    if (sub === 'indices') h += '<section class="card"><div class="hd"><h2>Indices · ' + AP.edition.of + '</h2></div><div class="nline"><small>Nifty 50, last 21 sessions</small>' + spark(AP.niftyLine, 600, 90) + '</div><table class="tbl"><thead><tr><th>Index</th><th><span class="sr">Trend</span></th><th class="r">Close</th><th class="r">Change</th></tr></thead><tbody>' +
+      AP.indices.concat(AP.more).map(function (x) { var d = AP.series[x.n] || AP.series[x.n.replace('Nifty Financial Services', 'Fin Services')]; return '<tr><td>' + x.n + '</td><td class="sp-c">' + (d ? spark(d, 90, 24) : '') + '</td><td class="r num">' + num(x.v, 2) + '</td><td class="r">' + pct(x.p) + '</td></tr>'; }).join('') + '<tr><td>Nifty PSU Bank</td><td></td><td class="r num">–</td><td class="r">' + pct(2.94) + '</td></tr></tbody></table><p class="srcline">' + srcs(['nse_idx', 'bse_idx', 'nse_vix']) + ' · lines: last ' + AP.sessions.length + ' sessions, ' + AP.sessions[0] + ' to ' + AP.sessions[AP.sessions.length - 1] + '</p></section>' +
+      '<section class="card"><div class="hd"><h2>Commodities · MCX</h2></div><table class="tbl"><thead><tr><th>Contract</th><th class="r">Settlement</th><th class="r">Change</th></tr></thead><tbody>' + AP.mcx.map(function (x) { return '<tr><td>' + x.n + '<small class="muted"> · ' + x.u + '</small></td><td class="r num">₹' + num(x.v) + '</td><td class="r">' + pct(x.p) + '</td></tr>'; }).join('') + '</tbody></table><p class="srcline">' + src('mcx') + '</p></section>' +
       '<section class="card"><div class="hd"><h2>Institutional activity</h2></div><div class="kv">' + kv('FIIs, cash', '+₹' + num(AP.flows.fii) + ' cr', 'up') + kv('DIIs, cash', '−₹' + num(-AP.flows.dii) + ' cr', 'dn') + kv('Net', '+₹' + num(AP.flows.net) + ' cr', 'up') + kv('FIIs, November so far', '+₹' + num(AP.flows.mtdFii) + ' cr', 'up') + '</div><p class="srcline">' + src('nse_fiidii') + '</p></section>';
     if (sub === 'fo') h += '<section class="card"><div class="hd"><h2>Nifty F&O levels</h2><span class="sp"></span>' + chip('Expiry ' + AP.fo.expiry) + '</div><div class="lv">' + AP.fo.levels.map(function (l) { return '<div><small>' + l[0] + '</small><b>' + l[1] + '</b><span class="muted">' + esc(l[2]) + '</span></div>'; }).join('') + '</div>' +
+      '<figure class="oi">' + AP.foSvg + '<figcaption class="muted">Nifty open interest by strike, ' + AP.fo.expiry + ' expiry. Puts in teal, calls in grey.</figcaption></figure>' +
       '<div class="kv">' + kv('Put-call ratio, all expiries', AP.fo.pcr.toFixed(2) + ' (was ' + AP.fo.pcrPrev + ' on Mon)', '') + kv('FII net short, Nifty futures', AP.shorts.from + ' → ' + AP.shorts.to, '') + kv('Clients net long, Nifty futures', AP.shorts.clients, '') + '</div>' +
       '<p class="srcline">' + srcs(['nse_fobhav', 'nse_poi']) + '</p><p class="fine">Levels are where open interest is largest, not predictions.</p></section>';
     if (sub === 'filings') h += '<p class="muted pad">Latest company filings to the exchange, ' + AP.filingsDate + '. Tap one to open the original filing.</p>' + AP.filings.map(function (g) {
@@ -281,9 +330,11 @@
     }
     return h;
   }
+  var MFGOALS = [['🏖️', 'Retirement', [10000, 25, 12]], ['🎓', 'Child’s education', [5000, 15, 12]], ['🏠', 'House down payment', [15000, 7, 10]], ['🌱', 'Grow wealth', [5000, 10, 12]]];
   function sipCalc() {
     var m = store.get('sip', [5000, 10, 12]);
-    return '<section class="card" id="sipc"><div class="hd"><h2>SIP calculator</h2></div>' +
+    return '<section class="card"><div class="hd"><h2>Plan a goal</h2><span class="sp"></span><small class="muted">tap one</small></div><div class="goals">' + MFGOALS.map(function (g, i) { var on = g[2].join() === m.join(); return '<button type="button" class="gl' + (on ? ' on' : '') + '" data-goal="' + i + '" aria-pressed="' + on + '"><span aria-hidden="true">' + g[0] + '</span><b>' + g[1] + '</b><small>₹' + num(g[2][0]) + ' a month · ' + g[2][1] + ' yrs</small></button>'; }).join('') + '</div></section>' +
+      '<section class="card" id="sipc"><div class="hd"><h2>SIP calculator</h2></div>' +
       [['Monthly SIP', 0, 500, 100000, 500, '₹'], ['For (years)', 1, 1, 40, 1, ''], ['Expected return (% a year)', 2, 4, 20, 0.5, '']].map(function (r) { return '<label class="rng">' + r[0] + ' <b data-rv="' + r[1] + '">' + r[5] + num(m[r[1]], r[1] === 2 ? 1 : 0) + '</b><input type="range" data-sip="' + r[1] + '" min="' + r[2] + '" max="' + r[3] + '" step="' + r[4] + '" value="' + m[r[1]] + '"></label>'; }).join('') +
       '<div class="kv" id="sipOut">' + sipOut(m) + '</div><p class="fine">An estimate only, not a promise of returns.</p></section>';
   }
@@ -296,7 +347,7 @@
   }
   function ipoReport(i) {
     var x = AP.ipos[i]; if (!x) return markets('invest');
-    return pageHead(x.n, x.sec, '#markets/invest') +
+    return pageHead(x.n, x.sec, '#invest/ipo') +
       '<section class="card"><div class="ipr">' + ring(x.sc, true) + '<div><span class="chip ' + (x.st === 'open' ? 'pos' : '') + '">' + esc(x.stt) + '</span><b>AlphaPad score ' + x.sc.toFixed(1) + ' / 10</b><small class="muted">Our in-house rating, set before the issue opens</small></div></div>' +
       '<div class="bars">' + x.parts.map(function (p) { return '<div><span>' + p[0] + '</span><i><em style="width:' + p[1] * 10 + '%"></em></i><b>' + p[1].toFixed(1) + '</b></div>'; }).join('') + '</div></section>' +
       '<section class="card"><div class="kv">' + kv('Issue size', x.size) + kv('Price band', x.band) + kv('Lot', x.lot) + kv('Minimum', x.min) + kv('Subscription', x.sub) + '</div><ol class="ipd">' + x.dates.map(function (d) { return '<li><small>' + d[0] + '</small><b>' + d[1] + '</b></li>'; }).join('') + '</ol></section>' +
@@ -305,7 +356,7 @@
   }
 
   /* ================= Ideas ================= */
-  var ITABS = [['calls', 'Calls'], ['learn', 'Learn'], ['tools', 'Baskets & tools']];
+  var ITABS = [['calls', 'Calls'], ['baskets', 'Baskets'], ['learn', 'Learn'], ['tools', 'Tools']];
   function ideas(sub) {
     sub = sub || 'calls'; var h = SHELL.tabs('ideas', ITABS, sub);
     if (sub === 'calls') {
@@ -327,7 +378,10 @@
       }).join('') + (L.length === 3 ? '<section class="card cta-card"><div><b>All 3 done today</b><small>' + (HIST.ideas + 3) + ' ideas this season</small></div><button type="button" class="btn ghost s" data-share="learning">Share my learning</button></section>' : '') +
         '<a class="btn ghost full" href="' + AP.dev.lms + '" target="_blank" rel="noopener">Full courses on AlphaPad LMS ↗</a>';
     }
-    if (sub === 'tools') h += [['Research Baskets', 'Ready-made stock baskets from the research desk', AP.dev.baskets], ['Option Studio', 'Build up to 4-leg strategies with payoff, Greeks and scenarios', AP.dev.option], ['Risk Studio', 'Size a trade to the risk you planned', AP.dev.risk], ['LMS', 'Courses and videos', AP.dev.lms]].map(function (t) {
+    if (sub === 'baskets') h += '<section class="card"><div class="hd"><h2>Research baskets</h2><span class="sp"></span><small class="muted">AlphaPad research desk</small></div><ul class="bkl">' + AP.baskets.map(function (b) {
+        var up = !/^[-−]/.test(b.r); return '<li><a href="' + AP.dev.baskets + '" target="_blank" rel="noopener"><span class="bk-ic" aria-hidden="true">' + esc(b.n.charAt(0)) + '</span><span><b>' + esc(b.n) + '</b><small>' + esc(b.m) + '</small></span><span class="r"><b>' + (up ? '▲ ' : '▼ ') + esc(b.r) + '</b><small>' + b.p + '</small></span></a></li>'; }).join('') + '</ul>' +
+      '<a class="btn ghost full" href="' + AP.dev.baskets + '" target="_blank" rel="noopener">Open Baskets: invest, follow or build your own ↗</a><p class="srcline">' + src('ap_desk') + ' · returns are past performance of each basket since it was published.</p></section>';
+    if (sub === 'tools') h += [['Option Studio', 'Build up to 4-leg strategies with payoff, Greeks and scenarios', AP.dev.option], ['Risk Studio', 'Size a trade to the risk you planned', AP.dev.risk], ['LMS', 'Courses and videos', AP.dev.lms], ['Trade Calls', 'Filters, active calls, spreads and past calls', AP.dev.calls]].map(function (t) {
       return '<a class="card link-card" href="' + t[2] + '" target="_blank" rel="noopener"><div><b>' + t[0] + '</b><small>' + t[1] + '</small></div><span>↗</span></a>'; }).join('') + '<p class="fine pad">These open on dev.alphapad.in as they are today.</p>';
     return pageHead('Ideas', 'Research and learning') + h + disclaimer;
   }
@@ -339,7 +393,7 @@
   var MOODS = ['Calm', 'Focused', 'Confident', 'Rushed', 'Anxious'];
   var TRADES = [
     ['t1', '12 Nov', 'NIFTY 25300 CE', 'Buy', 75, 96, 118.5], ['t2', '12 Nov', 'SBIN', 'Buy', 120, 804, 811.2], ['t3', '11 Nov', 'HDFCBANK', 'Buy', 60, 1652, 1641],
-    ['t4', '11 Nov', 'BANKNIFTY 60500 PE', 'Buy', 35, 210, 162], ['t5', '10 Nov', 'TATAMOTORS', 'Sell', 200, 732, 721.4], ['t6', '7 Nov', 'ICICIBANK', 'Buy', 80, 1288, 1306]
+    ['t4', '11 Nov', 'BANKNIFTY 60500 PE', 'Buy', 35, 210, 162], ['t5', '9 Nov', 'TATAMOTORS', 'Sell', 200, 732, 721.4], ['t6', '6 Nov', 'ICICIBANK', 'Buy', 80, 1288, 1306]
   ].map(function (t) { return { id: t[0], d: t[1], s: t[2], side: t[3], q: t[4], en: t[5], ex: t[6], pnl: Math.round((t[6] - t[5]) * t[4] * (t[3] === 'Sell' ? -1 : 1)) }; });
   var JTABS = [['overview', 'Overview'], ['trades', 'Trades'], ['insights', 'Insights']];
   function journal(sub) {
@@ -348,7 +402,7 @@
     var h = SHELL.tabs('journal', JTABS, sub), R = reviews(), pend = TRADES.filter(function (t) { return !R[t.id]; });
     var tot = TRADES.reduce(function (a, t) { return a + t.pnl; }, 0), wins = TRADES.filter(function (t) { return t.pnl > 0; }).length;
     if (sub === 'overview') h += '<section class="card"><div class="hd"><h2>This month</h2><span class="sp"></span>' + chip(conn) + '</div><div class="kv k4">' + kv('Trades', TRADES.length) + kv('Win rate', Math.round(wins / TRADES.length * 100) + '%') + kv('Net', (tot >= 0 ? '+₹' : '−₹') + num(Math.abs(tot)), tot >= 0 ? 'up' : 'dn') + kv('Plan score', planScore() == null ? '–' : planScore() + ' / 5') + '</div></section>' +
-      '<section class="card"><div class="hd"><h2>To review</h2><span class="sp"></span>' + chip(pend.length) + '</div>' + (pend.length ? pend.slice(0, 3).map(tradeRow).join('') + '<a class="lk" href="#journal/trades">All trades →</a>' : '<p class="muted">All caught up. Nice.</p>') + '</section>';
+      equityCal() + '<section class="card"><div class="hd"><h2>To review</h2><span class="sp"></span>' + chip(pend.length) + '</div>' + (pend.length ? pend.slice(0, 3).map(tradeRow).join('') + '<a class="lk" href="#journal/trades">All trades →</a>' : '<p class="muted">All caught up. Nice.</p>') + '</section>';
     if (sub === 'trades') h += '<section class="card"><ul class="trades">' + TRADES.map(tradeRow).join('') + '</ul><p class="srcline">' + src('broker') + '</p></section>';
     if (sub === 'insights') {
       var ps = planScore();
@@ -357,6 +411,15 @@
         '<section class="card"><div class="hd"><h2>By mood</h2></div>' + moodTable(R) + '</section><p class="fine pad">Habits and plan only. Shared cards never show profit or loss.</p>';
     }
     return pageHead('Journal', 'Your trades, reviewed against your plan') + h;
+  }
+  function equityCal() {
+    var T = TRADES.slice().reverse(), run = 0, pts = [0].concat(T.map(function (t) { return run += t.pnl; })), byDay = {};
+    TRADES.forEach(function (t) { var d = +t.d.split(' ')[0]; byDay[d] = (byDay[d] || 0) + t.pnl; });
+    var cells = [], first = 0; /* 1 Nov 2026 is a Sunday */
+    for (var i = 0; i < first; i++) cells.push('<span></span>');
+    for (var d = 1; d <= 30; d++) { var v = byDay[d], wd = (first + d - 1) % 7; cells.push('<span class="cd' + (wd === 0 || wd === 6 ? ' we' : '') + (d === 12 ? ' today' : '') + (v == null ? '' : v >= 0 ? ' gain' : ' loss') + '"' + (v == null ? '' : ' title="' + d + ' Nov: ' + (v >= 0 ? '+₹' : '−₹') + num(Math.abs(v)) + '"') + '><b>' + d + '</b>' + (v == null ? '' : '<i aria-hidden="true"></i>') + '</span>'); }
+    return '<section class="card"><div class="hd"><h2>Equity curve</h2><span class="sp"></span><small class="muted">running P&amp;L, this month</small></div><div class="eq">' + spark(pts, 600, 90) + '</div></section>' +
+      '<section class="card"><div class="hd"><h2>November</h2><span class="sp"></span><small class="muted">days you traded</small></div><div class="cal"><small>S</small><small>M</small><small>T</small><small>W</small><small>T</small><small>F</small><small>S</small>' + cells.join('') + '</div><p class="fine"><span class="lg gain"></span> day in profit <span class="lg loss"></span> day at a loss. Private to you.</p></section>';
   }
   function planScore() { var R = reviews(), k = Object.keys(R); if (!k.length) return null; return (k.reduce(function (a, x) { return a + R[x].rules.length; }, 0) / k.length).toFixed(1); }
   function moodTable(R) {
@@ -469,10 +532,10 @@
   function sources(key) {
     var groups = [['Exchanges', ['NSE', 'BSE', 'MCX']], ['Regulators and government', ['SEBI', 'RBI', 'MoSPI', 'AMFI']], ['AlphaPad', ['AlphaPad']], ['Your own data', ['You']]];
     var used = {
-      nse_idx: 'Today tiles, brief, Markets → Indices, Learn', nse_vix: 'Today tiles, Markets, Learn', bse_idx: 'Today tiles, Markets', nse_fiidii: 'Brief story 1, tiles, Markets', nse_poi: 'Brief story 2, F&O, Learn',
-      nse_fobhav: 'Markets → F&O levels', nse_ann: 'Quick hits, Markets → Filings', bse_ann: 'Quick hits, Filings backup', nse_circ: 'Quick hits (rule changes)', nse_hol: 'Today timeline, key dates', bse_exp: 'Today timeline, key dates',
-      mcx: 'Brief story 5 (gold, silver)', rbi: 'Key dates (policy)', mospi: 'Key dates (CPI, GDP)', sebi_ipo: 'IPO reports', nse_ipo: 'IPO dates and subscription', bse_ipo: 'IPO backup', amfi: 'Mutual fund returns', sebi_edu: 'Learn definitions',
-      ap_desk: 'Trade calls, baskets, IPO score', ap_ed: 'Brief text, Listen script, Learn', first: 'Streak, badges, season, free days, share cards', broker: 'Journal'
+      nse_idx: 'Ticker, Today tiles and sparklines, brief, Markets → Indices, Learn', nse_vix: 'Today tiles, Markets, Learn', bse_idx: 'Today tiles, Markets', nse_fiidii: 'Brief story 1, tiles, Markets', nse_poi: 'Brief story 2, F&O, Learn',
+      nse_fobhav: 'Markets → F&O levels and OI chart, Today expiry tile', nse_ann: 'Quick hits, Markets → Filings', bse_ann: 'Quick hits, Filings backup', nse_circ: 'Quick hits (rule changes)', nse_hol: 'Today timeline, key dates', bse_exp: 'Today timeline, key dates',
+      mcx: 'Ticker, Markets → Commodities, brief story 5', rbi: 'Key dates (policy)', mospi: 'Key dates (CPI, GDP)', sebi_ipo: 'IPO reports', nse_ipo: 'IPO dates and subscription', bse_ipo: 'IPO backup', amfi: 'Mutual fund returns', sebi_edu: 'Learn definitions',
+      ap_desk: 'Trade calls, Ideas → Baskets, IPO score', ap_ed: 'Brief text, Listen script, Learn', first: 'Streak, badges, season, free days, share cards', broker: 'Journal: trades, equity curve, calendar'
     };
     return pageHead('Data sources', 'Every number in AlphaPad comes from one of these. No broker notes, news sites or blogs.', user() ? '#you' : '#') +
       '<section class="card"><p>Market facts come only from <b>exchanges</b> (NSE, BSE, MCX), <b>regulators</b> (SEBI, AMFI) and <b>government</b> (RBI, MoSPI). The AlphaPad desks turn them into plain language and label their own research. When a source is late or missing, the card says so instead of filling the gap from elsewhere.</p></section>' +
@@ -505,11 +568,12 @@
       case 'brief': html = briefFull(); nav = 'today'; break;
       case 'listen': html = listen(); nav = 'today'; break;
       case 'markets': html = markets(r.b); nav = 'markets'; break;
-      case 'ipo': html = ipoReport(+r.b); nav = 'markets'; break;
+      case 'ipo': html = ipoReport(+r.b); nav = AP.ipos[+r.b] ? 'ipos' : 'markets'; break;
+      case 'invest': store.set('inv', r.b === 'ipo' ? 'ipo' : 'mf'); html = pageHead(r.b === 'ipo' ? 'IPOs' : 'Mutual funds', r.b === 'ipo' ? 'Every IPO with the AlphaPad score' : 'Top funds, goals and a SIP calculator') + investHTML() + disclaimer; nav = r.b === 'ipo' ? 'ipos' : 'funds'; break;
       case 'ideas': html = ideas(r.b); nav = 'ideas'; break;
       case 'journal': html = journal(r.b); nav = 'journal'; break;
       case 'you': html = you(); nav = 'you'; break;
-      case 'rewards': html = rewards(); nav = 'you'; break;
+      case 'rewards': html = rewards(); nav = 'rewards'; break;
       case 'sources': html = sources(r.b); nav = u && p ? 'you' : ''; break;
       default: location.replace(u ? '#today' : '#'); return;
     }
@@ -535,7 +599,7 @@
     }
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-act],[data-opt],[data-learn],[data-review],[data-broker],[data-badge],[data-share],[data-inv],[data-ch]'); if (!t) return;
+    var t = e.target.closest('[data-act],[data-opt],[data-learn],[data-review],[data-broker],[data-badge],[data-share],[data-inv],[data-ch],[data-goal]'); if (!t) return;
     var a = t.dataset.act;
     if (t.dataset.opt) {
       var d = store.get('setupDraft', { step: 0, answers: {} }), q = OQ[d.step];
@@ -552,7 +616,8 @@
     if (a === 'edit-goals') { store.set('setupDraft', { step: 2, answers: prof() }); store.del('profile'); location.hash = '#setup'; }
     if (a === 'logout') { store.del('user'); store.del('profile'); location.hash = '#'; }
     if (a === 'theme') { var n = { light: 'dark', dark: 'system', system: 'light' }[store.get('theme', 'light')]; store.set('theme', n); applyTheme(); render(); }
-    if (a === 'play') { if (tts.on) { tts.on = false; if (window.speechSynthesis) speechSynthesis.cancel(); render(); } else speak(Math.max(0, tts.i)); }
+    if (a === 'play') { if (tts.on) { tts.on = false; if (window.speechSynthesis) speechSynthesis.cancel(); if (route().a === 'listen') render(); else syncPlay(); } else speak(Math.max(0, tts.i)); }
+    if (a === 'next') speak(tts.i + 1);
     if (t.dataset.ch) speak(+t.dataset.ch);
     if (a === 'connect') connectSheet();
     if (t.dataset.broker) { store.set('broker', t.dataset.broker); closeSheet(); toast(t.dataset.broker + ' connected, read-only · ' + TRADES.length + ' trades fetched'); render(); }
@@ -563,7 +628,8 @@
     if (t.dataset.share) shareSheet(t.dataset.share);
     if (a === 'sh-go') shareGo(false);
     if (a === 'sh-save') shareGo(true);
-    if (t.dataset.inv) { store.set('inv', t.dataset.inv); render(); }
+    if (t.dataset.inv) { store.set('inv', t.dataset.inv); if (route().a === 'invest') location.hash = '#invest/' + t.dataset.inv; else render(); }
+    if (t.dataset.goal) { store.set('sip', MFGOALS[+t.dataset.goal][2].slice()); render(); }
   });
   document.addEventListener('input', function (e) {
     var f = e.target; if (!f.dataset || f.dataset.sip == null) return;
@@ -571,7 +637,8 @@
     $('[data-rv="' + f.dataset.sip + '"]').textContent = (f.dataset.sip === '0' ? '₹' : '') + num(f.value, f.dataset.sip === '2' ? 1 : 0); $('#sipOut').innerHTML = sipOut(m);
   });
 
+  var WORD = '<span class="wm" aria-label="AlphaPad"><span class="wa">α</span>lpha<span class="wp">Pad</span></span>';
   var LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--action-primary)"/><path d="M9 22l5-12h4l5 12h-3.6l-1-2.6h-5l-1 2.6zm5.4-5.4h3.2L16 12.3z" fill="#fff"/></svg>';
-  window.APV1 = { render: render, morningCard: morningCard, goals: goals, GOALS: GOALS, isDone: isDone, streak: streak, season: season, freeDays: freeDays, user: user, LOGO: LOGO, esc: esc, src: src, chip: chip };
+  window.APV1 = { render: render, morningCard: morningCard, goals: goals, GOALS: GOALS, isDone: isDone, streak: streak, season: season, freeDays: freeDays, user: user, LOGO: LOGO, WORD: WORD, esc: esc, src: src, chip: chip, ticker: ticker, miniPlayer: miniPlayer, route: route, rank: rank };
   window.addEventListener('DOMContentLoaded', render);
 })();

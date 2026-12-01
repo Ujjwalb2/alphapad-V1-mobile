@@ -7,13 +7,15 @@ var SHELL = (function () {
     var app = document.getElementById('app');
     if (!inApp) { document.body.className = 'pub'; app.innerHTML = html; return; }
     document.body.className = 'in';
-    var top = '<header class="mtop"><a class="brand" href="#today">' + APV1.LOGO + '<span>AlphaPad</span></a><span class="sp"></span><a class="chip" href="#rewards">🔥 ' + APV1.streak() + '</a></header>';
+    nav = { funds: 'markets', ipos: 'markets', rewards: 'you' }[nav] || nav;
+    var u = APV1.user() || {}, r = APV1.route().a;
+    var top = '<div class="mhead"><header class="mtop"><a class="brand" href="#today">' + APV1.WORD + '</a><span class="sp"></span><a class="chip" href="#rewards" aria-label="' + APV1.streak() + '-day streak">🔥 ' + APV1.streak() + '</a><a class="av s" href="#you" aria-label="You">' + APV1.esc((u.name || 'T').charAt(0).toUpperCase()) + '</a></header>' + APV1.ticker() + '</div>';
     var bar = '<nav class="mtab" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + n[2] + '" class="' + (n[0] === nav ? 'on' : '') + '"' + (n[0] === nav ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + n[3] + '</svg><span>' + n[1] + '</span></a>'; }).join('') + '</nav>';
-    app.innerHTML = top + '<main class="mmain">' + html + '</main>' + bar;
+    app.innerHTML = top + '<main class="mmain">' + html + '</main>' + (r === 'listen' ? '' : '<div class="mmini">' + APV1.miniPlayer() + '</div>') + bar;
   }
   function tabs(sec, list, sub) {
     return '<div class="ttabs" role="tablist">' + list.map(function (t) { return '<a role="tab" href="#' + sec + '/' + t[0] + '" aria-selected="' + (t[0] === sub) + '">' + t[1] + '</a>'; }).join('') + '</div>';
   }
-  function todayLayout(p) { return p.brief + p.morning + p.tiles + p.stories + p.hits + p.learn + p.calls + p.invest + p.day; }
+  function todayLayout(p) { return p.brief + p.morning + p.tiles + p.calls + p.stories + p.hits + p.learn + p.invest + p.day; }
   return { mount: mount, tabs: tabs, todayLayout: todayLayout };
 })();

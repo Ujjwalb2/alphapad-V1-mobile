@@ -19,6 +19,14 @@ Finishing every checklist step keeps the streak. Points come from habits only, n
 
 Not in V1 (planned for V1.1 with the Screener): Screener, Movers and market scan, Stock of the day, streak freezes.
 
+## On every screen
+
+- **Market ticker**: a scrolling strip of Nifty 50, Sensex, Nifty Bank, Midcap, Smallcap, India VIX, more NSE indices and MCX gold and silver, with the market status from the India clock. Tap it to open Markets.
+- **Today's brief player**: play, pause or skip chapters of the brief from any page; tap it to open Listen.
+- **Bottom tabs**: Today, Markets (Indices, F&O, Filings, Invest with Mutual funds and IPOs), Ideas, Journal, You.
+
+Today also has the date hero with a "Coming up today" line and a now marker, index tiles with 21-session sparklines, a quick row (Baskets, Trade calls, Nifty expiry, Journal) and the week's streak dots with your leaderboard rank. Markets adds sparklines for every index, an MCX commodities table and the Nifty open-interest chart. Ideas has a Baskets tab. Mutual funds has Plan a goal. The Journal overview has an equity curve and a month calendar.
+
 ## Sources
 
 Market facts come only from exchanges, regulators and government bodies. No broker notes, news sites or blogs. Every card in the app links to its source; the full list is at `#sources`.
