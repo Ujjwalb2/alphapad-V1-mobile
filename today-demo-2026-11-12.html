@@ -883,6 +883,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 }
 </style>
 <style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.wrap>.stk-strip{display:none!important}.stabs{top:36px!important}</style>
+<style>.bs-back{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:2px;border-radius:9px;border:1px solid var(--border-decorative,rgba(255,255,255,.14));color:var(--text-primary,#F8FAFC)!important;text-decoration:none!important;font-size:17px;line-height:1}.bs-back:hover{background:rgba(127,127,127,.14)}</style>
 </head>
 <body class="brief">
 <div class="ticker" role="region" aria-label="Live market ticker">
@@ -933,7 +934,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
   <!-- Short summary: the big date card and market tiles live on Home, so the brief doesn't repeat them.
        The hero markup above stays in the file (hidden here) because Home is built from it. -->
   <section class="brief-sum" aria-label="Today in short">
-    <div class="bs-top"><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span><a class="linkbtn bs-home" href="app.html">Index tiles and mood on Home →</a></div>
+    <div class="bs-top"><a class="bs-back" href="app.html" aria-label="Back" title="Back">←</a><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span></div>
     <p class="dayline">Markets bounced back after the Diwali break as foreign investors returned in size and banks led the way.</p>
     <div class="chips"><span class="chip pos">FIIs back as buyers</span><span class="chip plain">Smallcaps beat the Nifty</span><span class="chip ev t-fno">Sensex weekly expiry today</span></div>
   </section>
