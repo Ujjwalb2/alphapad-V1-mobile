@@ -9,7 +9,7 @@
 <script>
 /* Small screens get the app itself; the frame is only for laptops and desktops */
 (function(){var t=decodeURIComponent(location.hash.slice(1))||'index.html';if(!/^[\w\-.]+\.html/.test(t))t='index.html';
-  if(innerWidth<760){location.replace(t.replace(/(\.html)(\?|#|$)/,'$1$2'));}window.__target=t})();
+  if(!matchMedia('(min-width:760px) and (pointer:fine)').matches){var q=t.indexOf('?')<0&&t.indexOf('#')<0?t+'?noframe=1':t.replace(/(\.html)(\?)?/,function(_,h,qm){return h+(qm?'?noframe=1&':'?noframe=1')});location.replace(q);}window.__target=t})();
 </script>
 <style>
 :root{--bg:#0B1220;--bg2:#101827;--ink:#F8FAFC;--ink2:#CBD5E1;--ink3:#8793A5;--line:#252F3F;--indigo:#3F5BD9;--teal:#00C99A}

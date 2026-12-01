@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" class="app">
-<head><script>/*phone-frame*/(function(){try{if(window.top===window&&innerWidth>=760&&!/[?&]noframe/.test(location.search)){var u=location.pathname.split("/").pop()||"index.html";location.replace("frame.html#"+encodeURIComponent(u+location.search+location.hash))}}catch(e){}})();</script><script>/* V1: signed-in pages only; the landing, sign-up and setup live at index.html */(function(){try{if(!localStorage.getItem('apv1-user')||!localStorage.getItem('apv1-profile'))location.replace('index.html')}catch(e){}})();</script>
+<head><script>/*phone-frame*/(function(){try{if(window.top===window&&matchMedia("(min-width:760px) and (pointer:fine)").matches&&!/[?&]noframe/.test(location.search)&&!sessionStorage.getItem("apv1-noframe")){var u=location.pathname.split("/").pop()||"index.html";location.replace("frame.html#"+encodeURIComponent(u+location.search+location.hash))}}catch(e){}})();</script><script>/* V1: signed-in pages only; the landing, sign-up and setup live at index.html */(function(){try{if(!localStorage.getItem('apv1-user')||!localStorage.getItem('apv1-profile'))location.replace('index.html')}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F8FAFC">
@@ -1758,6 +1758,12 @@ a[href="#markets/movers"],a[href="#markets/scan"],a[href="#ideas/sd"],a[href="#t
 
 .mi{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--border-control,#8793A5);background:none;color:var(--text-secondary);font:italic 700 11px/1 Georgia,serif;vertical-align:2px;cursor:pointer}
 .mol{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}
+
+/* V1: today's brief, one tap from Today */
+.tbrief{display:grid;gap:4px;margin:4px 0 14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--surface-raised),var(--fb-info-soft,rgba(50,130,232,.12)));border:1px solid var(--border-decorative);color:var(--text-primary)!important;text-decoration:none!important}
+.tbrief .eb{font:600 11px/1.3 var(--font-sans);letter-spacing:.9px;text-transform:uppercase;color:var(--text-tertiary)}
+.tbrief b{font:700 17px/1.3 var(--font-sans)}.tbrief small{font:400 13.5px/1.45 var(--font-sans);color:var(--text-secondary)}
+.tbrief .go{margin-top:6px;justify-self:start;padding:8px 14px;border-radius:10px;background:var(--action-primary);color:#fff;font:600 13.5px/1 var(--font-sans)}
 </style>
 </head>
 <body>
@@ -1859,7 +1865,7 @@ function stats(tr){var w=tr.filter(function(t){return t.pnl>0}),l=tr.filter(func
 /* ---------------- shell ---------------- */
 var TABS=[['today','Today'],['markets','Markets'],['ideas','Ideas'],['journal','Journal'],['you','You']];
 app.innerHTML=TABS.map(function(t){return '<main class="scr" id="s-'+t[0]+'" aria-label="'+t[1]+'"></main>'}).join('')+'<main class="scr" id="s-rewards" aria-label="Streak and rewards"></main><main class="scr" id="s-ipos" aria-label="IPOs"></main>'+
-  '<div class="mini" id="mini" hidden><div><button type="button" class="pp" id="mPP" aria-label="Pause">❚❚</button><button type="button" class="tx" id="mOpen" aria-label="Open chapters"><b id="mCh"></b><small id="mT"></small></button><a class="nw" id="mNews" href="#markets/filings">News <i aria-hidden="true">→</i></a><button type="button" class="x" id="mX" aria-label="Stop the brief">✕</button><i class="pr" id="mPr"></i></div></div>'+
+  '<div class="mini" id="mini" hidden><div><button type="button" class="pp" id="mPP" aria-label="Pause">❚❚</button><button type="button" class="tx" id="mOpen" aria-label="Open chapters"><b id="mCh"></b><small id="mT"></small></button><a class="nw" id="mNews" href="'+L.brief+'">Read <i aria-hidden="true">→</i></a><button type="button" class="x" id="mX" aria-label="Stop the brief">✕</button><i class="pr" id="mPr"></i></div></div>'+
   '<div class="tabs"><nav aria-label="App"><i class="tind" aria-hidden="true"></i>'+TABS.map(function(t){return '<a href="#'+t[0]+'" data-tab="'+t[0]+'">'+I(ICO[t[0]],1.9)+'<span>'+t[1]+'</span>'+(t[0]==='journal'?'<span class="badge" id="jBadge" hidden></span>':'')+'</a>'}).join('')+'</nav></div>'+
   '<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"><div class="pn" id="sheetPn"></div></div><div class="toast" id="toast" role="status" hidden></div><div class="ochw" id="fs" hidden role="dialog" aria-modal="true" aria-labelledby="fsT"><div class="ochp"><header class="ochtop"><button type="button" class="ochb" data-fsx aria-label="Back">‹</button><span class="ocht" id="fsT"></span><button type="button" class="ochb" data-fsx aria-label="Close">✕</button></header><div class="ochm fsm" id="fsM"></div><a class="ochf" id="fsF" target="_blank" rel="noopener" hidden></a></div></div><div class="ochw" id="och" hidden role="dialog" aria-modal="true" aria-label="Option chain"><div class="ochp"><header class="ochtop"><button type="button" class="ochb" data-ochx aria-label="Back">‹</button><span class="ocht"><b>NIFTY options</b><small>Expiry 23 Nov 2026 · lot 65 · spot 25,514.30</small></span><button type="button" class="ochb" data-ochx aria-label="Close">✕</button></header>'+
   '<div class="seg ochseg" id="ochSeg" role="group" aria-label="Show"></div><div class="ochm" id="ochM"></div><a class="ochf" href="'+L.studio+'" target="_blank" rel="noopener">Build and analyse in Option Studio ↗</a></div></div><div class="ovw" id="ovw" hidden role="dialog" aria-modal="true" aria-label="Market overview"><div class="ovp" id="ovwP"></div></div>';
@@ -2224,6 +2230,7 @@ function rToday(){var s=$('#s-today'),nx=nextEv(),idx=IDX.filter(function(x){ret
   var hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   s.innerHTML='<header class="top"><a class="logo" href="#today" aria-label="AlphaPad"><span>α</span>lphaPad</a><span class="sp"></span>'+heroHTML()+avatar()+'</header>'+tickHTML()+
     '<div class="hello"><h1>'+hi+', Trader</h1></div>'+
+    (function(){var c=window.CD||{};return '<a class="tbrief" href="'+L.brief+'"><span class="eb">Today’s brief · '+esc(c.date||'')+'</span><b>'+esc(c.head||'Today’s market brief')+'</b>'+(c.sub?'<small>'+esc(c.sub)+'</small>':'')+'<span class="go">Read today’s brief →</span></a>'})()+
     morningHTML()+
 
     homePreview((locked()?profitHTML('home')+bkLockHTML():liveHTML()+bkLiveHTML())+scoreHome())+ipoHTML()+mfHomeHTML()+
