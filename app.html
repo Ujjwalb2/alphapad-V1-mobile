@@ -1745,6 +1745,8 @@ button.psc{width:100%;text-align:left}
 /* V1: items that launch with the Screener in V1.1 are hidden */
 .sph,.spw,.pv.hl,#s-ideas #sd,#s-markets #movers,#s-markets #scan,.frz,.frl,
 a[href="#markets/movers"],a[href="#markets/scan"],a[href="#ideas/sd"],a[href="#today/spot"],a[href*="screener"],[data-sub-go="spot"],[data-tile="freeze"]{display:none!important}
+
+.fdh2{margin:14px 0 2px;font:600 11.5px/1.3 var(--font-sans);letter-spacing:1.1px;text-transform:uppercase;color:var(--text-tertiary)}
 </style>
 </head>
 <body>
@@ -2838,10 +2840,11 @@ function freeHTML(){var n=freeDays(),stops=[[2,'2 days'],[5,'5 days'],[7,'Week f
   return '<section class="sec" id="rewards"><div class="h2"><h2>Free days</h2><span class="sp"></span><small>Renews 2 Dec</small></div><div class="card fd">'+
     '<div class="fdh"><b>'+n+'</b><span>free days earned this month<br><span class="muted">'+(nx?(nx[0]-n)+' more to reach '+nx[1].toLowerCase():'A full week free on next month’s subscription')+'</span></span></div>'+
     '<div class="fdt" role="img" aria-label="'+n+' of '+FD_MAX+' free days"><div class="fdbar"><i style="width:'+(n/FD_MAX*100).toFixed(1)+'%"></i></div>'+stops.map(function(s){return '<span class="stop'+(n>=s[0]?' got':'')+'" style="left:'+(s[0]/FD_MAX*100).toFixed(1)+'%"><i></i><b>'+s[0]+'</b><small>'+s[1]+'</small></span>'}).join('')+'</div>'+
-    (function(){var L=freeLog(),raw=L.reduce(function(a,x){return a+x[1]},0);
-      return '<ul class="fdl">'+L.map(function(x){return '<li><span><b>'+esc(x[0])+'</b><small>'+esc(x[2])+'</small></span><em>+'+x[1]+' day'+(x[1]>1?'s':'')+'</em></li>'}).join('')+
-        '<li class="fdtot"><span><b>Total this month</b><small>'+(raw>FD_MAX?'You earned '+raw+'; the most per month is '+FD_MAX:'Up to '+FD_MAX+' days (1 week) per month')+'</small></span><em>'+n+' of '+FD_MAX+' days</em></li></ul>'})()+
-    '<p class="cap">At most 1 extra week for every month you pay for. Free days can only be used on next month’s subscription: they are added when you renew on 2 Dec and lapse if you don’t renew.</p></div></section>'}
+    (function(){var L=freeLog(),wk=L.filter(function(x){return /week/i.test(x[0])}).reduce(function(a,x){return a+x[1]},0),ms=L.filter(function(x){return !/week/i.test(x[0])}).reduce(function(a,x){return a+x[1]},0);
+      return '<div class="fdh2">How you earn them</div><ul class="fdl fdr">'+
+        '<li><span><b>📅 Finish every morning for 2 weeks</b><small>+1 free day each time</small></span><em>'+wk+' day'+(wk===1?'':'s')+'</em></li>'+
+        '<li><span><b>🏁 Reach a milestone</b><small>+1 free day each</small></span><em>'+ms+' day'+(ms===1?'':'s')+'</em></li></ul>'})()+
+    '<p class="cap">Your '+n+' free days are added to your next renewal on 2 Dec. Up to 7 a month.</p></div></section>'}
 
 function streakHTML(){var S=D.streak,f=freezes(),t=qDays(),nm=MILES.filter(function(m){return t<m[0]})[0];
   return '<section class="sec" id="streak"><div class="h2"><h2>Streak</h2><span class="sp"></span><small>Market days only</small></div><div class="card stk"><div class="n"><b>🔥 '+streakNow()+'</b><span>market days in a row<br><span class="muted">Longest '+longest()+' · weekends and holidays never count</span></span></div>'+
