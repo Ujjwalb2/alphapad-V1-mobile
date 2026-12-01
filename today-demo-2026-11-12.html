@@ -882,6 +882,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
   .calbar .month h2{min-width:0;font:var(--type-title)}
 }
 </style>
+<style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.stabs{top:36px!important}</style>
 </head>
 <body class="brief">
 <div class="ticker" role="region" aria-label="Live market ticker">
@@ -1303,7 +1304,7 @@ function cover(){}
 /* ================= tabs ================= */
 const TABS=['brief','markets','ipos','learn','archive'];
 /* tabs = sticky navigator over one continuous page */
-const NAV_H=142;let jumpUntil=0;
+const NAV_H=86;let jumpUntil=0;
 function mark(tab){$$('.stab').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)b.classList.add('visited')});
   visited.add(tab);try{history.replaceState(null,'','#'+tab)}catch(e){}}
 function show(tab,instant){const sm=document.getElementById('stkModal');if(sm&&!sm.hidden){sm.hidden=true;document.body.style.overflow=''}if(tab==='calendar'){openCal();return}if(tab==='learn'&&document.body.classList.contains('learn-rail')){const r=document.querySelector('.rail.right');lrShow(lrNextOpen());r.classList.remove('lr-pulse');void r.offsetWidth;r.classList.add('lr-pulse');return}const el=$('#p-'+tab);if(!el)return;mark(tab);jumpUntil=Date.now()+800;
