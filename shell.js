@@ -17,5 +17,5 @@ var SHELL = (function () {
     return '<div class="ttabs" role="tablist">' + list.map(function (t) { return '<a role="tab" href="#' + sec + '/' + t[0] + '" aria-selected="' + (t[0] === sub) + '">' + t[1] + '</a>'; }).join('') + '</div>';
   }
   function todayLayout(p) { return p.brief + p.morning + p.tiles + p.calls + p.stories + p.hits + p.learn + p.invest + p.day; }
-  return { mount: mount, tabs: tabs, todayLayout: todayLayout };
+  return { app: 'app.html', mount: mount, tabs: tabs, todayLayout: todayLayout };
 })();

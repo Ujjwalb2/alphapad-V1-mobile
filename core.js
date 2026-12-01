@@ -160,7 +160,7 @@
 
   var OQ = [
     { k: 'exp', q: 'How long have you been trading or investing?', o: [['new', 'Just starting'], ['some', '1 to 3 years'], ['pro', 'More than 3 years']] },
-    { k: 'what', q: 'What do you trade most?', o: [['eq', 'Stocks'], ['fo', 'Futures & options'], ['mf', 'Mutual funds'], ['mix', 'A mix']] },
+    { k: 'what', q: 'What do you trade most?', o: [['fo', 'Options and futures'], ['swing', 'Stocks for days or weeks'], ['long', 'Long-term investing'], ['explore', 'Not sure yet']] },
     { k: 'goals', q: 'What should your morning cover?', hint: 'Pick up to 3. They become your daily checklist.', multi: 3, o: Object.keys(GOALS).map(function (k) { return [k, GOALS[k][1]]; }) }
   ];
   function setup() {
@@ -553,13 +553,23 @@
   applyTheme();
 
   /* ================= router ================= */
+  /* hand over to the app: the earlier AlphaPad UI reads its own profile keys */
+  function goApp() {
+    var a = prof() || {}, pre = a.exp === 'new' || a.what === 'explore' ? 'learner' : a.what === 'fo' ? 'options' : a.what === 'swing' ? 'picker' : a.what === 'long' ? 'investor' : 'basic';
+    var want = (a.goals || [])[0], u = user() || {};
+    try {
+      localStorage.setItem('ap-profile', JSON.stringify({ preset: pre, answers: { exp: a.exp, what: a.what, goals: a.goals || [], want: want === 'journal' ? 'track' : want === 'calls' ? 'ideas' : want || 'learn' }, at: Date.now() }));
+      if (u.name) localStorage.setItem('ap-share-name', JSON.stringify(u.name));
+    } catch (e) {}
+    location.replace(SHELL.app);
+  }
   function route() { var h = location.hash.replace(/^#\/?/, '').split('/'); return { a: h[0] || '', b: h[1] || '', c: h[2] || '' }; }
   var PUBLIC = { '': 1, signup: 1, login: 1, otp: 1, sources: 1 };
   function render() {
     var r = route(), u = user(), p = prof(), html, nav = '';
     if (!u && !PUBLIC[r.a]) { location.replace('#'); return; }
     if (u && !p && r.a !== 'setup' && r.a !== 'sources') { location.replace('#setup'); return; }
-    if (u && p && (r.a === '' || r.a === 'signup' || r.a === 'login' || r.a === 'otp')) { location.replace('#today'); return; }
+    if (u && p && r.a !== 'sources') { goApp(); return; }
     switch (r.a) {
       case '': html = landing(); break;
       case 'signup': case 'login': case 'otp': html = authPage(r.a); break;
@@ -591,7 +601,7 @@
       var p = store.get('pending', {}), old = store.get('known', {});
       store.set('user', { phone: p.phone, name: p.name || (old[p.phone] || {}).name || '' }); store.del('pending');
       if (old[p.phone] && old[p.phone].profile) store.set('profile', old[p.phone].profile);
-      location.hash = store.get('profile', null) ? '#today' : '#setup';
+      if (store.get('profile', null)) goApp(); else location.hash = '#setup';
     }
     if (f.id === 'fRev') {
       var R = reviews(); R[f.dataset.id] = { setup: +f.setup.value, mood: f.mood.value, rules: $$('input[name=rule]:checked', f).map(function (x) { return +x.value; }) };
@@ -611,7 +621,7 @@
     if (a === 'setup-next') {
       var d2 = store.get('setupDraft', { step: 0, answers: {} });
       if (d2.step < 2) { d2.step++; store.set('setupDraft', d2); render(); }
-      else { store.set('profile', d2.answers); store.del('setupDraft'); var u = user(), k = store.get('known', {}); k[u.phone] = { name: u.name, profile: d2.answers }; store.set('known', k); location.hash = '#today'; toast('Your morning is ready'); }
+      else { store.set('profile', d2.answers); store.del('setupDraft'); var u = user(), k = store.get('known', {}); k[u.phone] = { name: u.name, profile: d2.answers }; store.set('known', k); goApp(); }
     }
     if (a === 'edit-goals') { store.set('setupDraft', { step: 2, answers: prof() }); store.del('profile'); location.hash = '#setup'; }
     if (a === 'logout') { store.del('user'); store.del('profile'); location.hash = '#'; }
