@@ -2799,7 +2799,7 @@ var QTR={name:'Oct–Dec',ends:'31 Dec',restarts:'1 Jan',days:62};
 function qDays(){return HIST.q+(allDone()?1:0)}
 function longest(){return Math.max(HIST.longest,streakNow())}
 function freezes(){return Math.min(2,HIST.freezes+(streakNow()>=7&&D.streak.n<7?1:0))}
-var MILES=[[10,'Warm-up','Quarter badge'],[20,'Steady','+1 streak freeze'],[35,'Habit formed','+1 free day and a group session with the RA'],[50,'Committed','Advanced backtest templates'],[60,'Every morning','+2 free days and a 1-on-1 call with a SEBI-registered RA']];
+var MILES=[[10,'Warm-up','+1 free day'],[20,'Steady','+1 free day'],[35,'Habit formed','+1 free day and a group session with the RA'],[50,'Committed','Advanced backtest templates'],[60,'Every morning','+2 free days and a 1-on-1 call with a SEBI-registered RA']];
 /* id, icon, name, how to earn, progress() -> [have, need], free days it adds */
 var BADGES=[
   ['start','🌱','Getting started','Finish 3 market mornings',function(){return [totalDays(),3]},0],
@@ -2816,7 +2816,7 @@ var BADGES=[
   ['hof','👑','Hall of Fame','Get featured in a Monday shoutout',function(){return [0,1]},0]];
 function bp(b){var p=b[4]();return [Math.min(p[0],p[1]),p[1]]}
 function bGot(b){var p=bp(b);return p[0]>=p[1]}
-function freeLog(){var fw=Math.floor(HIST.weeks/2),l=[];if(fw)l.push(['Full weeks of mornings',fw,HIST.weeks+' full weeks · 1 day per 2 weeks']);if(qDays()>=35)l.push(['35 mornings this quarter',1,'Habit formed milestone']);
+function freeLog(){var fw=Math.floor(HIST.weeks/2),l=[];if(fw)l.push(['Full weeks of mornings',fw,HIST.weeks+' full weeks · 1 day per 2 weeks']);if(qDays()>=10)l.push(['10 mornings this quarter',1,'Warm-up milestone']);if(qDays()>=20)l.push(['20 mornings this quarter',1,'Steady milestone']);if(qDays()>=35)l.push(['35 mornings this quarter',1,'Habit formed milestone']);
   if(qDays()>=60)l.push(['60 mornings this quarter',2,'Every morning milestone']);
   BADGES.forEach(function(b){if(b[5]&&bGot(b))l.push([b[2]+' badge',b[5],'Badge reward'])});return l}
 var FD_MAX=7;
