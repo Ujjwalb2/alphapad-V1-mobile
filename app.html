@@ -1747,6 +1747,14 @@ button.psc{width:100%;text-align:left}
 a[href="#markets/movers"],a[href="#markets/scan"],a[href="#ideas/sd"],a[href="#today/spot"],a[href*="screener"],[data-sub-go="spot"],[data-tile="freeze"]{display:none!important}
 
 .fdh2{margin:14px 0 2px;font:600 11.5px/1.3 var(--font-sans);letter-spacing:1.1px;text-transform:uppercase;color:var(--text-tertiary)}
+
+/* V1 rewards: four summary cards above the streak, and the one line on what a morning is */
+.rsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.rsum button{display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:var(--surface-raised);border:1px solid var(--border-decorative);text-align:left;color:var(--text-primary);font:inherit;cursor:pointer}
+.rsum span{font:600 11px/1.2 var(--font-sans);letter-spacing:.8px;text-transform:uppercase;color:var(--text-tertiary)}
+.rsum b{font:700 22px/1.1 var(--font-sans);font-variant-numeric:tabular-nums}.rsum b small{font:500 12.5px/1 var(--font-sans);color:var(--text-tertiary)}
+.stt-x{margin:4px 0 8px;font:400 12.5px/1.45 var(--font-sans);color:var(--text-secondary)}
+.rgrid>.rt:only-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -1967,7 +1975,7 @@ function onboard(){var ans={},step=0;ob=document.createElement('div');ob.classNa
 /* ---------------- your morning: a daily checklist that keeps the streak ---------------- */
 var MKEY='ap-morning-2026-11-12';
 function mstate(){return store.get(MKEY,{})}
-function mark(k){var m=mstate();if(m[k])return;var was=mDone()===goals().length;m[k]=Date.now();store.set(MKEY,m);if(tab==='today')paintMorning();if(!was&&mDone()===goals().length)toast('Morning done: +10 season points, streak '+streakNow())}
+function mark(k){var m=mstate();if(m[k])return;var was=mDone()===goals().length;m[k]=Date.now();store.set(MKEY,m);if(tab==='today')paintMorning();if(!was&&mDone()===goals().length)toast('Morning done · streak '+streakNow()+' 🔥')}
 /* colour, icon and button word for each morning step */
 var SLOOK={brief:['i','brief','Play'],calls:['t','tc','View'],journal:['a','journal','Review'],learn:['b','learn','Learn'],watch:['t','markets','Open']};
 var STEP={
@@ -3087,7 +3095,7 @@ function lbHTML(){var a=lbAll(),mi=a.findIndex(function(x){return x[0]==='You'})
     '<p class="note" style="margin-top:8px">Points reset on 1 Dec. Your streak, milestones, badges and free days carry over.</p>'}
 /* streak screen: what is left today to keep the streak */
 function stkToday(){var g=goals(),d=mDone(),left=g.length-d;
-  return '<div class="stt"><div class="stt-h"><b>'+(left?'Today · '+left+' left to keep the streak':'Today · all done, streak kept 🔥')+'</b><small>'+d+' of '+g.length+' done</small></div>'+
+  return '<div class="stt"><div class="stt-h"><b>'+(left?'Today · '+left+' left to keep the streak':'Today · all done, streak kept 🔥')+'</b><small>'+d+' of '+g.length+' done</small></div><p class="stt-x">A morning = these 3 steps. Each one counts for your streak, milestones, free days and badges.</p>'+
     '<div class="stt-t" data-noswipe aria-label="Today’s steps, swipe for the next">'+g.map(function(k,n){var st=STEP[k],ok=st[2](),sub=typeof st[1]==='function'?st[1]():st[1],m=SLOOK[k],lis=st[3]==='@listen';
       return '<a class="stt-s c-'+m[0]+(ok?' ok':'')+'" href="'+(lis?'#today':st[3])+'"'+(lis&&!ok?' data-act="listen"':'')+'><span class="stt-i" aria-hidden="true">'+(ok?I('<path d="m5 12 5 5 9-10"/>',2.6):I(ICO[m[1]],2))+'</span>'+
         '<span class="tx"><em>Step '+(n+1)+' of '+g.length+(ok?' · done':'')+'</em><b>'+st[0]+'</b><small>'+sub+'</small></span><span class="stt-b">'+(ok?'Done ✓':m[2]+' →')+'</span></a>'}).join('')+'</div>'+
@@ -3096,24 +3104,29 @@ function stkSlide(){var t=$('#s-rewards .stt-t');if(!t)return;var sl=$$('.stt-s'
   var sync=function(){var i=Math.round(t.scrollLeft/(t.clientWidth||1));dots.forEach(function(d,j){d.classList.toggle('on',j===i)});0};
   if(f>0)t.scrollLeft=sl[f].offsetLeft-t.offsetLeft;sync();t.addEventListener('scroll',sync,{passive:true})}
 function tileSheet(k){
-  if(k==='free')return sheet('🎁 Free days',strip(freeHTML()));
+  var go=allDone()?'':'<a class="btn p full" style="margin:4px 0 12px" href="#rewards" data-close>Do today’s morning →</a>';
+  if(k==='free')return sheet('🎁 Free days',strip(freeHTML()).replace('<p class="cap">Your ',go+'<p class="cap">Your '));
   if(k==='season'||k==='shout'){var h=strip(seasonHTML()),i=h.indexOf('<div class="card sho">');return k==='season'?sheet('⭐ '+SEASON.name,h.slice(0,i)+'</section>'):sheet('📣 Monday shoutout','<section>'+h.slice(i))}
   if(k==='badges')return sheet('🏅 Badges',strip(badgesHTML()));
-  if(k==='miles'){var s=streakHTML(),a=s.indexOf('<ol class="ladder'),b=s.indexOf('</ol>')+5;return sheet('🏁 Milestones · '+QTR.name,'<p>'+qDays()+' market mornings done this quarter. Breaking a streak never takes these away. They restart on '+QTR.restarts+'.</p>'+s.slice(a,b))}
+  if(k==='miles'){var s=streakHTML(),a=s.indexOf('<ol class="ladder'),b=s.indexOf('</ol>')+5;return sheet('🏁 Milestones · '+QTR.name,'<p>'+qDays()+' market mornings done this quarter. Breaking a streak never takes these away. They restart on '+QTR.restarts+'.</p>'+s.slice(a,b)+go)}
   if(k==='freeze')return sheet('🧊 Streak freezes','<p>A missed market day uses a freeze, so your streak survives. You earn one every 7 days and can hold 2.</p><p>No freeze left? Do both mornings within 24 hours to repair the streak.</p><div class="facts"><div>Ready<b>'+freezes()+' of 2</b></div><div>Longest<b>'+longest()+' days</b></div><div>Counts<b>Market days</b></div></div>')}
 function rRewards(){var s=$('#s-rewards'),v=seasonScore(),ti=tierOf(v),t=qDays(),nm=MILES.filter(function(m){return t<m[0]})[0],fd=freeDays(),bs=BADGES.slice().sort(function(a,b){return bGot(b)-bGot(a)}),bg=BADGES.filter(bGot).length,nx=ti>0?TIERS[ti-1]:null;
   var tile=function(k,ic,lab,val,sub,p){return '<button type="button" class="rt" data-tile="'+k+'"><span class="eb">'+ic+' '+lab+'</span><b>'+val+'</b><small>'+sub+'</small><span class="lbar"><em style="width:'+Math.min(100,p*100).toFixed(0)+'%"></em></span></button>'};
   s.innerHTML='<header class="top"><a class="bk" href="#today" data-back aria-label="Back">‹</a><h1>Streak & rewards</h1><span class="sp"></span><button type="button" class="shic" data-share="profile" aria-label="Share your profile">'+I('<path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',2)+'</button></header>'+
+    '<div class="rsum">'+
+      '<button type="button" data-tile="badges"><span>🏅 Badges earned</span><b>'+bg+' <small>of '+BADGES.length+'</small></b></button>'+
+      '<button type="button" data-tile="free"><span>🎁 Free days earned</span><b>'+fd+' <small>of '+FD_MAX+'</small></b></button>'+
+      '<button type="button" data-tile="miles"><span>🏆 Longest streak</span><b>'+longest()+' <small>days</small></b></button>'+
+      '<button type="button" data-tile="miles"><span>☀️ Mornings done</span><b>'+totalDays()+' <small>'+qDays()+' this qtr</small></b></button></div>'+
     '<div class="rhead"><span class="fl" aria-hidden="true">🔥</span><b>'+streakNow()+'</b><small>day streak · longest '+longest()+' · '+totalDays()+' mornings in all</small>'+weekHTML()+
       '<button type="button" class="frl" data-tile="freeze">'+[0,1].map(function(i){return '<i class="'+(i<freezes()?'on':'')+'">🧊</i>'}).join('')+' '+freezes()+' of 2 freezes ready <em>›</em></button>'+stkToday()+'</div>'+
     '<div class="rgrid">'+
-      tile('free','🎁','Free days',fd,'of '+FD_MAX+' · for your Dec subscription',fd/FD_MAX)+
       tile('miles','🏁','Quarter milestone',nm?t+' <small>of '+nm[0]+'</small>':'All done',nm?(nm[0]-t)+' to go · '+nm[2].split(' and ')[0]:'All 5 this quarter · restarts '+QTR.restarts,nm?t/nm[0]:1)+
-      tile('badges','🏅','Badges',bg+' <small>of '+BADGES.length+'</small>','Tap to see what’s next',bg/BADGES.length)+'</div>'+
+      '</div>'+
     '<div class="h2"><h2>Badges</h2><span class="sp"></span><button type="button" class="l" data-tile="badges">See all</button></div><div class="brow">'+bs.map(function(b){var g=bGot(b);return '<button type="button" class="bc'+(g?' got':'')+'" data-badge="'+b[0]+'"><span aria-hidden="true">'+b[1]+'</span><small>'+b[2]+'</small></button>'}).join('')+'</div>'+
     '<p class="note">Rewards come from habits, never from profit or how much you trade.</p>';stkSlide()}
 function streakSheet(){var S=D.streak,lr=learned();sheet('\uD83D\uDD25 '+streakNow()+'-day streak','<p>Finish your morning on each market day to keep it going. Weekends and market holidays never count.</p><div class="wk" style="margin:6px 0 16px">'+S.week.map(function(d){return '<span class="'+d[1]+'"><i>'+(d[1]==='done'?'✓':'')+'</i>'+d[0]+'</span>'}).join('')+'</div>'+
-  '<div class="facts"><div>Freezes<b>'+freezes()+' of 2</b></div><div>Longest<b>'+longest()+' days</b></div><div>Morning<b>'+mDone()+' of '+goals().length+'</b></div></div><a class="btn p full" style="margin-top:14px" href="#today" data-close data-act="tomorning">'+(mDone()===goals().length?'Morning done for today':'Finish your morning')+'</a><a class="btn g full" style="margin-top:8px" href="#rewards" data-close>Free days, milestones and badges</a>')}
+  '<div class="facts"><div>Mornings<b>'+totalDays()+'</b></div><div>Longest<b>'+longest()+' days</b></div><div>Today<b>'+mDone()+' of '+goals().length+'</b></div></div><a class="btn p full" style="margin-top:14px" href="#today" data-close data-act="tomorning">'+(mDone()===goals().length?'Morning done for today':'Finish your morning')+'</a><a class="btn g full" style="margin-top:8px" href="#rewards" data-close>Free days, milestones and badges</a>')}
 document.addEventListener('click',function(e){if(e.target.closest('[data-ochx]')){closeChain();return}if(e.target.closest('[data-fsx]')){ixMenu(false);closeFS();return}var dd=e.target.closest('[data-ixdd]');if(dd){ixMenu(!$('#ixMenu'));return}var ixf=e.target.closest('#ixMenu [data-ixf]');if(ixf){ixSwitch(ixf.dataset.ixf);return}if($('#ixMenu')&&!e.target.closest('#ixMenu'))ixMenu(false);var och=e.target.closest('[data-och]');if(och){ochSeg=och.dataset.och;ochBody();return}var a=e.target.closest('[data-act],[data-info],[data-jump],[data-ix],[data-mv],[data-fl],[data-jt],[data-tcf],[data-callx],[data-inv],[data-goal],[data-sc],[data-ct],[data-review],[data-trade],[data-day],[data-m],[data-lrn],[data-got],[data-theme-set],[data-tr],[data-cl],[data-badge],[data-tile],[data-back],[data-call],[data-sub-go]');if(!a)return;var ds=a.dataset;
   if(ds.call!=null){e.preventDefault();return openCall(+ds.call)}if(false){setTimeout(function(){var tr=$('#tcTr'),c=tr&&tr.children[+ds.call];if(c){window.scrollTo({top:c.getBoundingClientRect().top+scrollY-130,behavior:'smooth'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},1600)}},450)}
   if(ds.subGo){var spot=a.getAttribute('data-spot');if(spot!=null)setTimeout(function(){var el=document.getElementById('spot-'+spot);if(el){var y=el.getBoundingClientRect().top+scrollY-150;window.scrollTo({top:y,behavior:'smooth'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},1200)}},60);var bs=$$('#s-'+tab+' .subbar button'),a1=bs.findIndex(function(b){return b.hasAttribute('aria-current')}),a2=bs.findIndex(function(b){return b.dataset.subGo===ds.subGo});subDir=a2>a1?'r':'l';subSel[tab]=ds.subGo;RENDER[tab]();window.scrollTo({top:0,behavior:'smooth'});return}
