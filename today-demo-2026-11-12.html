@@ -1387,7 +1387,7 @@ $('#ipoCards').innerHTML=[...IPOS].sort((a,b)=>IPO_RANK(a)-IPO_RANK(b)).map(p=>{
   <div class="stepper">${['Opens','Closes','Allotment','Lists'].map((l,i)=>`<div class="step ${i<p.step?'done':i===p.step?'now':''}"><i></i>${l}<b>${p.dates[i]}</b></div>`).join('')}</div>
   ${p.sub.length?`<div class="subbars"><div class="src">Subscribed ${p.tot} overall</div>${p.sub.map(([k,v])=>`<div class="r"><span>${k}</span><div class="t"><i style="width:${Math.max(3,v/mx*100)}%"></i></div><span>${v}x</span></div>`).join('')}</div>`
     :`<div class="ipo-pending"><b>Bidding opens ${p.dates[0]}</b><span>Subscription bars appear from day 1. Price band and lot size are usually announced a few days before opening.</span></div>`}
-  <div class="ipo-foot"><button class="linkbtn">Full analysis in IPO Pulse →</button></div></article>`}).join('');
+  <div class="ipo-foot"><a class="linkbtn" href="app.html#markets/invest">Full analysis on the IPOs page →</a></div></article>`}).join('');
 (function(){const ir=$('#ipoCards'),n=IPOS.length,prev=$('#ipoPrev'),next=$('#ipoNext');
   $('#ipoCount').textContent=`${n} IPOs · most urgent first`+(n>3?' · scroll for more':'');$('#ipoNav').hidden=n<=3;
   const w=()=>ir.querySelector('.ipo-card').getBoundingClientRect().width+12;
