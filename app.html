@@ -1755,6 +1755,9 @@ a[href="#markets/movers"],a[href="#markets/scan"],a[href="#ideas/sd"],a[href="#t
 .rsum b{font:700 22px/1.1 var(--font-sans);font-variant-numeric:tabular-nums}.rsum b small{font:500 12.5px/1 var(--font-sans);color:var(--text-tertiary)}
 .stt-x{margin:4px 0 8px;font:400 12.5px/1.45 var(--font-sans);color:var(--text-secondary)}
 .rgrid>.rt:only-child{grid-column:1/-1}
+
+.mi{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--border-control,#8793A5);background:none;color:var(--text-secondary);font:italic 700 11px/1 Georgia,serif;vertical-align:2px;cursor:pointer}
+.mol{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}
 </style>
 </head>
 <body>
@@ -3095,7 +3098,7 @@ function lbHTML(){var a=lbAll(),mi=a.findIndex(function(x){return x[0]==='You'})
     '<p class="note" style="margin-top:8px">Points reset on 1 Dec. Your streak, milestones, badges and free days carry over.</p>'}
 /* streak screen: what is left today to keep the streak */
 function stkToday(){var g=goals(),d=mDone(),left=g.length-d;
-  return '<div class="stt"><div class="stt-h"><b>'+(left?'Today · '+left+' left to keep the streak':'Today · all done, streak kept 🔥')+'</b><small>'+d+' of '+g.length+' done</small></div><p class="stt-x">A morning = these 3 steps. Each one counts for your streak, milestones, free days and badges.</p>'+
+  return '<div class="stt"><div class="stt-h"><b>'+(left?'Today · '+left+' left to keep the streak':'Today · all done, streak kept 🔥')+'<button type="button" class="mi" data-tile="morning" aria-label="What is a morning?">i</button></b><small>'+d+' of '+g.length+' done</small></div>'+
     '<div class="stt-t" data-noswipe aria-label="Today’s steps, swipe for the next">'+g.map(function(k,n){var st=STEP[k],ok=st[2](),sub=typeof st[1]==='function'?st[1]():st[1],m=SLOOK[k],lis=st[3]==='@listen';
       return '<a class="stt-s c-'+m[0]+(ok?' ok':'')+'" href="'+(lis?'#today':st[3])+'"'+(lis&&!ok?' data-act="listen"':'')+'><span class="stt-i" aria-hidden="true">'+(ok?I('<path d="m5 12 5 5 9-10"/>',2.6):I(ICO[m[1]],2))+'</span>'+
         '<span class="tx"><em>Step '+(n+1)+' of '+g.length+(ok?' · done':'')+'</em><b>'+st[0]+'</b><small>'+sub+'</small></span><span class="stt-b">'+(ok?'Done ✓':m[2]+' →')+'</span></a>'}).join('')+'</div>'+
@@ -3105,6 +3108,9 @@ function stkSlide(){var t=$('#s-rewards .stt-t');if(!t)return;var sl=$$('.stt-s'
   if(f>0)t.scrollLeft=sl[f].offsetLeft-t.offsetLeft;sync();t.addEventListener('scroll',sync,{passive:true})}
 function tileSheet(k){
   var go=allDone()?'':'<a class="btn p full" style="margin:4px 0 12px" href="#rewards" data-close>Do today’s morning →</a>';
+  if(k==='morning')return sheet('☀️ What is a morning?','<p>A morning is your 3 steps, done on a market day:</p><ol class="mol">'+goals().map(function(g){return '<li>'+STEP[g][0]+'</li>'}).join('')+'</ol>'+
+    '<div class="facts"><div>Takes<b>About 5 min</b></div><div>Counts on<b>Market days</b></div><div>Today<b>'+mDone()+' of '+goals().length+'</b></div></div>'+
+    '<p style="margin-top:12px">Each morning adds 1 to your streak and your milestones, and helps you earn free days and badges. Weekends and holidays are skipped.</p>'+go);
   if(k==='free')return sheet('🎁 Free days',strip(freeHTML()).replace('<p class="cap">Your ',go+'<p class="cap">Your '));
   if(k==='season'||k==='shout'){var h=strip(seasonHTML()),i=h.indexOf('<div class="card sho">');return k==='season'?sheet('⭐ '+SEASON.name,h.slice(0,i)+'</section>'):sheet('📣 Monday shoutout','<section>'+h.slice(i))}
   if(k==='badges')return sheet('🏅 Badges',strip(badgesHTML()));
