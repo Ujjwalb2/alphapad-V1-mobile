@@ -2840,10 +2840,11 @@ function freeHTML(){var n=freeDays(),stops=[[2,'2 days'],[5,'5 days'],[7,'Week f
   return '<section class="sec" id="rewards"><div class="h2"><h2>Free days</h2><span class="sp"></span><small>Renews 2 Dec</small></div><div class="card fd">'+
     '<div class="fdh"><b>'+n+'</b><span>free days earned this month<br><span class="muted">'+(nx?(nx[0]-n)+' more to reach '+nx[1].toLowerCase():'A full week free on next month’s subscription')+'</span></span></div>'+
     '<div class="fdt" role="img" aria-label="'+n+' of '+FD_MAX+' free days"><div class="fdbar"><i style="width:'+(n/FD_MAX*100).toFixed(1)+'%"></i></div>'+stops.map(function(s){return '<span class="stop'+(n>=s[0]?' got':'')+'" style="left:'+(s[0]/FD_MAX*100).toFixed(1)+'%"><i></i><b>'+s[0]+'</b><small>'+s[1]+'</small></span>'}).join('')+'</div>'+
-    (function(){var L=freeLog(),wk=L.filter(function(x){return /week/i.test(x[0])}).reduce(function(a,x){return a+x[1]},0),ms=L.filter(function(x){return !/week/i.test(x[0])}).reduce(function(a,x){return a+x[1]},0);
+    (function(){var L=freeLog(),wk=L.filter(function(x){return /week/i.test(x[0])}).reduce(function(a,x){return a+x[1]},0),bd=L.filter(function(x){return /badge/i.test(x[0])}).reduce(function(a,x){return a+x[1]},0),ms=L.filter(function(x){return !/week|badge/i.test(x[0])}).reduce(function(a,x){return a+x[1]},0);
       return '<div class="fdh2">How you earn them</div><ul class="fdl fdr">'+
         '<li><span><b>📅 Finish every morning for 2 weeks</b><small>+1 free day each time</small></span><em>'+wk+' day'+(wk===1?'':'s')+'</em></li>'+
-        '<li><span><b>🏁 Reach a milestone</b><small>+1 free day each</small></span><em>'+ms+' day'+(ms===1?'':'s')+'</em></li></ul>'})()+
+        '<li><span><b>🏁 Reach a milestone</b><small>+1 free day each</small></span><em>'+ms+' day'+(ms===1?'':'s')+'</em></li>'+
+        (bd?'<li><span><b>🏅 Earn Plan keeper or Stop-loss always</b><small>+1 free day each</small></span><em>'+bd+' day'+(bd===1?'':'s')+'</em></li>':'')+'</ul>'})()+
     '<p class="cap">Your '+n+' free days are added to your next renewal on 2 Dec. Up to 7 a month.</p></div></section>'}
 
 function streakHTML(){var S=D.streak,f=freezes(),t=qDays(),nm=MILES.filter(function(m){return t<m[0]})[0];
