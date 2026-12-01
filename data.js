@@ -4,7 +4,7 @@
    Snapshot: Wednesday 11 Nov 2026 close, shown as the Thursday 12 Nov edition. */
 
 var SOURCES = {
-  nse_idx:   { org: 'NSE', name: 'Daily index closing values', what: 'Nifty 50, Nifty Bank, Nifty PSU Bank, Midcap 100, Smallcap 100, Nifty 500, Next 50, Financial Services, IT; last 21 sessions for sparklines', when: 'Every trading day after 3:30 pm', url: 'https://www.nseindia.com/reports-indices-historical-index-data' },
+  nse_idx:   { org: 'NSE', name: 'Daily index closing values', what: 'Nifty 50, Nifty Bank, Nifty PSU Bank, Midcap 100, Smallcap 100, Nifty 500, Next 50, and the sectoral indices (Auto, FMCG, Energy, Financial Services, Metal, Consumer Durables, Media, Pharma, Realty, IT, Private Bank); last 21 sessions for sparklines', when: 'Every trading day after 3:30 pm', url: 'https://www.nseindia.com/reports-indices-historical-index-data', file: 'nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv' },
   nse_vix:   { org: 'NSE', name: 'India VIX', what: 'Expected 30-day volatility of the Nifty', when: 'Every trading day after close', url: 'https://www.nseindia.com/reports-indices-historical-vix' },
   bse_idx:   { org: 'BSE', name: 'Sensex closing values', what: 'S&P BSE Sensex close and change', when: 'Every trading day after close', url: 'https://www.bseindia.com/indices/IndexArchiveData.html' },
   nse_fiidii:{ org: 'NSE', name: 'FII/FPI and DII trading activity (provisional)', what: 'Net buying or selling by foreign and domestic institutions in the cash market', when: 'Every trading day, evening', url: 'https://www.nseindia.com/reports/fii-dii' },
