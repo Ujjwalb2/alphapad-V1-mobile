@@ -909,6 +909,20 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 /* brief IPOs: the timeline alone, linking to the IPOs page; the IPO cards live on that page */
 #p-ipos .ipo-row-head,#ipoCards{display:none!important}
 #gantt [data-ipo],#gantt .g-name{cursor:pointer}
+
+/* close cards v2 */
+.closebar .cb-ix{position:relative;overflow:hidden;gap:6px;padding:14px 18px 14px 20px}
+.closebar .cb-ix::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--teal)}
+.closebar .cb-ix.up{background:linear-gradient(135deg,rgba(0,201,154,.07),transparent 60%),var(--surface-raised,#171B26)}
+.cb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cb-nm{font:600 14px/1.2 var(--font-sans);color:var(--text-primary)}
+.cb-src{font:var(--type-caption);color:var(--text-tertiary);white-space:nowrap}
+.cb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.closebar .cb-row .num{font:600 28px/1.1 var(--font-sans);letter-spacing:-.3px}
+.cb-pill{font:600 13px/1 var(--font-sans);font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:999px;color:var(--teal);background:rgba(0,201,154,.14);white-space:nowrap}
+.cb-pts{font:var(--type-caption);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+@media (max-width:720px){.closebar .cb-row .num{font-size:22px}.cb-src{display:none}}
+.cb-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cb-pts{white-space:nowrap}.cb-pill{padding:5px 9px;font-size:12.5px}
 </style>
 <style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.wrap>.stk-strip{display:none!important}.stabs{top:36px!important}</style>
 <style>.bs-back{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:2px;border-radius:9px;border:1px solid var(--border-decorative,rgba(255,255,255,.14));color:var(--text-primary,#F8FAFC)!important;text-decoration:none!important;font-size:17px;line-height:1}.bs-back:hover{background:rgba(127,127,127,.14)}</style>
@@ -986,8 +1000,8 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
   <div class="sechead"><span class="no">01</span><h2>Today's brief</h2><span class="min">4 min · or listen</span><span class="up-next">Scroll on for Markets ↓</span></div>
   
   <div class="closebar" role="group" aria-label="Wednesday 11 Nov close">
-    <div class="card cb-ix"><span class="eyebrow">Nifty 50 · Wed 11 Nov close</span><b class="num">25,255.05</b><span class="cb-ch up">▲ +210.40 · +0.84%</span><span class="src">NSE</span></div>
-    <div class="card cb-ix"><span class="eyebrow">Sensex · Wed 11 Nov close</span><b class="num">81,879.40</b><span class="cb-ch up">▲ +772.75 · +0.95%</span><span class="src">BSE</span></div>
+    <div class="card cb-ix up"><div class="cb-top"><span class="cb-nm">Nifty 50</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">25,255.05</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.84%</span><span class="cb-pts">+210.40 pts</span></div></div>
+    <div class="card cb-ix up"><div class="cb-top"><span class="cb-nm">Sensex</span><span class="cb-src">BSE · Wed close</span></div><div class="cb-row"><b class="num">81,879.40</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.95%</span><span class="cb-pts">+772.75 pts</span></div></div>
     <div class="card cb-pcr"><div class="cb-g"><svg class="pcr-g" viewBox="0 0 200 118" role="img" aria-label="Put-call ratio 0.98 on a scale from 0.5 to 1.5; 1.0 is balanced">
             <path d="M26.0 96.0 A74 74 0 0 1 66.4 30.1" stroke="var(--slate-500)"/>
             <path d="M70.6 28.1 A74 74 0 0 1 129.4 28.1" stroke="var(--border-control)" opacity=".45"/>
