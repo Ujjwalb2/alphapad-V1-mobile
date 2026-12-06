@@ -883,14 +883,14 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 }
 
 /* brief: the week card takes the month calendar's place; the whole card scrolls as one (events + bulk & block deals) */
-.bento>.daycard{overflow-y:auto;scrollbar-width:thin}
-.bento>.daycard>.head,.bento>.daycard .weekstrip{position:sticky;z-index:2;background:var(--surface-raised,var(--bg-card,#141A24))}
-.bento>.daycard>.head{top:calc(-1 * var(--space-16,16px));padding-top:var(--space-16,16px);margin-top:calc(-1 * var(--space-16,16px))}
-.bento>.daycard>.head{flex-wrap:nowrap;gap:8px;white-space:nowrap}.bento>.daycard>.head .h3{font-size:16px}.bento>.daycard>.head .linkbtn{font-size:13px}
-.bento>.daycard .weekstrip{top:var(--dc-head,19px);padding:6px 0 6px;margin-top:0}
-.bento>.daycard .weeklist{max-height:none;overflow:visible;flex:none}
-.bento>.daycard .deals{flex:none}
-.bento>.daycard .deal-list{overflow:visible;flex:none}
+.bento .daycard{overflow-y:auto;scrollbar-width:thin}
+.bento .daycard>.head,.bento .daycard .weekstrip{position:sticky;z-index:2;background:var(--surface-raised,var(--bg-card,#141A24))}
+.bento .daycard>.head{top:calc(-1 * var(--space-16,16px));padding-top:var(--space-16,16px);margin-top:calc(-1 * var(--space-16,16px))}
+.bento .daycard>.head{flex-wrap:nowrap;gap:8px;white-space:nowrap}.bento .daycard>.head .h3{font-size:16px}.bento .daycard>.head .linkbtn{font-size:13px}
+.bento .daycard .weekstrip{top:var(--dc-head,19px);padding:6px 0 6px;margin-top:0}
+.bento .daycard .weeklist{max-height:none;overflow:visible;flex:none}
+.bento .daycard .deals{flex:none}
+.bento .daycard .deal-list{overflow:visible;flex:none}
 .dealcard{display:flex;flex-direction:column;contain:size;min-height:420px}
 .dealcard .deals{margin-top:0;padding-top:0;border-top:0}
 .dealcard .deal-list{overflow-y:auto}
@@ -923,6 +923,53 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 .cb-pts{font:var(--type-caption);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
 @media (max-width:720px){.closebar .cb-row .num{font-size:22px}.cb-src{display:none}}
 .cb-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cb-pts{white-space:nowrap}.cb-pill{padding:5px 9px;font-size:12.5px}
+
+/* --- SBI-inspired additions --- */
+.closebar{grid-template-columns:1fr 1fr 1fr 1.3fr}
+.closebar .cb-ix[role=button]{cursor:pointer}
+.closebar .cb-ix[role=button]:hover{border-color:var(--border-control)}
+.cb-more{font:500 11px/1 var(--font-sans);color:var(--text-tertiary);margin-top:2px}.cb-more i{font-style:normal;display:inline-block;transition:transform .2s}
+.cb-ret{display:none;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding-top:8px;border-top:1px solid var(--border-decorative)}
+.cb-ret span{display:grid;gap:2px;text-align:center}.cb-ret i{font:500 10px/1 var(--font-sans);font-style:normal;color:var(--text-tertiary)}
+.cb-ret b{font:600 12.5px/1.2 var(--font-sans);font-variant-numeric:tabular-nums}.cb-ret b.up{color:var(--teal)}.cb-ret b.dn{color:var(--text-secondary)}
+.closebar.ret-open .cb-ret{display:grid}.closebar.ret-open .cb-more i{transform:rotate(180deg)}
+.cb-gift::before{background:var(--indigo-500,#3F5BD9)!important}
+.cb-gift.up{background:linear-gradient(135deg,rgba(63,91,217,.10),transparent 60%),var(--surface-raised,#171B26)!important}
+.cb-gift .cb-pill{color:#9FB0FF;background:rgba(63,91,217,.18)}
+.cb-note{font:var(--type-caption);color:var(--text-secondary)}
+@media (max-width:1100px){.closebar{grid-template-columns:1fr 1fr}}
+/* Markets desk: rupee, oil and bonds */
+.mc3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-24)}
+.mcx{display:grid;gap:4px;align-content:start}.mcx+.mcx{border-left:1px solid var(--border-decorative);padding-left:var(--space-24)}
+.mc-l{font:var(--type-caption);color:var(--text-tertiary)}
+.mcx .num{font:600 22px/1.2 var(--font-sans);font-variant-numeric:tabular-nums}.mcx .num small{font:400 12px var(--font-sans);color:var(--text-tertiary)}
+.mc-c{font:600 12.5px/1.2 var(--font-sans)}.mc-c.up{color:var(--teal)}.mc-c.dn{color:var(--text-secondary)}
+.mcx p{margin:4px 0 2px;font:var(--type-caption);color:var(--text-secondary);line-height:1.45}
+.mcx .src{font:var(--type-caption);color:var(--text-tertiary);opacity:.8}
+@media (max-width:860px){.mc3{grid-template-columns:1fr;gap:14px}.mcx+.mcx{border-left:0;padding-left:0;border-top:1px solid var(--border-decorative);padding-top:14px}}
+/* Quick hits, calmer: one line of label + source, the headline, a figure */
+.qhits{display:grid}
+.qh{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:3px;padding:11px 2px;border-bottom:1px solid var(--border-decorative)}
+.qh:last-child{border-bottom:0}.qh:first-child{padding-top:2px}
+.qh-t{display:flex;gap:8px;align-items:center;font:var(--type-caption);color:var(--text-tertiary);min-width:0}
+.qh-k{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--text-secondary);white-space:nowrap}
+.qh-k i{width:6px;height:6px;border-radius:50%;background:var(--slate-500)}
+.qh-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qh-s::before{content:"·";margin-right:8px}
+.qh-h{grid-column:1;font:var(--type-label);color:var(--text-primary);line-height:1.35}
+.qh-f{grid-column:2;grid-row:1/3;align-self:center;font:600 13px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap}
+.qh-f.up{color:var(--teal)}
+.q-info .qh-k i{background:#4C8DFF}.q-neg .qh-k i{background:var(--slate-500)}.q-rbi .qh-k i{background:var(--indigo-500,#3F5BD9)}.q-warn .qh-k i{background:#F5A524}.q-pos .qh-k i{background:var(--teal)}
+
+.closebar{grid-template-columns:repeat(3,1fr)!important}
+.bento-l{display:flex;flex-direction:column;gap:var(--space-12);min-width:0;min-height:0}
+.bento-l>.cb-pcr{flex:none;display:grid;padding:var(--space-12) var(--space-16)}
+.bento-l>.daycard{flex:1 1 0;min-height:0}
+.cb-ret b{font-size:12px}
+@media (max-width:860px){.bento-l>.daycard{flex:none;height:440px}}
+@media (max-width:720px){.closebar{grid-template-columns:1fr 1fr!important}.closebar .cb-gift{grid-column:1/-1}}
+.cb-pcr .num{font:600 24px/1.15 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}.cb-pcr .cb-ch{font:var(--type-caption);color:var(--text-secondary)}.cb-pcr .src{font:var(--type-caption);color:var(--text-tertiary);opacity:.8}
+.mc-c{white-space:nowrap}
+@media (max-width:720px){.cb-ret{grid-template-columns:1fr 1fr;row-gap:8px}}
 </style>
 <style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.wrap>.stk-strip{display:none!important}.stabs{top:36px!important}</style>
 <style>.bs-back{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:2px;border-radius:9px;border:1px solid var(--border-decorative,rgba(255,255,255,.14));color:var(--text-primary,#F8FAFC)!important;text-decoration:none!important;font-size:17px;line-height:1}.bs-back:hover{background:rgba(127,127,127,.14)}</style>
@@ -1000,8 +1047,14 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
   <div class="sechead"><span class="no">01</span><h2>Today's brief</h2><span class="min">4 min · or listen</span><span class="up-next">Scroll on for Markets ↓</span></div>
   
   <div class="closebar" role="group" aria-label="Wednesday 11 Nov close">
-    <div class="card cb-ix up"><div class="cb-top"><span class="cb-nm">Nifty 50</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">25,255.05</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.84%</span><span class="cb-pts">+210.40 pts</span></div></div>
-    <div class="card cb-ix up"><div class="cb-top"><span class="cb-nm">Sensex</span><span class="cb-src">BSE · Wed close</span></div><div class="cb-row"><b class="num">81,879.40</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.95%</span><span class="cb-pts">+772.75 pts</span></div></div>
+    <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Nifty 50</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">25,255.05</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.84%</span><span class="cb-pts">+210.40 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.84%</b></span><span><i>1M</i><b class="up">+2.6%</b></span><span><i>YTD</i><b class="dn">−3.4%</b></span><span><i>1Y</i><b class="dn">−2.5%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
+    <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Sensex</span><span class="cb-src">BSE · Wed close</span></div><div class="cb-row"><b class="num">81,879.40</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.95%</span><span class="cb-pts">+772.75 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.95%</b></span><span><i>1M</i><b class="up">+2.9%</b></span><span><i>YTD</i><b class="dn">−3.9%</b></span><span><i>1Y</i><b class="dn">−3.6%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
+    <div class="card cb-ix cb-gift up"><div class="cb-top"><span class="cb-nm">GIFT Nifty</span><span class="cb-src">NSE IX · 7:45 am</span></div><div class="cb-row"><b class="num">25,318.50</b></div><div class="cb-sub"><span class="cb-pill">▲ +63.45</span><span class="cb-pts">vs Nifty close</span></div><span class="cb-note">Points to a slightly higher open</span></div>
+    
+  </div>
+  <div class="bento">
+    
+    <div class="bento-l">
     <div class="card cb-pcr"><div class="cb-g"><svg class="pcr-g" viewBox="0 0 200 118" role="img" aria-label="Put-call ratio 0.98 on a scale from 0.5 to 1.5; 1.0 is balanced">
             <path d="M26.0 96.0 A74 74 0 0 1 66.4 30.1" stroke="var(--slate-500)"/>
             <path d="M70.6 28.1 A74 74 0 0 1 129.4 28.1" stroke="var(--border-control)" opacity=".45"/>
@@ -1012,14 +1065,12 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
             <text x="100" y="9" text-anchor="middle">1.0</text>
             <text x="174.0" y="112" text-anchor="middle">1.5</text>
           </svg><div class="pcr-z"><span>more calls</span><span>more puts</span></div></div><div class="cb-pv"><span class="eyebrow" style="white-space:nowrap">Put-call ratio</span><b class="num">0.98</b><span class="cb-ch">Balanced · was 1.15 Mon</span><span class="src">Nifty options · NSE</span></div></div>
-  </div>
-  <div class="bento">
-    
     <div class="card daycard">
       <div class="head"><h2 class="h3" id="dayTitle">Today</h2><button class="linkbtn" id="dayCal">Open in calendar →</button></div>
       <div class="weekstrip" id="weekStrip"></div>
       <div class="weeklist scrolly" id="weekList"></div>
       
+    </div>
     </div>
       <div class="card movers">
       <div class="head" style="margin:0"><span class="eyebrow">Nifty 100 movers · Wed 11 Nov</span><span class="src">NSE, closing</span></div>
@@ -1040,13 +1091,14 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 
   <div class="grid g2" style="margin-top:16px">
     <div class="card quick">
-      <div class="head"><h2 class="h3">Quick hits</h2><span class="src">5 more stories · 1 min</span></div>
-      <div class="hits">
-        <div class="hit"><span class="chip info">Defence</span><div class="what">Garden Reach Shipbuilders Q2 profit at ₹171.98 crore<small>Results · NSE filing · Wed</small></div><span class="fig up mark-up">11.8%</span></div>
-        <div class="hit"><span class="chip neg">Metals</span><div class="what">JSW Steel's October crude steel output: 25.73 lakh tonnes<small>NSE filing · Wed</small></div><span class="fig up mark-up">19%</span></div>
-        <div class="hit"><span class="chip info">Results</span><div class="what">Popular Vehicles Q2 EBITDA at ₹77.7 crore<small>Results · BSE filing · Wed</small></div><span class="fig up mark-up">56.8%</span></div>
-        <div class="hit"><span class="chip warn">Rule change</span><div class="what">Lot sizes changed for 34 F&amp;O stocks: 27 bigger, 7 smaller<small>NSE circular · from 28 Oct</small></div><span class="fig">34</span></div>
-        <div class="hit"><span class="chip pos">Expiry</span><div class="what">Sensex weekly options expire today at 3:30 pm<small>BSE · Thu</small></div><span class="fig">Today</span></div>
+      <div class="head"><h2 class="h3">Quick hits</h2><span class="src">6 stories · 1 min</span></div>
+      <div class="qhits">
+        <div class="qh q-info"><div class="qh-t"><span class="qh-k"><i></i>Results</span><span class="qh-s">NSE filing · Wed</span></div><div class="qh-h">Garden Reach Shipbuilders Q2 profit at ₹171.98 crore</div><span class="qh-f up">+11.8%</span></div>
+        <div class="qh q-neg"><div class="qh-t"><span class="qh-k"><i></i>Metals</span><span class="qh-s">NSE filing · Wed</span></div><div class="qh-h">JSW Steel October crude steel output 25.73 lakh tonnes</div><span class="qh-f up">+19%</span></div>
+        <div class="qh q-info"><div class="qh-t"><span class="qh-k"><i></i>Results</span><span class="qh-s">BSE filing · Wed</span></div><div class="qh-h">Popular Vehicles Q2 EBITDA at ₹77.7 crore</div><span class="qh-f up">+56.8%</span></div>
+        <div class="qh q-rbi"><div class="qh-t"><span class="qh-k"><i></i>RBI</span><span class="qh-s">RBI press release · Wed</span></div><div class="qh-h">Banks must show forex charges and processing times upfront</div><span class="qh-f ">New</span></div>
+        <div class="qh q-warn"><div class="qh-t"><span class="qh-k"><i></i>Rule change</span><span class="qh-s">NSE circular · from 28 Oct</span></div><div class="qh-h">Lot sizes changed for 34 F&amp;O stocks: 27 bigger, 7 smaller</div><span class="qh-f ">34</span></div>
+        <div class="qh q-pos"><div class="qh-t"><span class="qh-k"><i></i>Expiry</span><span class="qh-s">BSE · today</span></div><div class="qh-h">Sensex weekly options expire at 3:30 pm</div><span class="qh-f ">Today</span></div>
       </div>
     </div>
       <div class="card dealcard"><div class="deals">
@@ -1088,12 +1140,12 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
         
       </div>
     </div>
-    <div class="card span3">
-      <div class="head"><h2 class="h3">Know before you trade</h2><button class="linkbtn" data-go="calendar">See all in calendar →</button></div>
-      <div class="notices">
-        <div class="notice t-fno"><span class="chip ev t-fno">Today</span><h4>Sensex weekly options expire</h4><p>Holding Sensex options? Check positions before 3:30 pm.</p><span class="src">Thu 12 Nov · BSE</span></div>
-        <div class="notice t-eco"><span class="chip ev t-eco">Rule change</span><h4>Lot sizes changed for 34 F&amp;O stocks</h4><p>27 bigger, 7 smaller. The same trade may now need more margin.</p><span class="src">From 28 Oct · NSE circular</span></div>
-        <div class="notice t-hol"><span class="chip ev t-hol">Done</span><h4>Markets were shut on 10 November</h4><p>Diwali Balipratipada. Commodities traded only in the evening session.</p><span class="src">Tue 10 Nov · NSE, MCX</span></div>
+    <div class="card span3 macro">
+      <div class="head" style="margin:0 0 10px"><span class="eyebrow">Rupee, oil and bonds · Wed 11 Nov</span><span class="src">FBIL · MCX</span></div>
+      <div class="mc3">
+        <div class="mcx"><span class="mc-l">Rupee · USD/INR</span><b class="num">₹92.41</b><span class="mc-c up">Rupee 11 paise stronger</span><p>FII buying of ₹12,563 crore brought dollars in, so the rupee firmed a little.</p><span class="src">FBIL reference rate</span></div>
+        <div class="mcx"><span class="mc-l">Crude oil · MCX</span><b class="num">₹7,760 <small>/ barrel</small></b><span class="mc-c dn">▼ 1.10%</span><p>Cheaper oil helps oil marketers, paint and airline stocks, and eases inflation.</p><span class="src">MCX bhavcopy</span></div>
+        <div class="mcx"><span class="mc-l">10-year govt bond yield</span><b class="num">7.27%</b><span class="mc-c up">Down 2 bps from 7.29%</span><p>Yields slipped ahead of the RBI policy. Lower yields are good news for bank bond books.</p><span class="src">FBIL · G-sec par yield</span></div>
       </div>
     </div>
   </div>
@@ -1298,7 +1350,7 @@ const STORIES=[
  {tag:'Futures',chip:'info',h:'FIIs close about 70% of their bets against the Nifty',n:'2.4 lakh → 70,000',vis:'var(--teal)',hap:'Foreign funds held about 2.4 lakh net short Nifty futures contracts on 30 Oct. By Wednesday that was about 70,000, while clients stayed net long.',why:'When short sellers buy back, that buying itself lifts prices. This is called short covering.',you:'Trading Nifty options? Short covering can make up-moves sharper than usual.',src:'NSE · Participant-wise open interest',dur:'0:36',steps:[2.4,0.7]},
  {tag:'Indices',chip:'pos',h:'Banks lead the bounce; PSU banks jump 2.94%',n:'+2.94%',vis:'var(--teal)',hap:'The Nifty PSU Bank index rose 2.94% and Nifty Bank 1.76% to 60,792.40. The Nifty IT index slipped 0.53%.',why:'Bank-led rallies usually reflect confidence in the economy and in loan growth.',you:'Portfolio heavy on IT? Feeling left out on Wednesday is normal. Sectors take turns.',src:'NSE · Daily index closing values',dur:'0:42',steps:[57773.65,59086,59741.25,60792.4]},
  {tag:'Breadth',chip:'pos',h:'Smaller companies beat the Nifty',n:'+1.59%',vis:'var(--teal)',hap:'The Nifty Smallcap 100 rose 1.59% and the Midcap 100 0.81%, against 0.84% for the Nifty 50. India VIX rose 0.77% to 17.56.',why:'When small companies rise with the big ones, buying is spread widely, so the rally is sturdier. A rising VIX says traders still expect bigger swings.',you:'Hold small-cap funds? They tend to move more than the Nifty both ways.',src:'NSE · Daily index closing values, India VIX',dur:'0:38',steps:[0.84,0.81,1.59]},
- {tag:'Commodities',chip:'pos',h:'Silver jumps 2.92%; gold up 0.75% on MCX',n:'+2.92%',vis:'var(--teal)',hap:'MCX silver settled at ₹1,87,910 a kilo, up 2.92%; gold at ₹1,41,580 per 10 grams, up 0.75%.',why:'Precious metals have had a huge run this year.',you:'Buying for a wedding or festival? Prices can swing a few per cent in a single day.',src:'MCX · Bhavcopy',dur:'0:30',steps:[0.75,2.92]}
+ {tag:'Commodities',chip:'pos',h:'Silver jumps 2.92%; gold up 0.75% on MCX',n:'+2.92%',vis:'var(--teal)',hap:'MCX silver settled at ₹1,87,910 a kilo, up 2.92%; gold at ₹1,41,580 per 10 grams, up 0.75%. Crude oil went the other way: down 1.10% to ₹7,760 a barrel.',why:'Precious metals have had a huge run this year.',you:'Buying for a wedding or festival? Prices can swing a few per cent in a single day.',src:'MCX · Bhavcopy',dur:'0:30',steps:[0.75,2.92]}
 ];
 const IPOS=[
  {name:'Northwind Logistics',sector:'Logistics · mainboard',status:['pos','Open · day 1'],size:'₹1,200 cr',band:'₹410–432',lot:'34 shares',step:1,dates:['11 Nov','13 Nov','16 Nov','18 Nov'],sub:[['Institutions',0.4],['HNIs',0.7],['Retail',0.9]],tot:'0.6x'},
@@ -1539,6 +1591,8 @@ const TK=[
  {k:'vix',label:'India VIX',v:17.56,c:0.77,dp:2},
  {k:'gold',label:'Gold MCX',v:141580,c:0.75,dp:0,pre:'₹'},
  {k:'silver',label:'Silver MCX',v:187910,c:2.92,dp:0,pre:'₹'},
+ {k:'crude',label:'Crude MCX',v:7760,c:-1.10,dp:0,pre:'₹'},
+ {k:'usdinr',label:'USD/INR',v:92.41,c:-0.12,dp:2,pre:'₹'},
 ];
 const tkFmt=t=>t.v==null?'':(t.flow&&t.v<0?'−':'')+(t.pre||'')+Math.abs(t.v).toLocaleString('en-IN',{minimumFractionDigits:t.dp,maximumFractionDigits:t.dp})+(t.suf||'');
 const tkCh=t=>t.c==null?'':`${Math.abs(t.c).toFixed(2)}%`;
@@ -1679,5 +1733,5 @@ const start=(location.hash||'#brief').slice(1);
 if(TABS.includes(start)&&start!=='brief')show(start,true);else{scrollTo(0,0);mark('brief')}
 countUp();
 </script>
-<script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento>.daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script><script>/*ipo-timeline-link*/document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gantt');if(!g||e.target.closest('a,button'))return;location.href='app.html#markets/ipos'});</script></body>
+<script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento .daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script><script>/*ipo-timeline-link*/document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gantt');if(!g||e.target.closest('a,button'))return;location.href='app.html#markets/ipos'});</script><script>/*close-returns*/(function(){var b=document.querySelector('.closebar');if(!b)return;function tg(e){var c=e.target.closest('.cb-ix[role=button]');if(!c)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();var o=b.classList.toggle('ret-open');b.querySelectorAll('.cb-ix[role=button]').forEach(function(x){x.setAttribute('aria-expanded',String(o))})}b.addEventListener('click',tg);b.addEventListener('keydown',tg)})();</script></body>
 </html>
