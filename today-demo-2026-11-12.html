@@ -891,7 +891,9 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 .bento>.daycard .weeklist{max-height:none;overflow:visible;flex:none}
 .bento>.daycard .deals{flex:none}
 .bento>.daycard .deal-list{overflow:visible;flex:none}
-.g2:has(>.quick:only-child){grid-template-columns:1fr}
+.dealcard{display:flex;flex-direction:column;contain:size;min-height:420px}
+.dealcard .deals{margin-top:0;padding-top:0;border-top:0}
+.dealcard .deal-list{overflow-y:auto}
 </style>
 <style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.wrap>.stk-strip{display:none!important}.stabs{top:36px!important}</style>
 <style>.bs-back{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:2px;border-radius:9px;border:1px solid var(--border-decorative,rgba(255,255,255,.14));color:var(--text-primary,#F8FAFC)!important;text-decoration:none!important;font-size:17px;line-height:1}.bs-back:hover{background:rgba(127,127,127,.14)}</style>
@@ -974,10 +976,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
       <div class="head"><h2 class="h3" id="dayTitle">Today</h2><button class="linkbtn" id="dayCal">Open in calendar →</button></div>
       <div class="weekstrip" id="weekStrip"></div>
       <div class="weeklist scrolly" id="weekList"></div>
-      <div class="deals">
-        <div class="head" style="margin:0"><span class="eyebrow">Bulk &amp; block deals</span><span class="src" id="dealSrc"></span></div>
-        <div class="deal-list scrolly" id="dealList"></div>
-      </div>
+      
     </div>
       <div class="card movers">
       <div class="head" style="margin:0"><span class="eyebrow">Nifty 100 movers · Wed 11 Nov</span><span class="src">NSE, closing</span></div>
@@ -1007,6 +1006,10 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
         <div class="hit"><span class="chip pos">Expiry</span><div class="what">Sensex weekly options expire today at 3:30 pm<small>BSE · Thu</small></div><span class="fig">Today</span></div>
       </div>
     </div>
+      <div class="card dealcard"><div class="deals">
+        <div class="head" style="margin:0"><span class="eyebrow">Bulk &amp; block deals</span><span class="src" id="dealSrc"></span></div>
+        <div class="deal-list scrolly" id="dealList"></div>
+      </div></div>
     
   </div>
 
