@@ -907,7 +907,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 
 .cb-pv{display:grid;gap:2px;min-width:0}.cb-pv .src{white-space:normal}
 /* brief IPOs: the timeline alone, linking to the IPOs page; the IPO cards live on that page */
-#p-ipos .ipo-row-head,#ipoCards{display:none!important}
+#p-today .ipo-row-head,#ipoCards{display:none!important}
 #gantt [data-ipo],#gantt .g-name{cursor:pointer}
 
 /* close cards v2 */
@@ -960,7 +960,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 .qh-f.up{color:var(--teal)}
 .q-info .qh-k i{background:#4C8DFF}.q-neg .qh-k i{background:var(--slate-500)}.q-rbi .qh-k i{background:var(--indigo-500,#3F5BD9)}.q-warn .qh-k i{background:#F5A524}.q-pos .qh-k i{background:var(--teal)}
 
-.closebar{grid-template-columns:repeat(3,1fr)!important}
+.closebar{grid-template-columns:repeat(2,1fr)!important}
 .bento-l{display:flex;flex-direction:column;gap:var(--space-12);min-width:0;min-height:0}
 .bento-l>.cb-pcr{flex:none;display:grid;padding:var(--space-12) var(--space-16)}
 .bento-l>.daycard{flex:1 1 0;min-height:0}
@@ -978,6 +978,69 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 </style>
 <style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.wrap>.stk-strip{display:none!important}.stabs{top:36px!important}</style>
 <style>.bs-back{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:2px;border-radius:9px;border:1px solid var(--border-decorative,rgba(255,255,255,.14));color:var(--text-primary,#F8FAFC)!important;text-decoration:none!important;font-size:17px;line-height:1}.bs-back:hover{background:rgba(127,127,127,.14)}</style>
+<style>/*edition-rails*/
+:root{--sbw:0px}html.v1sb{--sbw:72px}html.v1sb.v1sb-open{--sbw:232px}
+@media (min-width:1400px){html.v1sb body.brief .wrap{max-width:1200px}}
+.bs-past{margin-left:auto;font-size:13px}
+.fp-g{margin-top:var(--space-12,12px)}
+.fp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fp-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--border-decorative,#252F3F);padding:12px 0;color:inherit;font:inherit;cursor:pointer}
+.fp-list li:first-child .fp-row{border-top:0;padding-top:4px}
+.fp-row:hover b{color:#9FB0FF}
+.fp-n{font:600 13px/1 var(--font-sans);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.fp-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fp-k{font:var(--type-caption);color:var(--text-tertiary)}
+.fp-b b{font:500 15px/1.4 var(--font-sans);color:var(--text-primary)}
+.fp-f{font:600 13px/1 var(--font-sans);color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
+#fpAgenda .fp-row{grid-template-columns:72px minmax(0,1fr)}
+.fp-time{font:600 13px/1.3 var(--font-sans);color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.mk-bento,.mk-inst,.td-bento{margin-top:var(--space-12,12px)}
+.brd{display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:var(--space-12,12px) var(--space-16,16px)}
+.bento-l>.brd{flex:1 1 auto}
+.brd-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--text-secondary)}
+.brd-row b{font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums}.brd-row b.up{color:var(--teal)}
+.brd-row em{font-style:normal;font-weight:500;font-size:12px;color:var(--text-tertiary);margin-left:6px}
+.brd-bar{height:6px;border-radius:99px;background:var(--slate-500,#475569);overflow:hidden}.brd-bar i{display:block;height:100%;background:var(--teal)}
+.brd-note{margin:0;font:var(--type-caption);color:var(--text-tertiary)}
+.td-bento .bento-l>.daycard{min-height:430px}
+.td-r{display:flex;flex-direction:column;gap:var(--space-12,12px);min-width:0}
+.td-r .ipo-sum{margin-bottom:0}.td-r>.card{margin-top:0!important}
+.sc-list{list-style:none;margin:0;padding:0}
+.sc-list li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--border-decorative,#252F3F)}
+.sc-list li:first-child{border-top:0}
+.sc-t{font:600 13px/1.35 var(--font-sans);color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-b{display:flex;flex-direction:column;gap:2px;min-width:0}.sc-b b{font:500 14px/1.35 var(--font-sans);color:var(--text-primary)}.sc-b span{font:var(--type-caption);color:var(--text-tertiary)}
+.sc-list li.past .sc-t,.sc-list li.past b{color:var(--text-tertiary)}
+.sc-list li.next .sc-t{color:#F5B544}.sc-list li.next b::after{content:'Next';margin-left:8px;padding:1px 7px;border-radius:99px;font:600 11px/1.5 var(--font-sans);color:#F5B544;background:rgba(245,181,68,.14);vertical-align:1px}
+.sc-list li.k-ipo .sc-b span::before,.sc-list li.k-fno .sc-b span::before,.sc-list li.k-eco .sc-b span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--teal)}
+.sc-list li.k-fno .sc-b span::before{background:#F5B544}.sc-list li.k-eco .sc-b span::before{background:#9FB0FF}
+@media (min-width:861px){.td-sched .sc-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.td-sched .sc-list li{grid-template-columns:1fr;border-top:2px solid var(--border-decorative,#252F3F);padding:10px 0 0}.td-sched .sc-list li.next{border-top-color:#F5B544}.td-sched .sc-list li.next b::after{display:block;width:max-content;margin:6px 0 0}}
+.edrail{display:none;position:fixed;top:150px;bottom:84px;width:var(--rw);z-index:26;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:none}
+.edrail::-webkit-scrollbar{display:none}
+.edl{left:calc(var(--sbw) + (100vw - var(--sbw) - var(--ww)) / 2 - var(--rw) - 8px)}
+.edr{right:calc((100vw - var(--sbw) - var(--ww)) / 2 - var(--rw) - 8px)}
+.er-card{flex:none;display:flex;flex-direction:column;gap:8px;background:var(--surface-raised,#171B26);border:1px solid var(--border-decorative,#252F3F);border-radius:var(--radius-12,12px);padding:14px 16px}
+.er-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.er-src{font:var(--type-caption);color:var(--text-tertiary)}
+.er-toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.er-toc button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px 8px;border:0;border-radius:8px;background:none;color:var(--text-secondary);font:500 14px/1.2 var(--font-sans);text-align:left;cursor:pointer}
+.er-toc button:hover{background:rgba(63,91,217,.10);color:var(--text-primary)}
+.er-toc button.on{background:rgba(63,91,217,.16);color:var(--text-primary);box-shadow:inset 3px 0 0 #3F5BD9}
+.er-n{font:600 12px/1 var(--font-sans);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.er-m{font:var(--type-caption);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.er-toc button.done .er-m::after{content:' ✓';color:var(--teal)}
+.er-past{align-self:flex-start;margin-top:4px;font-size:13px}
+.er-play{width:100%;justify-content:center}
+.er-streak b{font:600 15px/1.3 var(--font-sans);color:var(--text-primary)}
+.er-dots{display:flex;gap:6px}.er-dots i{flex:1;height:5px;border-radius:99px;background:var(--border-decorative,#252F3F)}.er-dots i.on{background:var(--teal)}
+.er-streak .linkbtn,.edr .linkbtn{align-self:flex-start;font-size:13px}
+.er-foot{margin-top:2px}
+@media (min-width:1680px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(220px,13vw,270px);--ww:min(1200px,calc(100vw - var(--sbw) - 2 * var(--rw) - 96px))}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww)}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
+@media (min-width:1840px){html.v1sb.v1sb-open body.brief{--rw:clamp(220px,13vw,270px);--ww:min(1200px,calc(100vw - var(--sbw) - 2 * var(--rw) - 96px))}html.v1sb.v1sb-open body.brief .wrap{max-width:var(--ww)}html.v1sb.v1sb-open body.brief .edrail{display:flex}html.v1sb.v1sb-open body.brief .td-sched{display:none}}
+/* phone: rows that overflowed a 375px screen */
+.mk-bento>*{min-width:0}
+@media (max-width:720px){#p-learn .learn{grid-template-columns:1fr}#heat{grid-template-columns:repeat(3,1fr)!important}.sechead .up-next{display:none}}
+</style>
 </head>
 <body class="brief">
 <div class="ticker" role="region" aria-label="Live market ticker">
@@ -1026,35 +1089,75 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
   <!-- Short summary: the big date card and market tiles live on Home, so the brief doesn't repeat them.
        The hero markup above stays in the file (hidden here) because Home is built from it. -->
   <section class="brief-sum" aria-label="Today in short">
-    <div class="bs-top"><a class="bs-back" href="app.html" aria-label="Back" title="Back">←</a><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span></div>
+    <div class="bs-top"><a class="bs-back" href="app.html" aria-label="Back" title="Back">←</a><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span><button type="button" class="linkbtn bs-past" data-go="archive">Past editions →</button></div>
   </section>
 </div>
 
 <!-- ===== SECTION TABS ===== -->
 <nav class="stabs" aria-label="Today's sections">
   <div class="wrap" role="tablist" id="tablist">
-    <button class="stab" role="tab" data-tab="brief" aria-selected="true">Brief <span class="min">4m</span><span class="seen">✓</span></button>
+    <button class="stab" role="tab" data-tab="brief" aria-selected="true">Front page <span class="min">1m</span><span class="seen">✓</span></button>
     <button class="stab" role="tab" data-tab="markets" aria-selected="false">Markets <span class="min">2m</span><span class="seen">✓</span></button>
-    <button class="stab" role="tab" data-tab="ipos" aria-selected="false">IPOs <span class="badge">sample</span><span class="seen">✓</span></button>
+    <button class="stab" role="tab" data-tab="news" aria-selected="false">News <span class="min">3m</span><span class="seen">✓</span></button>
+    <button class="stab" role="tab" data-tab="today" aria-selected="false">Today <span class="min">1m</span><span class="seen">✓</span></button>
     <button class="stab" role="tab" data-tab="learn" aria-selected="false">Learn <span class="min">1m</span><span class="seen">✓</span></button>
-    <button class="stab" role="tab" data-tab="archive" aria-selected="false">Archive</button>
   </div>
 </nav>
+
+<aside class="edrail edl" aria-label="In this edition">
+  <div class="er-card">
+    <div class="er-h"><span class="eyebrow">In this edition</span><span class="er-src">No. 144</span></div>
+    <ol class="er-toc" id="erToc">
+      <li><button type="button" data-go="brief"><span class="er-n">01</span><span class="er-t">Front page</span><span class="er-m">1 min</span></button></li>
+      <li><button type="button" data-go="markets"><span class="er-n">02</span><span class="er-t">Markets</span><span class="er-m">2 min</span></button></li>
+      <li><button type="button" data-go="news"><span class="er-n">03</span><span class="er-t">News</span><span class="er-m">3 min</span></button></li>
+      <li><button type="button" data-go="today"><span class="er-n">04</span><span class="er-t">Today</span><span class="er-m">1 min</span></button></li>
+      <li><button type="button" data-go="learn"><span class="er-n">05</span><span class="er-t">Learn</span><span class="er-m" id="erLearnN">0 / 3</span></button></li>
+    </ol>
+    <button type="button" class="linkbtn er-past" data-go="archive">Past editions →</button>
+  </div>
+  <div class="er-card er-listen"><button type="button" class="btn er-play" id="erPlay">▶ Listen to the brief</button><span class="er-src">4:12 · 7 chapters · plays on every tab</span></div>
+  <div class="er-card er-streak"><span class="eyebrow">Keep your streak</span><b id="erLearn">3 ideas left today</b><div class="er-dots" id="erDots"><i></i><i></i><i></i></div><button type="button" class="linkbtn" data-go="learn">Go to Learn →</button></div>
+</aside>
+<aside class="edrail edr" aria-label="Today's schedule">
+  <div class="er-card">
+    <div class="er-h"><span class="eyebrow">Today's schedule</span><span class="er-src">Thu 12 Nov</span></div>
+    <ol class="js-sched sc-list sc-v"></ol>
+    <div class="er-src er-foot">Printed at 7:45 am · times in IST</div>
+    <button type="button" class="linkbtn" data-go="today">Week and IPOs →</button>
+  </div>
+</aside>
 
 <main class="wrap">
 
 <!-- ================= BRIEF ================= -->
-<section class="panel" id="p-brief" aria-label="Brief">
-  <div class="sechead"><span class="no">01</span><h2>Today's brief</h2><span class="min">4 min · or listen</span><span class="up-next">Scroll on for Markets ↓</span></div>
-  
+<section class="panel" id="p-brief" aria-label="Front page">
+  <div class="sechead"><span class="no">01</span><h2>Front page</h2><span class="min">1 min · or listen</span><span class="up-next">Next: Markets ↓</span></div>
   <div class="closebar" role="group" aria-label="Wednesday 11 Nov close">
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Nifty 50</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">25,255.05</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.84%</span><span class="cb-pts">+210.40 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.84%</b></span><span><i>1M</i><b class="up">+2.6%</b></span><span><i>YTD</i><b class="dn">−3.4%</b></span><span><i>1Y</i><b class="dn">−2.5%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Sensex</span><span class="cb-src">BSE · Wed close</span></div><div class="cb-row"><b class="num">81,879.40</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.95%</span><span class="cb-pts">+772.75 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.95%</b></span><span><i>1M</i><b class="up">+2.9%</b></span><span><i>YTD</i><b class="dn">−3.9%</b></span><span><i>1Y</i><b class="dn">−3.6%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
-    <div class="card cb-ix cb-gift up"><div class="cb-top"><span class="cb-nm">GIFT Nifty</span><span class="cb-src">NSE IX · 7:45 am</span></div><div class="cb-row"><b class="num">25,318.50</b></div><div class="cb-sub"><span class="cb-pill">▲ +63.45</span><span class="cb-pts">vs Nifty close</span></div><span class="cb-note">Points to a slightly higher open</span></div>
     
   </div>
-  <div class="bento">
-    
+  <div class="grid g2 fp-g">
+    <div class="card fp-card"><div class="head"><h2 class="h3">Top stories</h2><button class="linkbtn" data-go="news">All 5 in News →</button></div><ol class="fp-list" id="fpTop"></ol></div>
+    <div class="card fp-card"><div class="head"><h2 class="h3">On today's agenda</h2><button class="linkbtn" data-go="today">Full day →</button></div><ul class="fp-list" id="fpAgenda"></ul></div>
+  </div>
+</section>
+
+<!-- ================= MARKETS ================= -->
+<section class="panel" id="p-markets" aria-label="Markets">
+  <div class="sechead"><span class="no">02</span><h2>Markets</h2><span class="asof-pill sm"><i></i>Wed 11 Nov close</span><span class="min">2 min</span><span class="up-next">Next: News ↓</span></div>
+  <div class="grid g3">
+    <div class="card span3 macro">
+      <div class="head" style="margin:0 0 10px"><span class="eyebrow">Rupee, oil and bonds · Wed 11 Nov</span><span class="src">FBIL · MCX</span></div>
+      <div class="mc3">
+        <div class="mcx"><span class="mc-l">Rupee · USD/INR</span><b class="num">₹92.41</b><span class="mc-c up">Rupee 11 paise stronger</span><p>FII buying of ₹12,563 crore brought dollars in, so the rupee firmed a little.</p><span class="src">FBIL reference rate</span></div>
+        <div class="mcx"><span class="mc-l">Crude oil · MCX</span><b class="num">₹7,760 <small>/ barrel</small></b><span class="mc-c dn">▼ 1.10%</span><p>Cheaper oil helps oil marketers, paint and airline stocks, and eases inflation.</p><span class="src">MCX bhavcopy</span></div>
+        <div class="mcx"><span class="mc-l">10-year govt bond yield</span><b class="num">7.27%</b><span class="mc-c up">Down 2 bps from 7.29%</span><p>Yields slipped ahead of the RBI policy. Lower yields are good news for bank bond books.</p><span class="src">FBIL · G-sec par yield</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bento mk-bento">
     <div class="bento-l">
     <div class="card cb-pcr"><div class="cb-g"><svg class="pcr-g" viewBox="0 0 200 118" role="img" aria-label="Put-call ratio 0.98 on a scale from 0.5 to 1.5; 1.0 is balanced">
             <path d="M26.0 96.0 A74 74 0 0 1 66.4 30.1" stroke="var(--slate-500)"/>
@@ -1066,64 +1169,24 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
             <text x="100" y="9" text-anchor="middle">1.0</text>
             <text x="174.0" y="112" text-anchor="middle">1.5</text>
           </svg><div class="pcr-z"><span>more calls</span><span>more puts</span></div></div><div class="cb-pv"><span class="eyebrow" style="white-space:nowrap">Put-call ratio</span><b class="num">0.98</b><span class="cb-ch">Balanced · was 1.15 Mon</span><span class="src">Nifty options · NSE</span></div></div>
-    <div class="card daycard">
-      <div class="head"><h2 class="h3" id="dayTitle">Today</h2><button class="linkbtn" id="dayCal">Open in calendar →</button></div>
-      <div class="weekstrip" id="weekStrip"></div>
-      <div class="weeklist scrolly" id="weekList"></div>
-      
+      <div class="card brd">
+        <div class="head" style="margin:0"><span class="eyebrow">Breadth and fear gauge</span><span class="src">NSE · Wed close</span></div>
+        <div class="brd-row"><span>Nifty 100 stocks that rose</span><b class="num">72 of 100</b></div>
+        <div class="brd-bar" role="img" aria-label="72 of 100 rose"><i style="width:72%"></i></div>
+        <div class="brd-row"><span>Midcap 100</span><b class="num up">+0.81%</b></div>
+        <div class="brd-row"><span>Smallcap 100</span><b class="num up">+1.59%</b></div>
+        <div class="brd-row"><span>India VIX</span><b class="num">17.56<em>▲ 0.77%</em></b></div>
+        <p class="brd-note">Smaller companies rose more than the Nifty, so buying was broad. VIX rose too: traders expect bigger swings.</p>
+      </div>
     </div>
-    </div>
-      <div class="card movers">
+    <div class="card movers">
       <div class="head" style="margin:0"><span class="eyebrow">Nifty 100 movers · Wed 11 Nov</span><span class="src">NSE, closing</span></div>
       <div class="mv-list" role="list" aria-label="Nifty 100 movers · Wed 11 Nov"><div class="mv-row mvu"><span class="ar">▲</span><span class="nm">Bank of Baroda</span><span class="bar"><i style="width:100%"></i></span><b>+5.77%</b></div><div class="mv-row mvu"><span class="ar">▲</span><span class="nm">Mahindra &amp; Mahindra</span><span class="bar"><i style="width:92%"></i></span><b>+5.30%</b></div><div class="mv-row mvu"><span class="ar">▲</span><span class="nm">Samvardhana Motherson</span><span class="bar"><i style="width:83%"></i></span><b>+4.81%</b></div><div class="mv-ref"><span></span><span>Nifty 100 itself</span><span class="bar"></span><b>+0.86%</b></div><div class="mv-row mvd"><span class="ar">▼</span><span class="nm">Adani Ports</span><span class="bar"><i style="width:32%"></i></span><b>−1.84%</b></div><div class="mv-row mvd"><span class="ar">▼</span><span class="nm">LTM</span><span class="bar"><i style="width:37%"></i></span><b>−2.16%</b></div><div class="mv-row mvd"><span class="ar">▼</span><span class="nm">Adani Green Energy</span><span class="bar"><i style="width:56%"></i></span><b>−3.26%</b></div></div>
       <div class="src" style="margin-top:8px">Closing change vs previous close, NSE bhavcopy. 72 of the 100 stocks rose.</div>
       <div class="mv-sec"><div class="head" style="margin:0"><span class="eyebrow">Sectors</span><span class="src">Wednesday · NSE index closing values (sectoral indices)</span></div><div class="heat" id="heat" style="grid-template-columns:repeat(6,1fr)"></div><div class="legend"><span><i style="background:var(--teal)"></i>teal = up</span><span><i style="background:var(--slate-500)"></i>grey = down</span><span>stronger colour = bigger move</span></div></div>
     </div>
   </div>
-
-  <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Top 5 stories">
-    <div class="segs" id="segs"></div>
-    <div id="slide"></div>
-    <div class="slide-foot">
-      <button class="btn primary" id="listenSlide">▶ Listen to this story</button>
-      <div class="navbtns"><button class="round" id="prevS" aria-label="Previous story">←</button><span class="counter num" id="counter">1 / 5</span><button class="round" id="nextS" aria-label="Next story">→</button></div>
-    </div>
-  </div>
-
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card quick">
-      <div class="head"><h2 class="h3">Quick hits</h2><span class="src">6 stories · 1 min</span></div>
-      <div class="qhits">
-        <div class="qh q-info"><div class="qh-t"><span class="qh-k"><i></i>Results</span><span class="qh-s">NSE filing · Wed</span></div><div class="qh-h">Garden Reach Shipbuilders Q2 profit at ₹171.98 crore</div><span class="qh-f up">+11.8%</span></div>
-        <div class="qh q-neg"><div class="qh-t"><span class="qh-k"><i></i>Metals</span><span class="qh-s">NSE filing · Wed</span></div><div class="qh-h">JSW Steel October crude steel output 25.73 lakh tonnes</div><span class="qh-f up">+19%</span></div>
-        <div class="qh q-info"><div class="qh-t"><span class="qh-k"><i></i>Results</span><span class="qh-s">BSE filing · Wed</span></div><div class="qh-h">Popular Vehicles Q2 EBITDA at ₹77.7 crore</div><span class="qh-f up">+56.8%</span></div>
-        <div class="qh q-rbi"><div class="qh-t"><span class="qh-k"><i></i>RBI</span><span class="qh-s">RBI press release · Wed</span></div><div class="qh-h">Banks must show forex charges and processing times upfront</div><span class="qh-f ">New</span></div>
-        <div class="qh q-warn"><div class="qh-t"><span class="qh-k"><i></i>Rule change</span><span class="qh-s">NSE circular · from 28 Oct</span></div><div class="qh-h">Lot sizes changed for 34 F&amp;O stocks: 27 bigger, 7 smaller</div><span class="qh-f ">34</span></div>
-        <div class="qh q-pos"><div class="qh-t"><span class="qh-k"><i></i>Expiry</span><span class="qh-s">BSE · today</span></div><div class="qh-h">Sensex weekly options expire at 3:30 pm</div><span class="qh-f ">Today</span></div>
-      </div>
-    </div>
-      <div class="card dealcard"><div class="deals">
-        <div class="head" style="margin:0"><span class="eyebrow">Bulk &amp; block deals</span><span class="src" id="dealSrc"></span></div>
-        <div class="deal-list scrolly" id="dealList"></div>
-      </div></div>
-    
-  </div>
-
-</section>
-
-<!-- ================= MARKETS ================= -->
-<section class="panel" id="p-markets" aria-label="Markets">
-  <div class="sechead"><span class="no">02</span><h2>Markets desk</h2><span class="asof-pill sm"><i></i>Wed 11 Nov close</span><span class="min">2 min</span><span class="up-next">Next: IPOs ↓</span></div>
-  
-  <div class="grid g3">
-    <div class="card span3 macro">
-      <div class="head" style="margin:0 0 10px"><span class="eyebrow">Rupee, oil and bonds · Wed 11 Nov</span><span class="src">FBIL · MCX</span></div>
-      <div class="mc3">
-        <div class="mcx"><span class="mc-l">Rupee · USD/INR</span><b class="num">₹92.41</b><span class="mc-c up">Rupee 11 paise stronger</span><p>FII buying of ₹12,563 crore brought dollars in, so the rupee firmed a little.</p><span class="src">FBIL reference rate</span></div>
-        <div class="mcx"><span class="mc-l">Crude oil · MCX</span><b class="num">₹7,760 <small>/ barrel</small></b><span class="mc-c dn">▼ 1.10%</span><p>Cheaper oil helps oil marketers, paint and airline stocks, and eases inflation.</p><span class="src">MCX bhavcopy</span></div>
-        <div class="mcx"><span class="mc-l">10-year govt bond yield</span><b class="num">7.27%</b><span class="mc-c up">Down 2 bps from 7.29%</span><p>Yields slipped ahead of the RBI policy. Lower yields are good news for bank bond books.</p><span class="src">FBIL · G-sec par yield</span></div>
-      </div>
-    </div>
+  <div class="grid g3 mk-inst">
     <div class="card inst span3">
       <div class="head" style="margin:0 0 10px"><span class="eyebrow">Institutional activity · Wed 11 Nov</span><span class="src">NSE · cash ₹ cr provisional · F&amp;O participant OI, bhavcopy</span></div>
       <div class="inst-grid">
@@ -1149,30 +1212,74 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
         
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="panel" id="p-news" aria-label="News">
+  <div class="sechead"><span class="no">03</span><h2>News</h2><span class="asof-pill sm"><i></i>Wed 11 Nov</span><span class="min">3 min</span><span class="up-next">Next: Today ↓</span></div>
+  <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Top 5 stories">
+    <div class="segs" id="segs"></div>
+    <div id="slide"></div>
+    <div class="slide-foot">
+      <button class="btn primary" id="listenSlide">▶ Listen to this story</button>
+      <div class="navbtns"><button class="round" id="prevS" aria-label="Previous story">←</button><span class="counter num" id="counter">1 / 5</span><button class="round" id="nextS" aria-label="Next story">→</button></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card quick">
+      <div class="head"><h2 class="h3">Quick hits</h2><span class="src">6 stories · 1 min</span></div>
+      <div class="qhits">
+        <div class="qh q-info"><div class="qh-t"><span class="qh-k"><i></i>Results</span><span class="qh-s">NSE filing · Wed</span></div><div class="qh-h">Garden Reach Shipbuilders Q2 profit at ₹171.98 crore</div><span class="qh-f up">+11.8%</span></div>
+        <div class="qh q-neg"><div class="qh-t"><span class="qh-k"><i></i>Metals</span><span class="qh-s">NSE filing · Wed</span></div><div class="qh-h">JSW Steel October crude steel output 25.73 lakh tonnes</div><span class="qh-f up">+19%</span></div>
+        <div class="qh q-info"><div class="qh-t"><span class="qh-k"><i></i>Results</span><span class="qh-s">BSE filing · Wed</span></div><div class="qh-h">Popular Vehicles Q2 EBITDA at ₹77.7 crore</div><span class="qh-f up">+56.8%</span></div>
+        <div class="qh q-rbi"><div class="qh-t"><span class="qh-k"><i></i>RBI</span><span class="qh-s">RBI press release · Wed</span></div><div class="qh-h">Banks must show forex charges and processing times upfront</div><span class="qh-f ">New</span></div>
+        <div class="qh q-warn"><div class="qh-t"><span class="qh-k"><i></i>Rule change</span><span class="qh-s">NSE circular · from 28 Oct</span></div><div class="qh-h">Lot sizes changed for 34 F&amp;O stocks: 27 bigger, 7 smaller</div><span class="qh-f ">34</span></div>
+        <div class="qh q-pos"><div class="qh-t"><span class="qh-k"><i></i>Expiry</span><span class="qh-s">BSE · today</span></div><div class="qh-h">Sensex weekly options expire at 3:30 pm</div><span class="qh-f ">Today</span></div>
+      </div>
+    </div>
+      <div class="card dealcard"><div class="deals">
+        <div class="head" style="margin:0"><span class="eyebrow">Bulk &amp; block deals</span><span class="src" id="dealSrc"></span></div>
+        <div class="deal-list scrolly" id="dealList"></div>
+      </div></div>
     
   </div>
 </section>
 
-<!-- ================= IPOs ================= -->
-<section class="panel" id="p-ipos" aria-label="IPOs">
-  <div class="sechead"><span class="no">03</span><h2>IPO corner</h2><span class="min">sample layout: no mainboard IPO confirmed this week</span><span class="up-next">Next: Learn ↓</span></div>
-  <div class="ipo-sum">
+<!-- ================= TODAY ================= -->
+<section class="panel" id="p-today" aria-label="Today">
+  <div class="sechead"><span class="no">04</span><h2>Today</h2><span class="min">Thu 12 Nov · what's ahead · 1 min</span><span class="up-next">Next: Learn ↓</span></div>
+  <div class="card td-sched"><div class="head"><h2 class="h3">Today's schedule</h2><span class="src">Printed at 7:45 am · IST</span></div><ol class="js-sched sc-list"></ol></div>
+  <div class="bento td-bento">
+    <div class="bento-l">
+    <div class="card daycard">
+      <div class="head"><h2 class="h3" id="dayTitle">Today</h2><button class="linkbtn" id="dayCal">Open in calendar →</button></div>
+      <div class="weekstrip" id="weekStrip"></div>
+      <div class="weeklist scrolly" id="weekList"></div>
+      
+    </div>
+    </div>
+    <div class="td-r">
+      <div class="head" style="margin:0"><span class="eyebrow">IPOs</span><span class="src">sample layout: no mainboard IPO confirmed this week</span></div>
+      <div class="ipo-sum">
     <div><span class="eyebrow">Open now</span><b>2</b></div>
     <div><span class="eyebrow">Closing today</span><b>1</b></div>
     <div><span class="eyebrow">Listing this week</span><b>1</b></div>
     <div><span class="eyebrow">Coming next week</span><b>1</b></div>
   </div>
-  <div class="ipo-row-head"><span class="src" id="ipoCount"></span><div class="navbtns" id="ipoNav"><button class="round" id="ipoPrev" aria-label="Previous IPOs">←</button><button class="round" id="ipoNext" aria-label="More IPOs">→</button></div></div>
-  <div class="ipo-row" id="ipoCards"></div>
-  <div class="card" style="margin-top:12px">
+      <div class="ipo-row-head"><span class="src" id="ipoCount"></span><div class="navbtns" id="ipoNav"><button class="round" id="ipoPrev" aria-label="Previous IPOs">←</button><button class="round" id="ipoNext" aria-label="More IPOs">→</button></div></div>
+      <div class="ipo-row" id="ipoCards"></div>
+      <div class="card" style="margin-top:12px">
     <div class="head"><h2 class="h3">IPO timeline · November</h2><a class="linkbtn" href="app.html#markets/ipos">All IPO details →</a></div>
     <div class="gantt" id="gantt"></div>
     <div class="legend"><span><i style="background:var(--fin-positive-soft);border:1px solid var(--teal)"></i>bidding window</span><span><i style="background:var(--teal);transform:rotate(45deg)"></i>listing day</span><span><i style="border-left:2px dashed var(--action-primary);width:0;height:10px;border-radius:0"></i>today</span></div>
   </div>
+    </div>
+  </div>
 </section>
 <!-- ================= LEARN ================= -->
 <section class="panel" id="p-learn" aria-label="Learn">
-  <div class="sechead"><span class="no">04</span><h2>Learn in 60 seconds</h2><span class="min">3 ideas from today's news · finish all 3 to keep your streak</span><span class="up-next">Next: Archive ↓</span></div>
+  <div class="sechead"><span class="no">05</span><h2>Learn in 60 seconds</h2><span class="min">3 ideas from today's news · finish all 3 to keep your streak</span><span class="up-next">Next: Past editions ↓</span></div>
   <div class="learn">
     <!-- TERM OF THE DAY -->
     <article class="card lcard">
@@ -1191,7 +1298,7 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
           <text x="150" y="126" font-size="11" font-family="Inter" fill="var(--text-secondary)" text-anchor="middle">2 · Buy back to close</text>
           <text x="304" y="100" font-size="11" font-family="Inter" fill="var(--text-primary)" font-weight="600" text-anchor="end">3 · Buying lifts price</text>
         </svg>
-        <div class="cap"><button class="linkbtn" data-go="markets">Today's FII short covering, in numbers: Markets desk →</button></div>
+        <div class="cap"><button class="linkbtn" data-go="markets">Today's FII short covering, in numbers: Markets →</button></div>
       </div>
       <p class="one">When traders who <b>bet on a fall buy back</b> to close those bets, that buying itself pushes prices up. Most FII shorts have now been covered.</p>
       <div class="lfoot"><button class="got" data-learn="term">✓ Got it</button></div>
@@ -1244,7 +1351,7 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 
 <!-- ================= ARCHIVE ================= -->
 <section class="panel" id="p-archive" aria-label="Archive">
-  <div class="sechead"><span class="no">05</span><h2>Past editions</h2><span class="min">every edition, by date</span></div>
+  <div class="sechead"><h2>Past editions</h2><span class="min">every edition, by date</span></div>
   <input class="search" type="search" placeholder="Search every edition: a company, a topic, a date" aria-label="Search editions">
   <div class="calwrap">
     <div>
@@ -1390,12 +1497,12 @@ const visited=new Set();
 function cover(){}
 
 /* ================= tabs ================= */
-const TABS=['brief','markets','ipos','learn','archive'];
+const TABS=['brief','markets','news','today','learn'];
 /* tabs = sticky navigator over one continuous page */
 const NAV_H=86;let jumpUntil=0;
 function mark(tab){$$('.stab').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)b.classList.add('visited')});
   visited.add(tab);try{history.replaceState(null,'','#'+tab)}catch(e){}}
-function show(tab,instant){const sm=document.getElementById('stkModal');if(sm&&!sm.hidden){sm.hidden=true;document.body.style.overflow=''}if(tab==='calendar'){openCal();return}if(tab==='learn'&&document.body.classList.contains('learn-rail')){const r=document.querySelector('.rail.right');lrShow(lrNextOpen());r.classList.remove('lr-pulse');void r.offsetWidth;r.classList.add('lr-pulse');return}const el=$('#p-'+tab);if(!el)return;mark(tab);jumpUntil=Date.now()+800;
+function show(tab,instant){if(tab==='ipos'||tab==='ipo')tab='today';const sm=document.getElementById('stkModal');if(sm&&!sm.hidden){sm.hidden=true;document.body.style.overflow=''}if(tab==='calendar'){openCal();return}if(tab==='learn'&&document.body.classList.contains('learn-rail')){const r=document.querySelector('.rail.right');lrShow(lrNextOpen());r.classList.remove('lr-pulse');void r.offsetWidth;r.classList.add('lr-pulse');return}const el=$('#p-'+tab);if(!el)return;mark(tab);jumpUntil=Date.now()+800;
   scrollTo({top:el.getBoundingClientRect().top+scrollY-NAV_H+1,behavior:instant?'auto':'smooth'})}
 function spy(){if(Date.now()<jumpUntil)return;let cur='brief';
   for(const t of TABS){const p=$('#p-'+t);if(!p.offsetParent)continue;if(p.getBoundingClientRect().top<=NAV_H+140)cur=t}
@@ -1712,7 +1819,7 @@ function lrShow(i){const prev=lrI;lrI=(i+LCARDS.length)%LCARDS.length;const r=ra
   [...$('#lrDots').children].forEach((d,j)=>{d.classList.toggle('on',j===lrI);d.classList.toggle('done',LRN.has(LEARN_IDS[j]))})}
 function lrPlace(){const r=LR_MQ.matches&&!document.body.classList.contains('brief');document.body.classList.toggle('learn-rail',r);
   LCARDS.forEach(c=>{c.classList.remove('lr-off');c.inert=false;(r?$('#lrStage'):LGRID).appendChild(c)});
-  $('#p-ipos .up-next').textContent=r?'Next: Archive ↓':'Next: Learn ↓';$('#p-archive .sechead .no').textContent=r?'04':'05';lrShow(lrI)}
+  lrShow(lrI)}
 const lrNextOpen=()=>{const k=LEARN_IDS.findIndex(x=>!LRN.has(x));return k<0?lrI:k};
 $('#lrPrev').onclick=()=>lrShow(lrI-1);$('#lrNext').onclick=()=>lrShow(lrI+1);
 const RR=$('.rail.right');RR.addEventListener('mouseenter',()=>lrHold=true);RR.addEventListener('mouseleave',()=>lrHold=false);
@@ -1732,8 +1839,39 @@ LR_MQ.addEventListener('change',lrSync);addEventListener('resize',lrSync);lrPlac
 /* ================= start ================= */
 try{history.scrollRestoration='manual'}catch(e){}
 const start=(location.hash||'#brief').slice(1);
-if(TABS.includes(start)&&start!=='brief')show(start,true);else{scrollTo(0,0);mark('brief')}
+if((TABS.includes(start)||start==='ipos'||start==='ipo'||start==='archive')&&start!=='brief')show(start,true);else{scrollTo(0,0);mark('brief')}
 countUp();
 </script>
-<script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento .daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script><script>/*ipo-timeline-link*/document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gantt');if(!g||e.target.closest('a,button'))return;location.href='app.html#markets/ipos'});</script><script>/*close-returns*/(function(){var b=document.querySelector('.closebar');if(!b)return;function tg(e){var c=e.target.closest('.cb-ix[role=button]');if(!c)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();var o=b.classList.toggle('ret-open');b.querySelectorAll('.cb-ix[role=button]').forEach(function(x){x.setAttribute('aria-expanded',String(o))})}b.addEventListener('click',tg);b.addEventListener('keydown',tg)})();</script></body>
+<script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento .daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script><script>/*ipo-timeline-link*/document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gantt');if(!g||e.target.closest('a,button'))return;location.href='app.html#markets/ipos'});</script><script>/*close-returns*/(function(){var b=document.querySelector('.closebar');if(!b)return;function tg(e){var c=e.target.closest('.cb-ix[role=button]');if(!c)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();var o=b.classList.toggle('ret-open');b.querySelectorAll('.cb-ix[role=button]').forEach(function(x){x.setAttribute('aria-expanded',String(o))})}b.addEventListener('click',tg);b.addEventListener('keydown',tg)})();</script><script>/*edition-rails*/(function(){if(typeof TABS==='undefined')return;
+var SCHED=[{t:'7:45 am',m:465,h:'GIFT Nifty points higher',s:'NSE IX · 25,318.50, +63 pts'},
+{t:'9:00 am',m:540,h:'Pre-open session',s:'NSE · BSE'},
+{t:'9:15 am',m:555,h:'Market opens',s:'NSE · BSE'},
+{t:'10:00 am',m:600,h:'Kestrel Energy lists',s:'IPO · NSE and BSE',k:'ipo'},
+{t:'3:30 pm',m:930,h:'Market closes; Sensex weekly expiry',s:'F&O · BSE',k:'fno'},
+{t:'4:00 pm',m:960,h:'CPI inflation (October)',s:'Economy · MoSPI',k:'eco'}];
+function ist(){var d=new Date();return (d.getUTCHours()*60+d.getUTCMinutes()+330)%1440}
+function sched(){var n=ist(),nx=-1;for(var i=0;i<SCHED.length;i++)if(SCHED[i].m>n){nx=i;break}
+  var h=SCHED.map(function(e,i){return '<li class="'+(e.m<=n?'past':'')+(i===nx?' next':'')+(e.k?' k-'+e.k:'')+'"><span class="sc-t">'+e.t+'</span><span class="sc-b"><b>'+e.h+'</b><span>'+e.s+'</span></span></li>'}).join('');
+  document.querySelectorAll('.js-sched').forEach(function(o){o.innerHTML=h})}
+sched();setInterval(sched,60000);
+var fp=document.getElementById('fpTop');
+if(fp){fp.innerHTML=STORIES.slice(0,3).map(function(s,i){return '<li><button type="button" class="fp-row" data-story="'+i+'"><span class="fp-n">'+(i+1)+'</span><span class="fp-b"><span class="fp-k">'+s.tag+'</span><b>'+s.h+'</b></span><span class="fp-f">'+s.n+'</span></button></li>'}).join('');
+  fp.addEventListener('click',function(e){var b=e.target.closest('[data-story]');if(!b)return;go(+b.dataset.story);show('news')})}
+var ag=document.getElementById('fpAgenda');
+if(ag)ag.innerHTML=SCHED.filter(function(e){return e.k}).map(function(e){return '<li><button type="button" class="fp-row" data-go="today"><span class="fp-time">'+e.t+'</span><span class="fp-b"><span class="fp-k">'+e.s+'</span><b>'+e.h+'</b></span></button></li>'}).join('');
+var toc=document.getElementById('erToc');
+function sync(){if(!toc)return;var s=document.querySelector('.stab[aria-selected="true"]'),cur=s&&s.dataset.tab;
+  toc.querySelectorAll('[data-go]').forEach(function(b){var k=b.dataset.go;b.classList.toggle('on',k===cur);b.classList.toggle('done',k!==cur&&visited.has(k)&&k!=='learn')});
+  var n=LEARN_IDS.filter(function(x){return LRN.has(x)}).length;
+  document.getElementById('erLearnN').textContent=n+' / 3';
+  document.getElementById('erLearn').textContent=n>=3?'Streak kept for today':(3-n)+' idea'+(3-n===1?'':'s')+' left today';
+  [].forEach.call(document.querySelectorAll('#erDots i'),function(d,j){d.classList.toggle('on',j<n)})}
+var _mark=mark;mark=function(x){_mark(x);sync()};sync();
+document.addEventListener('click',function(e){if(e.target.closest('.got'))setTimeout(sync,60)});
+var pb=document.getElementById('erPlay');
+if(pb)pb.onclick=function(){play(!playing);pb.textContent=playing?'❚❚ Pause the brief':'▶ Listen to the brief'};
+/* the front page grew after the first jump, so jump to a linked section again */
+var h=location.hash.slice(1);if(h&&h!=='brief'&&(TABS.indexOf(h)>=0||h==='ipos'||h==='ipo'||h==='archive'))show(h,true);
+})();</script>
+</body>
 </html>
