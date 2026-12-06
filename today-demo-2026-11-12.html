@@ -1014,7 +1014,7 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 .sc-list li.next .sc-t{color:#F5B544}.sc-list li.next b::after{content:'Next';margin-left:8px;padding:1px 7px;border-radius:99px;font:600 11px/1.5 var(--font-sans);color:#F5B544;background:rgba(245,181,68,.14);vertical-align:1px}
 .sc-list li.k-ipo .sc-b span::before,.sc-list li.k-fno .sc-b span::before,.sc-list li.k-eco .sc-b span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--teal)}
 .sc-list li.k-fno .sc-b span::before{background:#F5B544}.sc-list li.k-eco .sc-b span::before{background:#9FB0FF}
-@media (min-width:861px){.td-sched .sc-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.td-sched .sc-list li{grid-template-columns:1fr;border-top:2px solid var(--border-decorative,#252F3F);padding:10px 0 0}.td-sched .sc-list li.next{border-top-color:#F5B544}.td-sched .sc-list li.next b::after{display:block;width:max-content;margin:6px 0 0}}
+@media (min-width:861px){.td-sched .sc-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.td-sched .sc-list li{grid-template-columns:1fr;border-top:2px solid var(--border-decorative,#252F3F);padding:10px 0 0}.td-sched .sc-list li.next{border-top-color:#F5B544}.td-sched .sc-list li.next b::after{display:block;width:max-content;margin:6px 0 0}}
 .edrail{display:none;position:fixed;top:150px;bottom:84px;width:var(--rw);z-index:26;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:none}
 .edrail::-webkit-scrollbar{display:none}
 .edl{left:calc(var(--sbw) + (100vw - var(--sbw) - var(--ww)) / 2 - var(--rw) - 8px)}
@@ -1843,8 +1843,7 @@ if((TABS.includes(start)||start==='ipos'||start==='ipo'||start==='archive')&&sta
 countUp();
 </script>
 <script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento .daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script><script>/*ipo-timeline-link*/document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gantt');if(!g||e.target.closest('a,button'))return;location.href='app.html#markets/ipos'});</script><script>/*close-returns*/(function(){var b=document.querySelector('.closebar');if(!b)return;function tg(e){var c=e.target.closest('.cb-ix[role=button]');if(!c)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();var o=b.classList.toggle('ret-open');b.querySelectorAll('.cb-ix[role=button]').forEach(function(x){x.setAttribute('aria-expanded',String(o))})}b.addEventListener('click',tg);b.addEventListener('keydown',tg)})();</script><script>/*edition-rails*/(function(){if(typeof TABS==='undefined')return;
-var SCHED=[{t:'7:45 am',m:465,h:'GIFT Nifty points higher',s:'NSE IX · 25,318.50, +63 pts'},
-{t:'9:00 am',m:540,h:'Pre-open session',s:'NSE · BSE'},
+var SCHED=[{t:'9:00 am',m:540,h:'Pre-open session',s:'NSE · BSE'},
 {t:'9:15 am',m:555,h:'Market opens',s:'NSE · BSE'},
 {t:'10:00 am',m:600,h:'Kestrel Energy lists',s:'IPO · NSE and BSE',k:'ipo'},
 {t:'3:30 pm',m:930,h:'Market closes; Sensex weekly expiry',s:'F&O · BSE',k:'fno'},
