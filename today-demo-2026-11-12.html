@@ -881,6 +881,17 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
   .facts{grid-template-columns:1fr 1fr}
   .calbar .month h2{min-width:0;font:var(--type-title)}
 }
+
+/* brief: the week card takes the month calendar's place; the whole card scrolls as one (events + bulk & block deals) */
+.bento>.daycard{overflow-y:auto;scrollbar-width:thin}
+.bento>.daycard>.head,.bento>.daycard .weekstrip{position:sticky;z-index:2;background:var(--surface-raised,var(--bg-card,#141A24))}
+.bento>.daycard>.head{top:calc(-1 * var(--space-16,16px));padding-top:var(--space-16,16px);margin-top:calc(-1 * var(--space-16,16px))}
+.bento>.daycard>.head{flex-wrap:nowrap;gap:8px;white-space:nowrap}.bento>.daycard>.head .h3{font-size:16px}.bento>.daycard>.head .linkbtn{font-size:13px}
+.bento>.daycard .weekstrip{top:var(--dc-head,19px);padding:6px 0 6px;margin-top:0}
+.bento>.daycard .weeklist{max-height:none;overflow:visible;flex:none}
+.bento>.daycard .deals{flex:none}
+.bento>.daycard .deal-list{overflow:visible;flex:none}
+.g2:has(>.quick:only-child){grid-template-columns:1fr}
 </style>
 <style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.wrap>.stk-strip{display:none!important}.stabs{top:36px!important}</style>
 <style>.bs-back{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:2px;border-radius:9px;border:1px solid var(--border-decorative,rgba(255,255,255,.14));color:var(--text-primary,#F8FAFC)!important;text-decoration:none!important;font-size:17px;line-height:1}.bs-back:hover{background:rgba(127,127,127,.14)}</style>
@@ -959,13 +970,16 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
   
   <div class="bento">
     
-    <div class="card minical" id="miniCard">
-        <div class="head" style="margin:0 0 8px"><span class="eyebrow">November 2026</span><button class="linkbtn" data-go="calendar">Full calendar →</button></div>
-        <div class="mc-grid" id="miniCal" aria-label="November 2026 market calendar. Hover or focus a date to see its events."></div>
-        <div class="mc-legend" id="mcLegend"></div>
-        <div class="mc-tip" id="mcTip" role="tooltip" hidden></div>
+    <div class="card daycard">
+      <div class="head"><h2 class="h3" id="dayTitle">Today</h2><button class="linkbtn" id="dayCal">Open in calendar →</button></div>
+      <div class="weekstrip" id="weekStrip"></div>
+      <div class="weeklist scrolly" id="weekList"></div>
+      <div class="deals">
+        <div class="head" style="margin:0"><span class="eyebrow">Bulk &amp; block deals</span><span class="src" id="dealSrc"></span></div>
+        <div class="deal-list scrolly" id="dealList"></div>
       </div>
-    <div class="card movers">
+    </div>
+      <div class="card movers">
       <div class="head" style="margin:0"><span class="eyebrow">Nifty 100 movers · Wed 11 Nov</span><span class="src">NSE, closing</span></div>
       <div class="mv-list" role="list" aria-label="Nifty 100 movers · Wed 11 Nov"><div class="mv-row mvu"><span class="ar">▲</span><span class="nm">Bank of Baroda</span><span class="bar"><i style="width:100%"></i></span><b>+5.77%</b></div><div class="mv-row mvu"><span class="ar">▲</span><span class="nm">Mahindra &amp; Mahindra</span><span class="bar"><i style="width:92%"></i></span><b>+5.30%</b></div><div class="mv-row mvu"><span class="ar">▲</span><span class="nm">Samvardhana Motherson</span><span class="bar"><i style="width:83%"></i></span><b>+4.81%</b></div><div class="mv-ref"><span></span><span>Nifty 100 itself</span><span class="bar"></span><b>+0.86%</b></div><div class="mv-row mvd"><span class="ar">▼</span><span class="nm">Adani Ports</span><span class="bar"><i style="width:32%"></i></span><b>−1.84%</b></div><div class="mv-row mvd"><span class="ar">▼</span><span class="nm">LTM</span><span class="bar"><i style="width:37%"></i></span><b>−2.16%</b></div><div class="mv-row mvd"><span class="ar">▼</span><span class="nm">Adani Green Energy</span><span class="bar"><i style="width:56%"></i></span><b>−3.26%</b></div></div>
       <div class="src" style="margin-top:8px">Closing change vs previous close, NSE bhavcopy. 72 of the 100 stocks rose.</div>
@@ -993,15 +1007,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
         <div class="hit"><span class="chip pos">Expiry</span><div class="what">Sensex weekly options expire today at 3:30 pm<small>BSE · Thu</small></div><span class="fig">Today</span></div>
       </div>
     </div>
-    <div class="card daycard">
-      <div class="head"><h2 class="h3" id="dayTitle">Today</h2><button class="linkbtn" id="dayCal">Open in calendar →</button></div>
-      <div class="weekstrip" id="weekStrip"></div>
-      <div class="weeklist scrolly" id="weekList"></div>
-      <div class="deals">
-        <div class="head" style="margin:0"><span class="eyebrow">Bulk &amp; block deals</span><span class="src" id="dealSrc"></span></div>
-        <div class="deal-list scrolly" id="dealList"></div>
-      </div>
-    </div>
+    
   </div>
 
 </section>
@@ -1437,7 +1443,7 @@ $('#icsBtn').onclick=()=>ics(EVENTS.filter(e=>filters.has(e.t)&&e.d>=TODAY));
 renderCal();
 
 /* ================= MINI CALENDAR (hero) ================= */
-(function(){const base=new Date(2026,10,1),grid=$('#miniCal'),tip=$('#mcTip'),card=$('#miniCard');
+(function(){const base=new Date(2026,10,1),grid=$('#miniCal'),tip=$('#mcTip'),card=$('#miniCard');if(!grid)return;
   grid.innerHTML=['M','T','W','T','F','S','S'].map(d=>`<div class="mc-dow">${d}</div>`).join('')+monthCells(base).map(d=>{
     const ev=evOn(d),out=d.getMonth()!==base.getMonth(),hol=ev.some(e=>e.t==='hol'&&e.title.includes('holiday'));
     const cls=[out?'out':'',[0,6].includes(d.getDay())?'wknd':'',same(d,TODAY)?'today':'',d<TODAY&&!same(d,TODAY)?'past':'',hol?'hol':''].join(' ');
@@ -1646,5 +1652,5 @@ const start=(location.hash||'#brief').slice(1);
 if(TABS.includes(start)&&start!=='brief')show(start,true);else{scrollTo(0,0);mark('brief')}
 countUp();
 </script>
-</body>
+<script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento>.daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script></body>
 </html>
