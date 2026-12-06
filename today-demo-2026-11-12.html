@@ -107,7 +107,7 @@ button{font-family:var(--font-sans)}
 .idx-card .ix .lv{font:600 18px/1.25 var(--font-sans);margin:4px 0 2px}
 .idx-card .idx-src{margin-top:2px}
 /* institutional activity: one tug-of-war bar per period, futures shorts, put-call gauge */
-.inst-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:var(--space-24)}
+.inst-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--space-24)}
 .flows{display:grid;gap:18px;align-content:start}
 .tw-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:var(--type-caption);color:var(--text-tertiary);margin-bottom:6px}
 .tw-h b{font:var(--type-data);color:var(--text-primary);font-variant-numeric:tabular-nums}
@@ -894,6 +894,21 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 .dealcard{display:flex;flex-direction:column;contain:size;min-height:420px}
 .dealcard .deals{margin-top:0;padding-top:0;border-top:0}
 .dealcard .deal-list{overflow-y:auto}
+
+/* brief top: where Nifty and Sensex closed, and the put-call ratio, above the week card */
+.closebar{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:var(--space-12);margin-bottom:var(--space-12)}
+.closebar .card{padding:var(--space-12) var(--space-16);display:grid;gap:4px;align-content:center}
+.closebar .num{font:600 24px/1.15 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.closebar .cb-ch{font:var(--type-caption);color:var(--text-tertiary)}.closebar .cb-ch.up{color:var(--fig-pos,var(--teal))}.closebar .cb-ch.dn{color:var(--slate-500)}
+.closebar .src{font:var(--type-caption);color:var(--text-tertiary);opacity:.8}
+.cb-pcr{grid-template-columns:110px 1fr;column-gap:var(--space-16);align-items:center}
+.cb-g .pcr-g{max-width:120px}.cb-g .pcr-z{font-size:9px}
+@media (max-width:720px){.closebar{grid-template-columns:1fr 1fr}.cb-pcr{grid-column:1/-1}}
+
+.cb-pv{display:grid;gap:2px;min-width:0}.cb-pv .src{white-space:normal}
+/* brief IPOs: the timeline alone, linking to the IPOs page; the IPO cards live on that page */
+#p-ipos .ipo-row-head,#ipoCards{display:none!important}
+#gantt [data-ipo],#gantt .g-name{cursor:pointer}
 </style>
 <style>/* V1: the old Springpad top nav is not needed; the sidebar and app tabs do this */header.topbar{display:none!important}.wrap>.stk-strip{display:none!important}.stabs{top:36px!important}</style>
 <style>.bs-back{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:2px;border-radius:9px;border:1px solid var(--border-decorative,rgba(255,255,255,.14));color:var(--text-primary,#F8FAFC)!important;text-decoration:none!important;font-size:17px;line-height:1}.bs-back:hover{background:rgba(127,127,127,.14)}</style>
@@ -970,6 +985,20 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 <section class="panel" id="p-brief" aria-label="Brief">
   <div class="sechead"><span class="no">01</span><h2>Today's brief</h2><span class="min">4 min · or listen</span><span class="up-next">Scroll on for Markets ↓</span></div>
   
+  <div class="closebar" role="group" aria-label="Wednesday 11 Nov close">
+    <div class="card cb-ix"><span class="eyebrow">Nifty 50 · Wed 11 Nov close</span><b class="num">25,255.05</b><span class="cb-ch up">▲ +210.40 · +0.84%</span><span class="src">NSE</span></div>
+    <div class="card cb-ix"><span class="eyebrow">Sensex · Wed 11 Nov close</span><b class="num">81,879.40</b><span class="cb-ch up">▲ +772.75 · +0.95%</span><span class="src">BSE</span></div>
+    <div class="card cb-pcr"><div class="cb-g"><svg class="pcr-g" viewBox="0 0 200 118" role="img" aria-label="Put-call ratio 0.98 on a scale from 0.5 to 1.5; 1.0 is balanced">
+            <path d="M26.0 96.0 A74 74 0 0 1 66.4 30.1" stroke="var(--slate-500)"/>
+            <path d="M70.6 28.1 A74 74 0 0 1 129.4 28.1" stroke="var(--border-control)" opacity=".45"/>
+            <path d="M133.6 30.1 A74 74 0 0 1 174.0 96.0" stroke="var(--teal)"/>
+            <line x1="100" y1="96" x2="96.4" y2="38.1" class="needle"/>
+            <circle cx="100" cy="96" r="5" class="hub"/>
+            <text x="26.0" y="112" text-anchor="middle">0.5</text>
+            <text x="100" y="9" text-anchor="middle">1.0</text>
+            <text x="174.0" y="112" text-anchor="middle">1.5</text>
+          </svg><div class="pcr-z"><span>more calls</span><span>more puts</span></div></div><div class="cb-pv"><span class="eyebrow" style="white-space:nowrap">Put-call ratio</span><b class="num">0.98</b><span class="cb-ch">Balanced · was 1.15 Mon</span><span class="src">Nifty options · NSE</span></div></div>
+  </div>
   <div class="bento">
     
     <div class="card daycard">
@@ -1018,13 +1047,8 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 <!-- ================= MARKETS ================= -->
 <section class="panel" id="p-markets" aria-label="Markets">
   <div class="sechead"><span class="no">02</span><h2>Markets desk</h2><span class="asof-pill sm"><i></i>Wed 11 Nov close</span><span class="min">2 min</span><span class="up-next">Next: IPOs ↓</span></div>
-  <div class="mk-top">
-    <div class="takeaways">
-      <div><span class="eyebrow">Takeaway 1</span><br>Foreign money came back in size while domestic funds booked profits; FIIs also unwound most of their bets against the Nifty.</div>
-      <div><span class="eyebrow">Takeaway 2</span><br>Public-sector banks led and smaller companies beat the Nifty; the Nifty IT index slipped 0.53%.</div>
-    </div>
-  </div>
-  <div class="grid g3" style="margin-top:12px">
+  
+  <div class="grid g3">
     <div class="card inst span3">
       <div class="head" style="margin:0 0 10px"><span class="eyebrow">Institutional activity · Wed 11 Nov</span><span class="src">NSE · cash ₹ cr provisional · F&amp;O participant OI, bhavcopy</span></div>
       <div class="inst-grid">
@@ -1047,21 +1071,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
           <div class="note">Down about 70%: foreign funds closed most of their bets against the Nifty.</div>
           <div class="kv"><span>Clients net long, Nifty futures</span><b>67,000</b></div>
         </div>
-        <div class="ipanel">
-          <div class="tw-h"><span>Put-call ratio · Nifty options</span><span>all expiries</span></div>
-          <svg class="pcr-g" viewBox="0 0 200 118" role="img" aria-label="Put-call ratio 0.98 on a scale from 0.5 to 1.5; 1.0 is balanced">
-            <path d="M26.0 96.0 A74 74 0 0 1 66.4 30.1" stroke="var(--slate-500)"/>
-            <path d="M70.6 28.1 A74 74 0 0 1 129.4 28.1" stroke="var(--border-control)" opacity=".45"/>
-            <path d="M133.6 30.1 A74 74 0 0 1 174.0 96.0" stroke="var(--teal)"/>
-            <line x1="100" y1="96" x2="96.4" y2="38.1" class="needle"/>
-            <circle cx="100" cy="96" r="5" class="hub"/>
-            <text x="26.0" y="112" text-anchor="middle">0.5</text>
-            <text x="100" y="9" text-anchor="middle">1.0</text>
-            <text x="174.0" y="112" text-anchor="middle">1.5</text>
-          </svg>
-          <div class="pcr-z"><span>more calls</span><span>more puts</span></div>
-          <div class="pcr-v"><b>0.98</b><span>balanced · 1.15 on Mon 9 Nov</span></div>
-        </div>
+        
       </div>
     </div>
     <div class="card span3">
@@ -1087,7 +1097,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
   <div class="ipo-row-head"><span class="src" id="ipoCount"></span><div class="navbtns" id="ipoNav"><button class="round" id="ipoPrev" aria-label="Previous IPOs">←</button><button class="round" id="ipoNext" aria-label="More IPOs">→</button></div></div>
   <div class="ipo-row" id="ipoCards"></div>
   <div class="card" style="margin-top:12px">
-    <div class="head"><h2 class="h3">IPO timeline · November</h2><button class="linkbtn" id="ipoInCal">Open in calendar →</button></div>
+    <div class="head"><h2 class="h3">IPO timeline · November</h2><a class="linkbtn" href="app.html#markets/ipos">All IPO details →</a></div>
     <div class="gantt" id="gantt"></div>
     <div class="legend"><span><i style="background:var(--fin-positive-soft);border:1px solid var(--teal)"></i>bidding window</span><span><i style="background:var(--teal);transform:rotate(45deg)"></i>listing day</span><span><i style="border-left:2px dashed var(--action-primary);width:0;height:10px;border-radius:0"></i>today</span></div>
   </div>
@@ -1409,7 +1419,7 @@ $('#ipoCards').innerHTML=[...IPOS].sort((a,b)=>IPO_RANK(a)-IPO_RANK(b)).map(p=>{
   let h=`<div class="axis"><span></span><div class="ticks">${[1,8,15,22,29].map(d=>`<span style="left:${x(d)}">${d} Nov</span>`).join('')}</div></div>`;
   h+=rows.map(([n,a,b,l])=>`<div class="row"><b style="font:var(--type-label)">${n}</b><div class="track"><div class="bar" style="left:${x(a)};width:calc(${x(b)} - ${x(a)})" title="Bidding ${a}–${b} Nov"></div>${l?`<div class="list" style="left:${x(l)}" title="Lists ${l} Nov"></div>`:''}<div class="today" style="left:${x(11)}"></div></div></div>`).join('');
   $('#gantt').innerHTML=h})();
-$('#ipoInCal').onclick=()=>{filters=new Set(['ipo']);show('calendar');renderCal()};
+($('#ipoInCal')||{}).onclick=()=>{filters=new Set(['ipo']);show('calendar');renderCal()};
 
 /* ================= CALENDAR ================= */
 let cur=new Date(2026,10,1),sel=new Date(TODAY),view='month',filters=new Set(Object.keys(TYPES));
@@ -1655,5 +1665,5 @@ const start=(location.hash||'#brief').slice(1);
 if(TABS.includes(start)&&start!=='brief')show(start,true);else{scrollTo(0,0);mark('brief')}
 countUp();
 </script>
-<script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento>.daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script></body>
+<script>/*daycard-sticky*/addEventListener('load',function(){var d=document.querySelector('.bento>.daycard');if(!d)return;var h=d.querySelector('.head');function f(){d.style.setProperty('--dc-head',(h.offsetHeight-16)+'px')}f();addEventListener('resize',f)});</script><script>/*ipo-timeline-link*/document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gantt');if(!g||e.target.closest('a,button'))return;location.href='app.html#markets/ipos'});</script></body>
 </html>
