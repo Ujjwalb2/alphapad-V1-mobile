@@ -1017,8 +1017,7 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 @media (min-width:861px){.td-sched .sc-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.td-sched .sc-list li{grid-template-columns:1fr;border-top:2px solid var(--border-decorative,#252F3F);padding:10px 0 0}.td-sched .sc-list li.next{border-top-color:#F5B544}.td-sched .sc-list li.next b::after{display:block;width:max-content;margin:6px 0 0}}
 .edrail{display:none;position:fixed;top:150px;bottom:84px;width:var(--rw);z-index:26;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:none}
 .edrail::-webkit-scrollbar{display:none}
-.edl{left:calc(var(--sbw) + (100vw - var(--sbw) - var(--ww)) / 2 - var(--rw) - 8px)}
-.edr{right:calc((100vw - var(--sbw) - var(--ww)) / 2 - var(--rw) - 8px)}
+.edr{left:calc(var(--sbw) + var(--ml) + var(--ww) - 16px + var(--g))}
 .er-card{flex:none;display:flex;flex-direction:column;gap:8px;background:var(--surface-raised,#171B26);border:1px solid var(--border-decorative,#252F3F);border-radius:var(--radius-12,12px);padding:14px 16px}
 .er-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
 .er-src{font:var(--type-caption);color:var(--text-tertiary)}
@@ -1035,8 +1034,8 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 .er-dots{display:flex;gap:6px}.er-dots i{flex:1;height:5px;border-radius:99px;background:var(--border-decorative,#252F3F)}.er-dots i.on{background:var(--teal)}
 .er-streak .linkbtn,.edr .linkbtn{align-self:flex-start;font-size:13px}
 .er-foot{margin-top:2px}
-@media (min-width:1680px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(220px,13vw,270px);--ww:min(1200px,calc(100vw - var(--sbw) - 2 * var(--rw) - 96px))}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww)}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
-@media (min-width:1840px){html.v1sb.v1sb-open body.brief{--rw:clamp(220px,13vw,270px);--ww:min(1200px,calc(100vw - var(--sbw) - 2 * var(--rw) - 96px))}html.v1sb.v1sb-open body.brief .wrap{max-width:var(--ww)}html.v1sb.v1sb-open body.brief .edrail{display:flex}html.v1sb.v1sb-open body.brief .td-sched{display:none}}
+@media (min-width:1600px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(240px,14vw,290px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
+@media (min-width:1720px){html.v1sb.v1sb-open body.brief{--rw:clamp(240px,14vw,290px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb.v1sb-open body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb.v1sb-open body.brief .edrail{display:flex}html.v1sb.v1sb-open body.brief .td-sched{display:none}}
 /* phone: rows that overflowed a 375px screen */
 .mk-bento>*{min-width:0}
 @media (max-width:720px){#p-learn .learn{grid-template-columns:1fr}#heat{grid-template-columns:repeat(3,1fr)!important}.sechead .up-next{display:none}}
@@ -1096,7 +1095,7 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 <!-- ===== SECTION TABS ===== -->
 <nav class="stabs" aria-label="Today's sections">
   <div class="wrap" role="tablist" id="tablist">
-    <button class="stab" role="tab" data-tab="brief" aria-selected="true">Front page <span class="min">1m</span><span class="seen">✓</span></button>
+    <button class="stab" role="tab" data-tab="brief" aria-selected="true">Summary <span class="min">1m</span><span class="seen">✓</span></button>
     <button class="stab" role="tab" data-tab="markets" aria-selected="false">Markets <span class="min">2m</span><span class="seen">✓</span></button>
     <button class="stab" role="tab" data-tab="news" aria-selected="false">News <span class="min">3m</span><span class="seen">✓</span></button>
     <button class="stab" role="tab" data-tab="today" aria-selected="false">Today <span class="min">1m</span><span class="seen">✓</span></button>
@@ -1104,21 +1103,6 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
   </div>
 </nav>
 
-<aside class="edrail edl" aria-label="In this edition">
-  <div class="er-card">
-    <div class="er-h"><span class="eyebrow">In this edition</span><span class="er-src">No. 144</span></div>
-    <ol class="er-toc" id="erToc">
-      <li><button type="button" data-go="brief"><span class="er-n">01</span><span class="er-t">Front page</span><span class="er-m">1 min</span></button></li>
-      <li><button type="button" data-go="markets"><span class="er-n">02</span><span class="er-t">Markets</span><span class="er-m">2 min</span></button></li>
-      <li><button type="button" data-go="news"><span class="er-n">03</span><span class="er-t">News</span><span class="er-m">3 min</span></button></li>
-      <li><button type="button" data-go="today"><span class="er-n">04</span><span class="er-t">Today</span><span class="er-m">1 min</span></button></li>
-      <li><button type="button" data-go="learn"><span class="er-n">05</span><span class="er-t">Learn</span><span class="er-m" id="erLearnN">0 / 3</span></button></li>
-    </ol>
-    <button type="button" class="linkbtn er-past" data-go="archive">Past editions →</button>
-  </div>
-  <div class="er-card er-listen"><button type="button" class="btn er-play" id="erPlay">▶ Listen to the brief</button><span class="er-src">4:12 · 7 chapters · plays on every tab</span></div>
-  <div class="er-card er-streak"><span class="eyebrow">Keep your streak</span><b id="erLearn">3 ideas left today</b><div class="er-dots" id="erDots"><i></i><i></i><i></i></div><button type="button" class="linkbtn" data-go="learn">Go to Learn →</button></div>
-</aside>
 <aside class="edrail edr" aria-label="Today's schedule">
   <div class="er-card">
     <div class="er-h"><span class="eyebrow">Today's schedule</span><span class="er-src">Thu 12 Nov</span></div>
@@ -1131,8 +1115,8 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 <main class="wrap">
 
 <!-- ================= BRIEF ================= -->
-<section class="panel" id="p-brief" aria-label="Front page">
-  <div class="sechead"><span class="no">01</span><h2>Front page</h2><span class="min">1 min · or listen</span><span class="up-next">Next: Markets ↓</span></div>
+<section class="panel" id="p-brief" aria-label="Summary">
+  <div class="sechead"><span class="no">01</span><h2>Summary</h2><span class="min">1 min · or listen</span><span class="up-next">Next: Markets ↓</span></div>
   <div class="closebar" role="group" aria-label="Wednesday 11 Nov close">
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Nifty 50</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">25,255.05</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.84%</span><span class="cb-pts">+210.40 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.84%</b></span><span><i>1M</i><b class="up">+2.6%</b></span><span><i>YTD</i><b class="dn">−3.4%</b></span><span><i>1Y</i><b class="dn">−2.5%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Sensex</span><span class="cb-src">BSE · Wed close</span></div><div class="cb-row"><b class="num">81,879.40</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.95%</span><span class="cb-pts">+772.75 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.95%</b></span><span><i>1M</i><b class="up">+2.9%</b></span><span><i>YTD</i><b class="dn">−3.9%</b></span><span><i>1Y</i><b class="dn">−3.6%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
@@ -1858,17 +1842,6 @@ if(fp){fp.innerHTML=STORIES.slice(0,3).map(function(s,i){return '<li><button typ
   fp.addEventListener('click',function(e){var b=e.target.closest('[data-story]');if(!b)return;go(+b.dataset.story);show('news')})}
 var ag=document.getElementById('fpAgenda');
 if(ag)ag.innerHTML=SCHED.filter(function(e){return e.k}).map(function(e){return '<li><button type="button" class="fp-row" data-go="today"><span class="fp-time">'+e.t+'</span><span class="fp-b"><span class="fp-k">'+e.s+'</span><b>'+e.h+'</b></span></button></li>'}).join('');
-var toc=document.getElementById('erToc');
-function sync(){if(!toc)return;var s=document.querySelector('.stab[aria-selected="true"]'),cur=s&&s.dataset.tab;
-  toc.querySelectorAll('[data-go]').forEach(function(b){var k=b.dataset.go;b.classList.toggle('on',k===cur);b.classList.toggle('done',k!==cur&&visited.has(k)&&k!=='learn')});
-  var n=LEARN_IDS.filter(function(x){return LRN.has(x)}).length;
-  document.getElementById('erLearnN').textContent=n+' / 3';
-  document.getElementById('erLearn').textContent=n>=3?'Streak kept for today':(3-n)+' idea'+(3-n===1?'':'s')+' left today';
-  [].forEach.call(document.querySelectorAll('#erDots i'),function(d,j){d.classList.toggle('on',j<n)})}
-var _mark=mark;mark=function(x){_mark(x);sync()};sync();
-document.addEventListener('click',function(e){if(e.target.closest('.got'))setTimeout(sync,60)});
-var pb=document.getElementById('erPlay');
-if(pb)pb.onclick=function(){play(!playing);pb.textContent=playing?'❚❚ Pause the brief':'▶ Listen to the brief'};
 /* the front page grew after the first jump, so jump to a linked section again */
 var h=location.hash.slice(1);if(h&&h!=='brief'&&(TABS.indexOf(h)>=0||h==='ipos'||h==='ipo'||h==='archive'))show(h,true);
 })();</script>
