@@ -960,7 +960,7 @@ footer{font:var(--type-caption);color:var(--text-tertiary);padding:var(--space-3
 .qh-f.up{color:var(--teal)}
 .q-info .qh-k i{background:#4C8DFF}.q-neg .qh-k i{background:var(--slate-500)}.q-rbi .qh-k i{background:var(--indigo-500,#3F5BD9)}.q-warn .qh-k i{background:#F5A524}.q-pos .qh-k i{background:var(--teal)}
 
-.closebar{grid-template-columns:repeat(2,1fr)!important}
+.closebar{grid-template-columns:repeat(3,1fr)!important}
 .bento-l{display:flex;flex-direction:column;gap:var(--space-12);min-width:0;min-height:0}
 .bento-l>.cb-pcr{flex:none;display:grid;padding:var(--space-12) var(--space-16)}
 .bento-l>.daycard{flex:1 1 0;min-height:0}
@@ -1036,6 +1036,34 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 .er-foot{margin-top:2px}
 @media (min-width:1600px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(240px,14vw,290px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
 @media (min-width:1720px){html.v1sb.v1sb-open body.brief{--rw:clamp(240px,14vw,290px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb.v1sb-open body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb.v1sb-open body.brief .edrail{display:flex}html.v1sb.v1sb-open body.brief .td-sched{display:none}}
+/* India VIX card, indices table, Full day highlight */
+.closebar .cb-vix::before{background:#F5B544}
+.closebar .cb-vix{background:linear-gradient(135deg,rgba(245,181,68,.07),transparent 60%),var(--surface-raised,#171B26)}
+.cb-vix .cb-pill{color:#F5B544;background:rgba(245,181,68,.14)}
+.cb-note{font:var(--type-caption);color:var(--text-tertiary)}
+.idxt{display:flex;flex-direction:column;gap:10px;padding:var(--space-12,12px) var(--space-16,16px)}
+.bento-l>.idxt{flex:1 1 auto}
+.idx-tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.idx-tbl th{font:600 11px/1 var(--font-sans);letter-spacing:.6px;text-transform:uppercase;color:var(--text-tertiary);text-align:right;padding:2px 0 8px}
+.idx-tbl td{padding:8px 0 8px 10px;border-top:1px solid var(--border-decorative,#252F3F);text-align:right;color:var(--text-secondary);white-space:nowrap}
+.idx-tbl th:first-child,.idx-tbl td:first-child{text-align:left;padding-left:0}
+.idx-tbl td:first-child{color:var(--text-primary);font-weight:500}
+.idx-tbl td.p{color:var(--teal);font-weight:600}
+.idx-tbl .ex{font:500 11px/1 var(--font-sans);color:var(--text-tertiary);margin-left:6px}
+.idx-bar{display:inline-block;width:46px;height:5px;border-radius:99px;background:var(--border-decorative,#252F3F);margin-right:8px;vertical-align:middle;overflow:hidden}.idx-bar i{display:block;height:100%;background:var(--teal)}
+.idx-note{margin:0;font:var(--type-caption);color:var(--text-tertiary)}
+@keyframes erPulse{0%{box-shadow:0 0 0 0 rgba(63,91,217,0)}25%{box-shadow:0 0 0 3px rgba(63,91,217,.85)}100%{box-shadow:0 0 0 0 rgba(63,91,217,0)}}
+.edr.er-pulse .er-card{animation:erPulse 1.5s ease 1}
+@media (max-width:720px){.closebar .cb-vix{grid-column:1/-1}.idx-tbl .pts,.idx-bar{display:none}}
+/* wide screens: the audio player sits at the top of the right panel instead of the bottom bar */
+body.dock-rail{padding-bottom:32px!important}
+body.dock-rail .edr{bottom:24px}
+.edr .dock{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:auto;flex:none;background:var(--surface-raised,#171B26);border:1px solid var(--border-decorative,#252F3F);border-radius:var(--radius-12,12px)}
+.edr .dock .wrap{display:grid!important;grid-template-columns:34px minmax(0,1fr) auto auto;column-gap:10px;row-gap:10px;max-width:none!important;margin:0!important;padding:12px 14px!important}
+.edr .dock .wrap>div{grid-column:2/-1}
+.edr .dock .p-title{display:block}.edr .dock .p-sub{display:block;margin:2px 0 0}
+.edr .dock .speed{grid-row:2;grid-column:3}.edr .dock .iconbtn{grid-row:2;grid-column:4}
+.edr .dock .speed,.edr .dock .iconbtn{display:inline-flex!important}
 /* phone: rows that overflowed a 375px screen */
 .mk-bento>*{min-width:0}
 @media (max-width:720px){#p-learn .learn{grid-template-columns:1fr}#heat{grid-template-columns:repeat(3,1fr)!important}.sechead .up-next{display:none}}
@@ -1120,11 +1148,11 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
   <div class="closebar" role="group" aria-label="Wednesday 11 Nov close">
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Nifty 50</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">25,255.05</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.84%</span><span class="cb-pts">+210.40 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.84%</b></span><span><i>1M</i><b class="up">+2.6%</b></span><span><i>YTD</i><b class="dn">−3.4%</b></span><span><i>1Y</i><b class="dn">−2.5%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Sensex</span><span class="cb-src">BSE · Wed close</span></div><div class="cb-row"><b class="num">81,879.40</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.95%</span><span class="cb-pts">+772.75 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.95%</b></span><span><i>1M</i><b class="up">+2.9%</b></span><span><i>YTD</i><b class="dn">−3.9%</b></span><span><i>1Y</i><b class="dn">−3.6%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
-    
+    <div class="card cb-ix cb-vix"><div class="cb-top"><span class="cb-nm">India VIX</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">17.56</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.77%</span><span class="cb-pts">+0.14 pts</span></div><span class="cb-note">Fear gauge up: traders expect bigger swings</span></div>
   </div>
   <div class="grid g2 fp-g">
     <div class="card fp-card"><div class="head"><h2 class="h3">Top stories</h2><button class="linkbtn" data-go="news">All 5 in News →</button></div><ol class="fp-list" id="fpTop"></ol></div>
-    <div class="card fp-card"><div class="head"><h2 class="h3">On today's agenda</h2><button class="linkbtn" data-go="today">Full day →</button></div><ul class="fp-list" id="fpAgenda"></ul></div>
+    <div class="card fp-card"><div class="head"><h2 class="h3">On today's agenda</h2><button class="linkbtn fp-sched">Full day →</button></div><ul class="fp-list" id="fpAgenda"></ul></div>
   </div>
 </section>
 
@@ -1143,6 +1171,11 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
   </div>
   <div class="bento mk-bento">
     <div class="bento-l">
+    <div class="card idxt">
+        <div class="head" style="margin:0"><span class="eyebrow">Indices · Wed 11 Nov</span><span class="src">NSE · BSE closing values</span></div>
+        <table class="idx-tbl"><thead><tr><th>Index</th><th>Close</th><th class="pts">Points</th><th>Change</th></tr></thead><tbody><tr><td>Sensex<span class="ex">BSE</span></td><td>81,879.40</td><td class="pts">+772.75</td><td class="p"><span class="idx-bar"><i style="width:54%"></i></span>+0.95%</td></tr><tr><td>Nifty 50</td><td>25,255.05</td><td class="pts">+210.40</td><td class="p"><span class="idx-bar"><i style="width:48%"></i></span>+0.84%</td></tr><tr><td>Nifty 500</td><td>23,779.30</td><td class="pts">+212.30</td><td class="p"><span class="idx-bar"><i style="width:51%"></i></span>+0.90%</td></tr><tr><td>Nifty Next 50</td><td>73,486.20</td><td class="pts">+696.75</td><td class="p"><span class="idx-bar"><i style="width:55%"></i></span>+0.96%</td></tr><tr><td>Nifty Bank</td><td>60,792.40</td><td class="pts">+1,051.15</td><td class="p"><span class="idx-bar"><i style="width:100%"></i></span>+1.76%</td></tr><tr><td>Midcap 100</td><td>61,519.10</td><td class="pts">+496.55</td><td class="p"><span class="idx-bar"><i style="width:46%"></i></span>+0.81%</td></tr><tr><td>Smallcap 100</td><td>19,489.35</td><td class="pts">+304.30</td><td class="p"><span class="idx-bar"><i style="width:90%"></i></span>+1.59%</td></tr></tbody></table>
+        <p class="idx-note">All up. Smallcaps rose most after banks, and 72 of the 100 Nifty 100 stocks gained: buying was broad.</p>
+      </div>
     <div class="card cb-pcr"><div class="cb-g"><svg class="pcr-g" viewBox="0 0 200 118" role="img" aria-label="Put-call ratio 0.98 on a scale from 0.5 to 1.5; 1.0 is balanced">
             <path d="M26.0 96.0 A74 74 0 0 1 66.4 30.1" stroke="var(--slate-500)"/>
             <path d="M70.6 28.1 A74 74 0 0 1 129.4 28.1" stroke="var(--border-control)" opacity=".45"/>
@@ -1153,15 +1186,7 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
             <text x="100" y="9" text-anchor="middle">1.0</text>
             <text x="174.0" y="112" text-anchor="middle">1.5</text>
           </svg><div class="pcr-z"><span>more calls</span><span>more puts</span></div></div><div class="cb-pv"><span class="eyebrow" style="white-space:nowrap">Put-call ratio</span><b class="num">0.98</b><span class="cb-ch">Balanced · was 1.15 Mon</span><span class="src">Nifty options · NSE</span></div></div>
-      <div class="card brd">
-        <div class="head" style="margin:0"><span class="eyebrow">Breadth and fear gauge</span><span class="src">NSE · Wed close</span></div>
-        <div class="brd-row"><span>Nifty 100 stocks that rose</span><b class="num">72 of 100</b></div>
-        <div class="brd-bar" role="img" aria-label="72 of 100 rose"><i style="width:72%"></i></div>
-        <div class="brd-row"><span>Midcap 100</span><b class="num up">+0.81%</b></div>
-        <div class="brd-row"><span>Smallcap 100</span><b class="num up">+1.59%</b></div>
-        <div class="brd-row"><span>India VIX</span><b class="num">17.56<em>▲ 0.77%</em></b></div>
-        <p class="brd-note">Smaller companies rose more than the Nifty, so buying was broad. VIX rose too: traders expect bigger swings.</p>
-      </div>
+      
     </div>
     <div class="card movers">
       <div class="head" style="margin:0"><span class="eyebrow">Nifty 100 movers · Wed 11 Nov</span><span class="src">NSE, closing</span></div>
@@ -1841,7 +1866,13 @@ var fp=document.getElementById('fpTop');
 if(fp){fp.innerHTML=STORIES.slice(0,3).map(function(s,i){return '<li><button type="button" class="fp-row" data-story="'+i+'"><span class="fp-n">'+(i+1)+'</span><span class="fp-b"><span class="fp-k">'+s.tag+'</span><b>'+s.h+'</b></span><span class="fp-f">'+s.n+'</span></button></li>'}).join('');
   fp.addEventListener('click',function(e){var b=e.target.closest('[data-story]');if(!b)return;go(+b.dataset.story);show('news')})}
 var ag=document.getElementById('fpAgenda');
-if(ag)ag.innerHTML=SCHED.filter(function(e){return e.k}).map(function(e){return '<li><button type="button" class="fp-row" data-go="today"><span class="fp-time">'+e.t+'</span><span class="fp-b"><span class="fp-k">'+e.s+'</span><b>'+e.h+'</b></span></button></li>'}).join('');
+if(ag)ag.innerHTML=SCHED.filter(function(e){return e.k}).map(function(e){return '<li><button type="button" class="fp-row fp-sched"><span class="fp-time">'+e.t+'</span><span class="fp-b"><span class="fp-k">'+e.s+'</span><b>'+e.h+'</b></span></button></li>'}).join('');
+/* audio: into the right panel when it shows, back to the bottom bar when it does not */
+var dock=document.querySelector('.dock'),edr=document.querySelector('.edr'),dHome=dock&&dock.parentNode,dNext=dock&&dock.nextSibling;
+function placeDock(){if(!dock||!edr)return;var wide=getComputedStyle(edr).display!=='none';if(wide&&dock.parentNode!==edr)edr.insertBefore(dock,edr.firstChild);else if(!wide&&dock.parentNode===edr)dHome.insertBefore(dock,dNext);document.body.classList.toggle('dock-rail',wide)}
+placeDock();addEventListener('resize',placeDock);
+/* Full day: the schedule sits in the right rail on wide screens, and at the top of Today otherwise */
+document.addEventListener('click',function(e){if(!e.target.closest('.fp-sched'))return;var r=document.querySelector('.edr');if(r&&getComputedStyle(r).display!=='none'){r.classList.remove('er-pulse');void r.offsetWidth;r.classList.add('er-pulse');setTimeout(function(){r.classList.remove('er-pulse')},1600)}else show('today')});
 /* the front page grew after the first jump, so jump to a linked section again */
 var h=location.hash.slice(1);if(h&&h!=='brief'&&(TABS.indexOf(h)>=0||h==='ipos'||h==='ipo'||h==='archive'))show(h,true);
 })();</script>
