@@ -28,10 +28,12 @@ Market facts come only from exchanges, regulators and government bodies. No brok
 |---|---|---|---|
 | NSE | [Daily index closing values](https://www.nseindia.com/reports-indices-historical-index-data) | Nifty 50, Nifty Bank, Nifty PSU Bank, Midcap 100, Smallcap 100 | Every trading day after 3:30 pm |
 | NSE | [India VIX](https://www.nseindia.com/reports-indices-historical-vix) | Expected 30-day volatility of the Nifty | Every trading day after close |
-| BSE | [Sensex closing values](https://www.bseindia.com/indices/IndexArchiveData.html) | S&P BSE Sensex close and change | Every trading day after close |
+| BSE | [BSE index closing values (Sensex, MidCap, SmallCap)](https://www.bseindia.com/indices/IndexArchiveData.html) | S&P BSE Sensex close and change | Every trading day after close |
 | NSE | [FII/FPI and DII trading activity (provisional)](https://www.nseindia.com/reports/fii-dii) | Net buying or selling by foreign and domestic institutions in the cash market | Every trading day, evening |
 | NSE | [Participant-wise open interest](https://www.nseindia.com/all-reports-derivatives) | Index futures positions held by FIIs, clients, DIIs and proprietary traders | Every trading day after close |
 | NSE | [F&O bhavcopy](https://www.nseindia.com/all-reports-derivatives) | Open interest by strike, put-call ratio, max pain | Every trading day after close |
+| BSE | [Derivatives bhavcopy](https://www.bseindia.com/markets/marketinfo/bhavcopy) | Sensex options open interest by strike, for max pain | Every trading day after close |
+| NSE | [Bulk and block deals](https://www.nseindia.com/report-detail/display-bulk-and-block-deals) | Large trades by funds, promoters and traders | Every trading day after 5 pm |
 | NSE | [Corporate announcements](https://www.nseindia.com/companies-listing/corporate-filings-announcements) | Company filings: results, orders, management changes, regulatory notices | Through the day |
 | BSE | [Corporate announcements](https://www.bseindia.com/corporates/ann.html) | Backup for company filings, and BSE-only companies | Through the day |
 | NSE | [Exchange circulars](https://www.nseindia.com/resources/exchange-communication-circulars) | Lot size changes, F&O contract changes, trading rules | As issued |
