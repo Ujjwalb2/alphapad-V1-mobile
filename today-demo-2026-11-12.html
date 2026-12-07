@@ -1101,6 +1101,7 @@ body.brief .brief-sum .asof-pill{font-size:12px;padding:4px 10px}
 .bs-past{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:var(--radius-pill);border:1px solid var(--border-decorative);background:none;color:var(--text-secondary);font:500 12px/1 var(--font-sans);cursor:pointer;white-space:nowrap}
 .bs-past svg{width:13px;height:13px}
 .bs-past:hover{border-color:var(--border-control);color:var(--text-primary)}
+a.bs-past{text-decoration:none}
 .fp-g{margin-top:var(--space-12,12px)}
 .fp-card{display:flex;flex-direction:column}
 .fp-list{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px}
@@ -1324,7 +1325,7 @@ body.dock-rail .edr{bottom:24px}
   <!-- Short summary: the big date card and market tiles live on Home, so the brief doesn't repeat them.
        The hero markup above stays in the file (hidden here) because Home is built from it. -->
   <section class="brief-sum" aria-label="Today in short">
-    <div class="bs-top"><a class="bs-back" href="app.html" aria-label="Back" title="Back">←</a><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span><button type="button" class="bs-past" data-go="archive" title="Open earlier briefs"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Past editions</button></div>
+    <div class="bs-top"><a class="bs-back" href="app.html" aria-label="Back" title="Back">←</a><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span><button type="button" class="bs-past" data-go="archive" title="Open earlier briefs"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Past editions</button><a class="bs-past bs-pdf" href="alphapad-brief-2026-11-12.pdf" download="AlphaPad brief - Thu 12 Nov 2026.pdf" title="Download this edition as a PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a></div>
   </section>
 </div>
 
@@ -1352,10 +1353,11 @@ body.dock-rail .edr{bottom:24px}
 </aside>
 
 <main class="wrap">
+<header class="pr-mast" aria-hidden="true"><div class="pr-row"><span class="pr-logo">α<span>lphaPad</span></span><span class="pr-name">The Daily Brief</span><span class="pr-ed">Edition 144</span></div><div class="pr-date">Thursday 12 November 2026 · Yesterday's market: Wednesday 11 November close</div></header>
 
 <!-- ================= BRIEF ================= -->
 <section class="panel" id="p-brief" aria-label="Summary">
-  <div class="sechead"><span class="no">01</span><h2>Summary</h2><span class="min">1 min · or listen</span><span class="up-next">Next: Markets ↓</span></div>
+  <div class="sechead"><span class="no">01</span><h2>Summary</h2><span class="min">1 min<span class="pr-hide"> · or listen</span></span><span class="up-next">Next: Markets ↓</span></div>
   <div class="closebar" role="group" aria-label="Wednesday 11 Nov close">
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Nifty 50</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">25,255.05</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.84%</span><span class="cb-pts">+210.40 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.84%</b></span><span><i>1M</i><b class="up">+2.6%</b></span><span><i>YTD</i><b class="dn">−3.4%</b></span><span><i>1Y</i><b class="dn">−2.5%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
     <div class="card cb-ix up" role="button" tabindex="0" aria-expanded="false" title="Show 1 month, year-to-date and 1 year returns"><div class="cb-top"><span class="cb-nm">Sensex</span><span class="cb-src">BSE · Wed close</span></div><div class="cb-row"><b class="num">81,879.40</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.95%</span><span class="cb-pts">+772.75 pts</span></div><div class="cb-ret" aria-label="Returns"><span><i>1D</i><b class="up">+0.95%</b></span><span><i>1M</i><b class="up">+2.9%</b></span><span><i>YTD</i><b class="dn">−3.9%</b></span><span><i>1Y</i><b class="dn">−3.6%</b></span></div><span class="cb-more">1M · YTD · 1Y <i>▾</i></span></div>
@@ -2257,5 +2259,45 @@ if(da)da.addEventListener('click',function(){var x=(typeof DEALS!=='undefined'&&
     foot:'This demo has '+x.rows.length+' sample deals; live, every deal from NSE’s bulk and block deal files is listed (published after 5 pm). Same-day means one firm bought and sold the same day: trading, not a stake change. <a href="'+U.deals+'" target="_blank" rel="noopener">NSE bulk and block deals ↗</a>'};
   open(c,r&&r.sel)});
 })();</script>
+<style>
+.pr-mast{display:none}
+@media print{
+@page{size:A4;margin:12mm 11mm 14mm;
+  @bottom-left{content:"AlphaPad · The Daily Brief · Edition 144 · Thu 12 Nov 2026";font:500 8pt Inter,sans-serif;color:#63758F}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:500 8pt Inter,sans-serif;color:#63758F}}
+html,body{background:#fff!important}
+body{padding:0!important;margin:0!important}
+html.v1sb body,html.v1sb-open body{padding-left:0!important}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important;box-shadow:none!important}
+.v1sb-n,.ap-bar,.ticker,.topbar,.stk-strip,.hero,.brief-sum,.stabs,.edr,.dock,.calmodal,.toast,#rwd-host,.up-next,.flt,.fv-more,.slide-foot,.segs,#p-archive,.linkbtn,.sk-go,.btn,.quick .head .src,.rwd-pill,.ob-tip,.ob-ov,.mp-seg,.cb-more,.got,.pr-hide,.td-sched{display:none!important}
+  footer{margin-top:16px!important;padding:14px 0 0!important}footer p{margin:6px 0 0!important}
+.wrap,main.wrap{max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+.pr-mast{display:block;margin:0 0 14px;padding:0 0 10px;border-bottom:3px double #101827;color:#101827}
+.pr-row{display:flex;align-items:baseline;gap:14px;padding-bottom:8px;border-bottom:1px solid #CBD5E1}
+.pr-logo{font:800 26px/1 Inter,sans-serif;color:#3F5BD9}.pr-logo span{color:#101827}
+.pr-name{font:700 26px/1 Inter,sans-serif;letter-spacing:-.4px}
+.pr-ed{margin-left:auto;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#34445B}
+.pr-date{padding-top:8px;font:500 12.5px/1.3 Inter,sans-serif;color:#34445B}
+.panel,.panel+.panel{margin-top:0!important;padding-top:0!important;border-top:0!important}
+.sechead{margin:18px 0 10px!important;padding-bottom:6px;border-bottom:1px solid #CBD5E1;break-after:avoid}
+#p-brief .sechead{margin-top:4px!important}
+#p-news{break-before:page}
+.card,.closebar>*,.mk-row>*,.ns-three>div,.qh,.deal,.lcard,tr{break-inside:avoid}
+.carousel{padding:0!important;border:0!important;background:none!important;border-radius:0!important}
+.ns-stack{display:block!important}
+.ns-stack>.ns{visibility:visible!important;break-inside:avoid;padding:14px 0 16px;border-bottom:1px solid #CBD5E1}
+.ns-stack>.ns:last-child{border-bottom:0}
+.ns-head{margin:10px 0 14px!important}
+.scrolly,.deal-list,.er-scroll{max-height:none!important;overflow:visible!important}
+.card.dealcard,.card.quick,.deals{height:auto!important;min-height:0!important;contain:none!important}
+  .dealcard{display:block!important}.deal-list{flex:none!important}
+  .cause{grid-template-columns:minmax(0,1fr) 72px!important}.cause svg{width:72px!important}
+a{color:inherit;text-decoration:none}
+}
+</style>
+<script>/* printing: switch to the light theme so the paper is white, and back afterwards */
+(function(){var R=document.documentElement,was=null;
+addEventListener('beforeprint',function(){was=R.getAttribute('data-theme');R.setAttribute('data-theme','light')});
+addEventListener('afterprint',function(){if(was===null)R.removeAttribute('data-theme');else R.setAttribute('data-theme',was)})})();</script>
 </body>
 </html>
