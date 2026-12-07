@@ -512,6 +512,8 @@ body.brief .rail.right{display:none!important}
 .tk-item .c.up::before{content:"▲ ";color:var(--teal);font-size:9px}.tk-item .c.dn::before{content:"▼ ";color:var(--slate-500);font-size:9px}
 .tk-item .v.flash-up{background:var(--fin-positive-soft)}.tk-item .v.flash-dn{background:var(--fin-negative-soft)}
 .tk-src{flex:none;padding:0 var(--space-12);font:var(--type-caption);color:var(--text-tertiary);border-left:1px solid var(--border-decorative);height:100%;display:flex;align-items:center;white-space:nowrap}
+.tk-asof{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:var(--radius-pill);background:var(--fb-warning-soft);border:1px solid rgba(240,160,75,.35);font:600 11.5px/1.2 var(--font-sans);color:var(--text-primary);white-space:nowrap}
+.tk-asof i{width:6px;height:6px;border-radius:50%;background:var(--amber)}
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-viewport{overflow-x:auto}}
 
 /* ---------- top bar ---------- */
@@ -1281,6 +1283,7 @@ body.dock-rail .edr{bottom:24px}
 .mk-bento>*{min-width:0}
 @media (max-width:720px){#p-learn .learn{grid-template-columns:1fr}#heat{grid-template-columns:repeat(3,1fr)!important}.sechead .up-next{display:none}}
 /* Phone fixes for the brief (desktop rules above stay as they are) */
+@media (max-width:600px){.tk-src{display:none}.tk-status{padding:0 10px;gap:6px}}
 .ns-stack{grid-template-columns:minmax(0,1fr)}
 @media (max-width:600px){
 /* Top stories: the lead story stacks, so its full headline shows */
@@ -1312,7 +1315,7 @@ body.dock-rail .edr{bottom:24px}
 <div class="ticker" role="region" aria-label="Live market ticker">
   <div class="tk-status"><span class="pill" id="tkPill"><i></i><span id="tkState">Closed</span></span><span id="tkTime">--</span></div>
   <div class="tk-viewport"><div class="tk-track" id="tkTrack"></div></div>
-  <div class="tk-src" id="tkSrc">Demo feed</div>
+  <div class="tk-src" id="tkSrc">Demo · not live</div>
 </div>
 
 <header class="topbar">
@@ -1943,8 +1946,8 @@ $('#speedBtn').onclick=e=>{sp=(sp+1)%3;AUD.playbackRate=[1,1.25,1.5][sp];e.targe
 /* ================= LIVE TICKER =================
    Production: GET /api/ticker (our backend proxies IndianAPI /indices + /commodities, key stays server-side)
    returns [{k,label,v,c,unit}] ; polled every 15 s while the market is open.
-   Demo: no backend here, so we start from Wednesday's close and simulate small ticks, labelled "Demo feed". */
-const TICK={poll:15000,demoEvery:3500,mode:'demo',endpoint:null}; // production: endpoint:'/api/ticker'
+   Demo: no backend here, so the bar holds Wednesday's closing prices and says so: "Market closed" with a Wed 11 Nov close tag, no ticks. */
+const TICK={poll:15000,mode:'demo',endpoint:null}; // production: endpoint:'/api/ticker'
 const TK=[
  {k:'nifty',label:'Nifty 50',v:25255.05,c:0.84,dp:2},
  {k:'sensex',label:'Sensex',v:81879.40,c:0.95,dp:2},
@@ -1965,17 +1968,15 @@ function tkUpdate(k,v,c){const t=TK.find(x=>x.k===k);if(!t)return;const dir=v!=n
     const flashEl=vEl||cEl;if(flashEl&&dir){flashEl.classList.remove('flash-up','flash-dn');void flashEl.offsetWidth;flashEl.classList.add(dir>0?'flash-up':'flash-dn');setTimeout(()=>flashEl.classList.remove('flash-up','flash-dn'),900)}})}
 function tkIST(){const n=new Date(),ist=new Date(n.getTime()+(n.getTimezoneOffset()+330)*60000),m=ist.getHours()*60+ist.getMinutes(),d=ist.getDay();
   return {ist,open:d>0&&d<6&&m>=555&&m<930}}
-function tkStatus(){const {ist,open}=tkIST(),hh=String(ist.getHours()).padStart(2,'0'),mm=String(ist.getMinutes()).padStart(2,'0'),ss=String(ist.getSeconds()).padStart(2,'0');
+function tkStatus(){if(TICK.mode!=='live'){if(!TICK.shown){TICK.shown=1;$('#tkPill').classList.remove('open');$('#tkState').textContent='Market closed';
+    $('#tkTime').innerHTML='<span class="tk-asof"><i></i>Wed 11 Nov close</span>';$('#tkSrc').textContent='Demo · not live'}return}
+  TICK.shown=0;const {ist,open}=tkIST(),hh=String(ist.getHours()).padStart(2,'0'),mm=String(ist.getMinutes()).padStart(2,'0'),ss=String(ist.getSeconds()).padStart(2,'0');
   $('#tkPill').classList.toggle('open',open);$('#tkState').textContent=open?'Market open':'Market closed';
   $('#tkTime').textContent=`${hh}:${mm}:${ss} IST`;
-  $('#tkSrc').textContent=TICK.mode==='live'?'Live · IndianAPI':open?'Demo feed · simulated ticks':'Showing Wed 11 Nov close · demo ticks'}
-function tkDemoTick(){const movable=TK.filter(t=>!t.flow&&t.k!=='wti');const t=movable[Math.floor(Math.random()*movable.length)];
-  const drift=(Math.random()-.5)*(t.pct?0.06:0.0006);
-  if(t.pct)tkUpdate(t.k,null,+(t.c+drift).toFixed(2));
-  else{const nv=+(t.v*(1+drift)).toFixed(t.dp);const base=t.v/(1+(t.c??0)/100);tkUpdate(t.k,nv,t.c==null?null:+(((nv/base)-1)*100).toFixed(2))}}
+  $('#tkSrc').textContent='Live · IndianAPI'}
 async function tkPoll(){if(!TICK.endpoint){TICK.mode='demo';return}try{const r=await fetch(TICK.endpoint,{cache:'no-store'});if(!r.ok)throw 0;const rows=await r.json();TICK.mode='live';rows.forEach(x=>tkUpdate(x.k,x.v,x.c))}catch(e){TICK.mode='demo'}}
 tkRender();tkStatus();setInterval(tkStatus,1000);
-tkPoll().then(()=>{if(TICK.mode==='live')setInterval(tkPoll,TICK.poll);else setInterval(tkDemoTick,TICK.demoEvery)});
+tkPoll().then(()=>{if(TICK.mode==='live')setInterval(tkPoll,TICK.poll)});
 
 /* ================= SIDE RAILS ================= */
 /* LEFT: market day clock. Times IST. In production, day events come from the calendar feed. */
