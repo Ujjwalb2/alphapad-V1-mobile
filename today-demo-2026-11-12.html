@@ -77,19 +77,17 @@ button{font-family:var(--font-sans)}
 .movers .up-list li{border-left:3px solid var(--teal)}.movers .dn-list li{border-left:3px solid var(--slate-500)}
 .mood-why{margin-top:var(--space-8);font:var(--type-caption);color:var(--text-tertiary)}
 .mv-list{margin-top:var(--space-8)}
-/* This month's race: change over about a month, bars grow left (fell) or right (rose) from zero */
+/* This month's race: one line per asset, bars grow left (fell) or right (rose) from one zero line */
 .mk-race{margin-top:var(--space-12,12px)}
-.rc-sum{margin:8px 0 4px;font:600 15px/1.4 var(--font-sans);color:var(--text-primary)}
-.rc-rows{display:flex;flex-direction:column}
-.rc-row{display:grid;grid-template-columns:18px minmax(120px,190px) minmax(0,1fr) 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-decorative)}
-.rc-row:last-child{border-bottom:0}
-.rc-k{font:600 12px/1 var(--font-sans);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
-.rc-n{display:flex;flex-direction:column;gap:2px;font:var(--type-label);color:var(--text-primary)}
-.rc-n small{font:var(--type-caption);color:var(--text-tertiary)}
-.rc-t{display:grid;grid-template-columns:1fr 1fr;height:12px}
-.rc-l,.rc-r{display:flex;height:100%}.rc-l{justify-content:flex-end;border-right:1px solid var(--border-control,#3A475C)}
+.rc-rows{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
+.rc-row{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:7px 0}
+.rc-n{font:500 14px/1.3 var(--font-sans);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-t{position:relative;display:grid;grid-template-columns:1fr 1fr;height:10px}
+.rc-t::before{content:"";position:absolute;left:50%;top:-7px;bottom:-7px;width:1px;margin-left:-.5px;background:var(--border-control,#3A475C)}
+.rc-l,.rc-r{display:flex;height:100%;background:rgba(127,127,127,.08)}
+.rc-l{justify-content:flex-end;border-radius:99px 0 0 99px}.rc-r{border-radius:0 99px 99px 0}
 .rc-t i{display:block;height:100%;min-width:4px}
-.rc-l i{background:var(--slate-500);border-radius:3px 0 0 3px}.rc-r i{background:var(--teal);border-radius:0 3px 3px 0}
+.rc-l i{background:var(--slate-500);border-radius:99px 0 0 99px}.rc-r i{background:var(--teal);border-radius:0 99px 99px 0}
 .rc-row b{text-align:right;font:600 14px/1 var(--font-sans);font-variant-numeric:tabular-nums}
 .rc-up b{color:var(--teal)}.rc-dn b{color:var(--text-primary)}
 /* Nifty 100 breadth: one dot per stock */
@@ -1260,7 +1258,7 @@ body.dock-rail .edr{bottom:24px}
 .edr .dock .speed,.edr .dock .iconbtn{display:inline-flex!important;grid-row:4;margin-top:10px;justify-self:start}
 .edr .dock .speed{grid-column:1}.edr .dock .iconbtn{grid-column:2}
 /* phone: Nifty 100 dots fill the card width; month race puts each bar on its own line under the name */
-@media (max-width:720px){.br100{display:block}.br-h{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:10px}.br-dots{width:100%;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}.br-dots i{width:100%;height:auto;aspect-ratio:1}.rc-row{grid-template-columns:18px minmax(0,1fr) auto;grid-template-areas:"k n b" "k t t";row-gap:8px;column-gap:10px;padding:10px 0}.rc-k{grid-area:k;align-self:start;padding-top:3px}.rc-n{grid-area:n}.rc-row b{grid-area:b}.rc-t{grid-area:t;height:10px}}
+@media (max-width:720px){.br100{display:block}.br-h{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:10px}.br-dots{width:100%;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}.br-dots i{width:100%;height:auto;aspect-ratio:1}.rc-row{grid-template-columns:72px minmax(0,1fr) 56px;gap:10px}}
 /* institutional activity: who bought, who sold */
 .fl-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .fl-tbl th{font:600 11px/1.2 var(--font-sans);letter-spacing:.6px;text-transform:uppercase;color:var(--text-tertiary);text-align:right;padding:0 0 10px 12px;white-space:nowrap}
@@ -1434,8 +1432,7 @@ body.dock-rail .edr{bottom:24px}
   </div>
   <div class="card mk-race">
     <div class="head" style="margin:0"><span class="eyebrow">This month's race · 9 Oct to 11 Nov</span><span class="src">NSE Indices · MCX bhavcopy</span></div>
-    <p class="rc-sum">Shares won the month. Silver lost the most.</p>
-    <div class="rc-rows" role="list" aria-label="Change from the 9 Oct close to the 11 Nov close"><div class="rc-row rc-up" role="listitem"><span class="rc-k">1</span><span class="rc-n">Nifty 50<small>NSE Indices</small></span><span class="rc-t"><span class="rc-l"></span><span class="rc-r"><i style="width:66%"></i></span></span><b>+12.1%</b></div><div class="rc-row rc-dn" role="listitem"><span class="rc-k">2</span><span class="rc-n">Crude oil<small>MCX · Nov futures</small></span><span class="rc-t"><span class="rc-l"><i style="width:40%"></i></span><span class="rc-r"></span></span><b>−7.3%</b></div><div class="rc-row rc-dn" role="listitem"><span class="rc-k">3</span><span class="rc-n">Gold<small>MCX · Dec futures</small></span><span class="rc-t"><span class="rc-l"><i style="width:43%"></i></span><span class="rc-r"></span></span><b>−7.8%</b></div><div class="rc-row rc-dn" role="listitem"><span class="rc-k">4</span><span class="rc-n">Silver<small>MCX · Dec futures</small></span><span class="rc-t"><span class="rc-l"><i style="width:100%"></i></span><span class="rc-r"></span></span><b>−18.3%</b></div></div>
+    <ol class="rc-rows" aria-label="Change from the 9 Oct close to the 11 Nov close"><li class="rc-row rc-up"><span class="rc-n">Nifty 50</span><span class="rc-t" aria-hidden="true"><span class="rc-l"></span><span class="rc-r"><i style="width:66%"></i></span></span><b>+12.1%</b></li><li class="rc-row rc-dn"><span class="rc-n">Crude oil</span><span class="rc-t" aria-hidden="true"><span class="rc-l"><i style="width:40%"></i></span><span class="rc-r"></span></span><b>−7.3%</b></li><li class="rc-row rc-dn"><span class="rc-n">Gold</span><span class="rc-t" aria-hidden="true"><span class="rc-l"><i style="width:43%"></i></span><span class="rc-r"></span></span><b>−7.8%</b></li><li class="rc-row rc-dn"><span class="rc-n">Silver</span><span class="rc-t" aria-hidden="true"><span class="rc-l"><i style="width:100%"></i></span><span class="rc-r"></span></span><b>−18.3%</b></li></ol>
     <div class="src" style="margin-top:8px">Change from the 9 Oct close to the 11 Nov close. Gold and silver are MCX December futures, crude is the November contract.</div>
   </div>
   <div class="grid g3 mk-inst">
