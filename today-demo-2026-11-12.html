@@ -1934,7 +1934,7 @@ function setChapter(i){AUD.currentTime=CH[i].start+0.05;ch=-1;showChapter(i)}
 function play(on){playing=on;$('#playBtn').textContent=on?'❚❚':'▶';$('#playBtn').setAttribute('aria-label',on?'Pause':'Play today\'s brief');
   if(on){if(ch<0)showChapter(0);AUD.play();$('#carousel').classList.toggle('playing',CH[ch].s>=0)}else{AUD.pause();$('#carousel').classList.remove('playing')}}
 AUD.addEventListener('timeupdate',()=>{const t=AUD.currentTime;let i=0;CH.forEach((c,j)=>{if(t>=c.start)i=j});showChapter(i);
-  $('#pTitle').textContent=`Chapter ${i+1} of ${CH.length} · ${mmss(t)} / ${mmss(AUD.duration||252)}`});
+  $('#pTitle').textContent=`Chapter ${i+1} of ${CH.length} · ${mmss(t)} / ${mmss(AUD.duration||263)}`});
 AUD.addEventListener('ended',()=>{play(false);visited.add('brief')});
 $('#playBtn').onclick=()=>play(!playing);
 $('#chapters').onclick=e=>{const i=[...$('#chapters').children].indexOf(e.target);if(i>=0){setChapter(i);play(true)}};
