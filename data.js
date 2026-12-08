@@ -49,7 +49,7 @@ var AP = {
   niftyLine: [22363.35,22721.95,22622.7,22997.35,23146.15,22888.95,22811.35,22687.65,22600.0,22753.2,22749.75,22698.85,22936.75,23053.1,23440.8,23810.85,23960.6,24536.6,25030.35,25044.65,25255.05],
 
   flows: { fii: 12563, dii: -8435, net: 4128, mtdFii: 65735, mtdDii: -40504, src: 'nse_fiidii' },
-  shorts: { from: '2.4 lakh', fromD: '30 Oct', to: '70,000', clients: '67,000', src: 'nse_poi' },
+  shorts: { from: '2.4 lakh', fromD: '30 Oct', to: '70,000', src: 'nse_poi' },
   fo: { expiry: 'Tue 17 Nov', pcr: 0.98, pcrPrev: 1.15, levels: [['Support', '25,000', 'most put open interest'], ['Max pain', '25,100', 'where option buyers lose the most at expiry'], ['Resistance', '25,500', 'most call open interest']], src: 'nse_fobhav' },
 
   stories: [
